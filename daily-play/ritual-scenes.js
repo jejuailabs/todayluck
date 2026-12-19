@@ -154,27 +154,30 @@ function makeRadio(root,data) {
   box(root,2.39,.91,.15,dark,-.18,.93,1.02,.14);
   const lcd=canvasMap(850,290,(ctx,w,h)=>{ctx.fillStyle='#12151b';ctx.fillRect(0,0,w,h);});
   const display=object(root,new THREE.PlaneGeometry(2.17,.68),new THREE.MeshBasicMaterial({map:lcd.texture,toneMapped:false}),-.18,.93,1.11);display.castShadow=false;
-  const bandNames=[['animal',data.labels.animal,'#f27167'],['zodiac',data.labels.sign,'#bd9ce5'],['tarot',data.labels.tarot,'#a2aafa']];
+  const bandNames=[['animal',data.labels.animal,'#f27167'],['zodiac',data.labels.sign,'#bd9ce5'],['job',data.labels.job,'#f2c94c'],['mood',data.labels.mood,'#8fd0a0'],['tarot',data.labels.tarot,'#a2aafa']];
   const bands=new Map();
   bandNames.forEach(([id,name,color],i)=>{
-    const group=action(new THREE.Group(),`band:${id}`);group.position.set(-1.04+i*.79,-.36,1.08);root.add(group);
-    box(group,.70,.65,.18,physical('dark'),0,0,0,.14);const button=box(group,.66,.61,.17,physical('white',{color,roughness:.28}),0,0,.095,.14);
-    label(group,name,.54,.31,0,0,.187,{bg:color,font:'800 140px Malgun Gothic, Yu Gothic, Microsoft YaHei, sans-serif'});bands.set(id,{group,button});
+    const group=action(new THREE.Group(),`band:${id}`);group.position.set(i<3?-.83+i*.60:-.53+(i-3)*.60,i<3?-.02:-.58,1.08);root.add(group);
+    box(group,.56,.51,.18,physical('dark'),0,0,0,.12);const button=box(group,.52,.47,.17,physical('white',{color,roughness:.28}),0,0,.095,.14);
+    label(group,name,.45,.25,0,0,.187,{bg:color,font:'900 270px Malgun Gothic, Yu Gothic, Microsoft YaHei, sans-serif'});bands.set(id,{group,button});
   });
-  label(root,'TODAYLUCK',1.47,.25,-.69,-1.13,1.025,{bg:'#c9c7ca',font:'900 140px Impact, Arial, sans-serif'});
+  label(root,'TODAYLUCK',1.35,.23,-.23,-1.14,1.025,{bg:'#c9c7ca',font:'900 140px Impact, Arial, sans-serif'});
   const dial=action(new THREE.Group(),'primary');dial.position.set(1.87,.11,1.04);root.add(dial);
   const base=cylinder(dial,1.09,1.09,.25,dark,0,0,.09);base.rotation.x=Math.PI/2;
   const knob=cylinder(dial,1.0,1.07,.37,physical('lime',{color:'#a6dc29',metalness:.72,roughness:.21}),0,0,.29);knob.rotation.x=Math.PI/2;
   for(let i=0;i<65;i++){const a=i/65*Math.PI*2;const tooth=box(dial,.035,.105,.28,physical('lime',{color:'#8ca72b',metalness:.65,roughness:.29}),Math.sin(a)*1.027,Math.cos(a)*1.027,.29,.012);tooth.rotation.z=-a;}
   box(dial,.052,.31,.025,dark,0,.70,.502,.009);
   for(let i=0;i<24;i++){const a=-2.55+i*5.1/23;const tick=box(root,.024,i%4===0?.15:.085,.022,dark,1.87+Math.sin(a)*1.24,.11+Math.cos(a)*1.24,1.022,.004);tick.rotation.z=-a;}
-  const chosen=new Set();
+  const chosen=new Set(),full=bandNames.length,turns=[0,.5,1.3,2.5,4.2,6.6];
+  let from=0,to=0,start=0,len=0; // the swing after each signal: every one is wider and longer than the last
+  function settle(){len=0;dial.scale.setScalar(1);root.rotation.z=0;}
   function drawDisplay(text,signal=1){const c=lcd.context,w=lcd.canvas.width,h=lcd.canvas.height;c.fillStyle='#10161a';c.fillRect(0,0,w,h);c.fillStyle='#c6ff72';c.font='900 105px Arial, sans-serif';c.textAlign='left';c.textBaseline='middle';c.fillText(text,45,h/2);for(let i=0;i<5;i++){c.globalAlpha=i<signal?1:.18;c.fillRect(w-175+i*24,h-69-i*24,14,20+i*24);}c.globalAlpha=1;lcd.texture.needsUpdate=true;}
-  drawDisplay(`${data.baseline} → ?`,1);
-  return {bounds:[7.4,6.55],target:[0,.93,.1],floor:-1.85,direction:[.25,.18,1],duration:1.65,
-    select(id){if(!bands.has(id))return;chosen.add(id);const info=bands.get(id);info.group.position.z=1.015;info.button.material.emissive.set('#252b08');info.button.material.emissiveIntensity=.25;drawDisplay(`${data.baseline} · ${chosen.size}/3`,chosen.size+1);dial.rotation.z=-chosen.size*.20;},
-    animate(p){dial.rotation.z=-chosen.size*.20-5.5*part(p,0,.93);drawDisplay(p>.80?`${data.mode} !`:`${data.baseline} ${Math.round(p*99)}`,p>.8?5:Math.floor(p*5)+1);},
-    reset(){dial.rotation.z=0;chosen.clear();for(const {group,button} of bands.values()){group.position.z=1.08;button.material.emissive.set('#000000');}drawDisplay(`${data.baseline} → ?`,1);}
+  drawDisplay(data.baseline?`${data.baseline} → ?`:`0/${full}`,0);
+  return {bounds:[7.4,6.55],target:[0,.93,.1],floor:-1.85,direction:[.25,.18,1],duration:2.1,
+    select(id){if(!bands.has(id)||chosen.has(id))return;chosen.add(id);const info=bands.get(id);info.group.position.z=1.015;info.button.material.emissive.set('#252b08');info.button.material.emissiveIntensity=.25;drawDisplay(`${data.baseline?`${data.baseline} · `:''}${chosen.size}/${full}`,chosen.size);from=dial.rotation.z;to=-turns[chosen.size];start=performance.now();len=matchMedia('(prefers-reduced-motion: reduce)').matches?1:430+chosen.size*190;},
+    tick(now){if(!len)return false;const n=chosen.size,p=THREE.MathUtils.clamp((now-start)/len,0,1),c=.9+n*.12,q=1+(c+1)*(p-1)**3+c*(p-1)**2;dial.rotation.z=from+(to-from)*q;dial.scale.setScalar(1+Math.sin(p*Math.PI)*.022*n);root.rotation.z=Math.sin(p*Math.PI*6)*(1-p)*.005*n;if(p>=1)settle();return true;},
+    animate(p){settle();dial.rotation.z=-turns[chosen.size]-9.4*part(p,0,.93);drawDisplay(p>.80?`${data.mode} !`:`${data.baseline} ${Math.round(p*99)}`.trim(),p>.8?5:Math.floor(p*5)+1);},
+    reset(){settle();dial.rotation.z=0;chosen.clear();for(const {group,button} of bands.values()){group.position.z=1.08;button.material.emissive.set('#000000');}drawDisplay(data.baseline?`${data.baseline} → ?`:`0/${full}`,0);}
   };
 }
 
@@ -306,8 +309,9 @@ export function createRitualScene(mount,kind,data,{onAction,onProgress,onComplet
   function positionCamera(){const viewTarget=target.clone();if(model.revealZoom){viewTarget.y-=.22*revealView;viewTarget.z+=.34*revealView;}const offset=direction.clone().normalize().multiplyScalar(distance*(1+((model.revealZoom||1)-1)*revealView));offset.applyAxisAngle(new THREE.Vector3(0,1,0),yaw);camera.position.copy(viewTarget).add(offset);camera.lookAt(viewTarget);camera.updateMatrixWorld();}
   function frame(now){pending=false;if(disposed)return;
     if(animation){const elapsed=(now-animation.start)/1000;const p=THREE.MathUtils.clamp(elapsed/animation.duration,0,1);model.animate(p,elapsed);revealView=part(p,.32,.90);renderer.shadowMap.needsUpdate=true;if(p>=1){model.finish?.();const notify=animation.notify;animation=null;finished=true;if(notify)queueMicrotask(()=>{if(!disposed)onComplete?.();});}}
+    const swing=!animation&&model.tick?.(now);if(swing)renderer.shadowMap.needsUpdate=true;
     yaw=THREE.MathUtils.lerp(yaw,goalYaw,.17);positionCamera();renderer.render(scene,camera);
-    if(animation||Math.abs(goalYaw-yaw)>.001)invalidate();
+    if(animation||swing||Math.abs(goalYaw-yaw)>.001)invalidate();
   }
   function hitAt(event){const rect=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);for(const hit of raycaster.intersectObjects(root.children,true)){let obj=hit.object;while(obj&&obj!==root){if(obj.userData.ritualAction)return obj.userData.ritualAction;obj=obj.parent;}}return null;}
   const canvas=renderer.domElement;let pointerDown=null;

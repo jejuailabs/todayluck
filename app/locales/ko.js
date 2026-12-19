@@ -3,12 +3,14 @@ import check from './check-ko.js';
 import react from './react-ko.js';
 import sky from './sky-ko.js';
 import flow from './flow-ko.js';
+import peer from './rel-ko.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
+  peer,
   ui: {
     brandLine: '오늘의 나를 뽑아봐.', metaDesc: '매일 달라지는 나의 결을 뽑고, 쿠키를 깨고, 타로를 뒤집고, 친구와 나눠요.',
     navHome: '오늘', navMe: '나의 결', navFriends: '친구', navRecords: '기록', menu: '전체 메뉴', close: '닫기', home: '홈',
@@ -18,11 +20,11 @@ export default {
     vibe: '오늘결', usual: '평소', edit: '수정', unset: '미정', today: '오늘', save: '저장', cancel: '취소', next: '다음', back: '이전', more: '자세히', start: '시작하기', share: '공유하기', done: '완료', loading: '불러오는 중…', retry: '다시 시도', confirm: '확인',
     animal: '띠', sign: '별자리', tarot: '타로', cookieTag: '오늘의 한마디', canvasLabel: '조작 가능한 3D 오브젝트. Enter 키로 실행할 수 있습니다.',
     drawTitle: '오늘의 나를<br>뽑아봐.', drawShort: '오늘결 뽑기', drawDesc: '손잡이를 당겨 오늘의 나를 뽑아보세요.', drawRun: '종이가 나오는 중…', drawCap: '손잡이를 아래로 끝까지 당겨보세요.',
-    frequencyTitle: '오늘의 주파수를<br>맞춰봐.', frequencyShort: '오늘의 주파수', frequencyDesc: '띠, 별자리, 타로 세 신호를 켜고 다이얼을 돌리면 오늘의 네 가지 흐름이 잡혀요.', frequencyBtn: '주파수 맞추기', frequencyRun: '주파수를 찾는 중…', frequencyCap: '세 버튼을 켠 다음 다이얼을 눌러보세요.',
+    frequencyTitle: '오늘의 주파수를<br>맞춰봐.', frequencyShort: '오늘의 주파수', frequencyDesc: '띠, 별자리, 하는 일, 오늘 기분, 타로. 다섯 신호를 하나씩 켤수록 다이얼이 더 크게 돌아가요.', frequencyBtn: '주파수 맞추기', frequencyRun: '주파수를 찾는 중…', frequencyCap: '다섯 버튼을 모두 켠 다음 다이얼을 눌러보세요.',
     cookieTitle: '오늘의<br>포춘쿠키', cookieShort: '포춘쿠키', cookieDesc: '바삭한 쿠키 속에서 오늘의 한마디를 꺼내보세요.', cookieBtn: '쿠키 깨기', cookieRun: '쿠키가 갈라지는 중…', cookieCap: '쿠키를 잡고 옆으로 당겨 쪼개보세요.',
     tarotTitle: '오늘의<br>타로', tarotShort: '오늘의 타로', tarotDesc: '끌리는 카드를 골라보세요. 오늘의 카드는 하루 한 장으로 정해져요.', tarotBtn: '카드 한 장 뽑기', tarotRun: '카드를 뒤집는 중…', tarotCap: '끌리는 카드를 누르거나 끌어내 보세요.',
     numbersTitle: '오늘의<br>행운번호', numbersShort: '행운번호', numbersDesc: '공을 돌려 1부터 45 사이의 숫자 여섯 개를 만나보세요.', numbersBtn: '번호 뽑기', numbersRun: '번호를 뽑는 중…', numbersCap: '손잡이를 눌러 시작하세요.',
-    directTouch: '오브젝트를 직접 만져도 돼요.', signalN: '신호 {n}/3', signalReady: '신호 3/3 · 다이얼을 돌려보세요.', signalNeed: '세 신호를 먼저 켜주세요.', resultBtn: '오늘의 결과 보기', resultReady: '오늘의 결과가 나왔어요.', otherPlay: '오늘의 다른 놀이', replay: '다시 해보기 ↻', videoBtn: '9:16 영상', imageBtn: '이미지 카드', shareFriend: '친구에게 공유 ↗', toFriends: '친구와 비교', toRecords: '나의 기록',
+    directTouch: '오브젝트를 직접 만져도 돼요.', signalN: '신호 {n}/5', signalReady: '신호 5/5 · 이제 다이얼을 돌려보세요!', signalNeed: '다섯 신호를 모두 켜야 결과가 나와요.', resultBtn: '오늘의 결과 보기', resultReady: '오늘의 결과가 나왔어요.', otherPlay: '오늘의 다른 놀이', replay: '다시 해보기 ↻', videoBtn: '9:16 영상', imageBtn: '이미지 카드', shareFriend: '친구에게 공유 ↗', toFriends: '친구와 비교', toRecords: '나의 기록',
     videoMaking: '세로 영상을 만드는 중…', videoDone: '영상이 준비됐어요.', videoNo: '이 브라우저에서는 영상 저장이 안 돼요. 이미지 카드를 써보세요.', imageDone: '이미지 카드가 준비됐어요.', copied: '복사했어요.', copyFail: '아래 글을 길게 눌러 복사하세요.', saved: '저장했어요.',
     drawResult: '평소 {a}인 내가 오늘은 {b}에 가까워요.', drawResultNoBase: '오늘의 나는 {b}에 가까워요.', drawSame: '오늘은 평소의 결 그대로! {b}', why: '왜 이렇게 나왔을까?', whyMoon: '오늘의 달', noBirth: '생일을 알려주면 띠와 별자리까지 넣어서 봐드려요.', addBirth: '생일 입력하기', doThis: '오늘 해볼 것', love: '마음', work: '일', money: '살림', body: '활력',
     fiveEnergy: '오늘의 다섯 기운', energyTop: '오늘은 {x} 기운이 가장 커요.', energyLack: '{x} 기운을 조금 채워보세요.', numbersNote: '재미로 보는 숫자예요. 당첨과는 관계없어요.', freqNote: '가운데에서 멀수록 오늘 그쪽으로 기울었다는 뜻이에요.',
@@ -34,7 +36,7 @@ story: '그림 이야기', inLove: '사랑', inWork: '일', careful: '조심할 
     exportData: '내 데이터 내려받기', deleteAccount: '계정과 기록 삭제', deleteAsk: '모든 기록, 친구 연결, 친구의 답변이 영구히 삭제되고 되돌릴 수 없어요. 삭제할까요?', deleteYes: '영구 삭제', deleted: '모두 삭제했어요.', reLogin: '안전을 위해 다시 로그인한 뒤 삭제해 주세요.', language: '언어', privacy: '개인정보 안내', reminder: '매일 알림 (캘린더)', reminderNote: '매일 아침 9시 일정이 담긴 파일을 내려받아요.', install: '앱처럼 설치하기', wipeLocal: '이 기기의 기록 지우기',
     friendsTitle: '친구', friendsLead: '친구가 보는 나는 어떤 결일까? 링크 하나로 물어보고, 매일의 결을 나눠보세요.', inviteCta: '친구에게 물어보기', inviteText: '네가 보는 나는 어떤 사람이야? 1분만 골라줘!', inviteLink: '나의 초대 링크', inviteNew: '링크 새로 만들기', inviteNewAsk: '지금 링크는 더 이상 쓸 수 없게 돼요. 이미 받은 답변과 친구는 그대로예요.', needLogin: '친구 기능은 로그인이 필요해요.', answersN: '{n}명이 답했어요', answersNone: '아직 답변이 없어요. 링크를 보내보세요.', peerResult: '친구들이 본 나', gapSame: '가장 닮게 본 부분: {x}', gapDiff: '가장 다르게 본 부분: {x}',
     friendList: '내 친구 {n}명', friendEmpty: '초대 링크로 들어온 친구가 여기에 보여요.', friendNotYet: '오늘은 아직', chemWith: '{name}님과의 합', sendEnergy: '기운 보내기', sentEnergy: '{name}님에게 {x} 기운을 보냈어요.', gotEnergy: '{name}님이 {x} 기운을 보냈어요.', sentToday: '오늘 보냄', removeFriend: '친구 끊기', removeAsk: '{name}님과 연결을 끊을까요? 서로의 오늘결을 볼 수 없게 돼요.',
-    inviteHi: '{name}님이 물어봤어요', inviteQ: '내가 보는 {name}님은 어떤 사람일까?', answerCta: '1분 만에 답하기', answerThanks: '고마워요! 답변을 전했어요.', answerSaw: '내가 본 {name}님은', answerNext: '나도 오늘의 나 뽑아보기', beFriends: '{name}님과 친구 맺기', nowFriends: '{name}님과 친구가 됐어요!', inviteGone: '이 초대 링크는 더 이상 쓸 수 없어요.', inviteMine: '내가 만든 링크예요. 친구에게 보내주세요.', answerAnon: '상대에게는 내가 적은 별명과 답변이 보여요.', yourName: '내 별명 (선택)', someone: '친구', dailyQ: '오늘의 질문', dailyQFriends: '친구들의 선택',
+    inviteHi: '{name}님이 물어봤어요', inviteQ: '내가 보는 {name}님은 어떤 사람일까?', answerThanks: '고마워요! 답변을 전했어요.', answerSaw: '내가 본 {name}님은', answerNext: '나도 오늘의 나 뽑아보기', beFriends: '{name}님과 친구 맺기', nowFriends: '{name}님과 친구가 됐어요!', inviteGone: '이 초대 링크는 더 이상 쓸 수 없어요.', inviteMine: '내가 만든 링크예요. 친구에게 보내주세요.', someone: '친구', dailyQ: '오늘의 질문', dailyQFriends: '친구들의 선택',
     recordsTitle: '나의 기록', recordsLead: '하루하루의 결이 달력에 쌓여요.', calPrev: '이전 달', calNext: '다음 달', moodQ: '실제로 오늘은 어땠나요?', moods: ['힘들었어요', '그저 그래요', '괜찮아요', '좋아요', '최고예요'], note: '한 줄 일기', notePh: '오늘을 한 줄로 남겨보세요', dayEmpty: '이 날의 기록은 없어요.', insight: '나의 패턴', insightNeed: '기분을 {n}일 더 남기면 패턴을 보여드려요.', insightBest: '{x} 기운이 큰 날에 기분이 가장 좋았어요.', insightMode: '가장 자주 만난 결은 {x}.', insightAvg: '최근 기분 평균 {n}/5', weekEnergy: '최근 7일의 기운', badges: '모은 배지', daysPlayed: '함께한 날 {n}일', weekday: ['일', '월', '화', '수', '목', '금', '토'],
     reportOpen: '보기', sajuTitle: '나의 사주', sajuLead: '태어난 순간을 네 기둥, 여덟 글자로 펼쳐봅니다.', sajuNeed: '생년월일이 필요해요.', natalTop: '{x} 기운을 가장 많이 타고났어요.', natalLack: '{x} 기운은 가장 적어요. 채우는 방법:', pillarNames: ['시', '일', '월', '년'], dayMaster: '나를 뜻하는 글자', sajuBasis: '절기는 태양의 위치로 계산하고, 해는 입춘에 바뀌는 것으로 봐요. 태어난 시각은 표준시 그대로 쓰며 지역별 시차 보정은 하지 않아요.', unknownTime: '모름',
     compatTitle: '둘의 합', compatLead: '두 사람의 결과 오행으로 대화거리를 찾아보세요.', me: '나', you: '상대', theirType: '상대의 결', theirBirth: '상대의 생일 (선택)', compatNote: '상대의 정보는 이 화면에서만 쓰고 저장하지 않아요.', seeResult: '결과 보기', talkTopic: '같이 이야기해 볼 것', chemSame: '닮은 점', chemDiff: '다른 점',
@@ -90,5 +92,5 @@ story: '그림 이야기', inLove: '사랑', inWork: '일', careful: '조심할 
   year: [['함께하는 달. 혼자 정하던 일을 나눠보세요.', '내 색이 짙어지는 달. 하고 싶은 것을 앞에 두세요.'], ['꺼내 보이는 달. 만들고 말하고 보여주세요.', '솜씨가 풀리는 달. 작은 작업을 끝내기 좋아요.'], ['거두는 달. 정리한 만큼 손에 남아요.', '현실이 또렷한 달. 계획을 숫자로 적어보세요.'], ['다지는 달. 욕심을 줄이면 단단해져요.', '책임의 달. 쉬는 날을 먼저 정해두세요.'], ['배우는 달. 좋은 스승이나 책을 만나요.', '채우는 달. 서두르지 말고 받아들이세요.']],
   chem: { same: ['둘 다 같은 방식으로 충전돼요. 쉬는 날이 잘 맞아요.', '같은 쪽을 보고 있어 이야기가 빨라요.', '마음을 읽는 방식이 닮았어요.', '하루의 리듬이 비슷해요.'], diff: ['충전 방식이 달라요. 만나는 시간을 미리 정하면 편해요.', '한 명은 별을, 한 명은 길을 봐요. 합치면 지도가 돼요.', '한 명은 안아주고 한 명은 풀어줘요. 순서만 맞춰보세요.', '즉흥과 계획이 만났어요. 반은 정하고 반은 비워두세요.'], el: { same: '오행이 같아 말하지 않아도 통해요.', feed: '한 사람의 오행이 다른 사람을 북돋아 줘요.', spark: '오행이 서로를 자극해요. 긴장이 재미가 되는 사이예요.' }, topics: ['최근에 가장 크게 웃은 일', '요즘 혼자 하는 생각', '같이 가보고 싶은 곳', '서로에게 고마웠던 순간', '어릴 때 좋아하던 것', '내가 힘들 때 해줬으면 하는 것'] },
   badges: { first: ['첫 뽑기', '처음으로 오늘의 나를 뽑았어요'], full: ['오행 완성', '하루에 다섯 놀이를 모두 했어요'], s3: ['3일 연속', '3일 연속으로 만났어요'], s7: ['일주일', '7일 연속으로 만났어요'], s30: ['한 달', '30일 연속으로 만났어요'], vibes8: ['결 수집가', '8가지 결을 만났어요'], vibes16: ['결 마스터', '16가지 결을 모두 만났어요'], mood7: ['마음 기록가', '기분을 7일 남겼어요'], peer3: ['다면체', '친구 3명이 나를 답해줬어요'], friend3: ['우리 편', '친구 3명과 연결됐어요'] },
-  privacy: ['TODAYLUCK은 이 기기 안에 기록을 저장하고, 로그인하거나 친구의 초대에 답할 때만 Google Firebase(서울 리전)에 저장해요.', '저장하는 것: 별명, 생년월일과 태어난 시간(입력한 경우), 검사 결과, 매일의 놀이 결과, 기분과 한 줄 일기, 꿈 기록과 풀이, 타로 기록, 친구 연결과 친구의 답변. Google 계정의 이메일은 로그인 확인에만 쓰이고 다른 사용자에게 보이지 않아요.', '친구에게 보이는 것: 별명, 평소의 결, 오늘의 결, 오늘의 질문에 고른 답, 타고난 오행 하나. 생일, 일기, 기분, 꿈은 보이지 않아요.', 'AI 풀이를 누르면 그때 필요한 내용(결, 오행, 카드, 꿈 글)만 Anthropic의 Claude에 보내 글을 만들어요. 이름과 생일은 보내지 않아요.', '‘마이페이지’에서 언제든 데이터를 내려받거나 계정과 기록을 모두 삭제할 수 있어요. AI 풀이 하루 횟수를 세는 표시(임의의 계정 번호와 시각)만 당일에는 지워지지 않아요.', '만 14세 미만은 보호자의 동의 없이 로그인 기능을 쓸 수 없어요.'],
+  privacy: ['TODAYLUCK은 이 기기 안에 기록을 저장하고, 로그인하거나 친구의 초대에 답할 때만 Google Firebase(서울 리전)에 저장해요.', '저장하는 것: 별명, 생년월일과 태어난 시간(입력한 경우), 하는 일(고른 경우), 검사 결과, 매일의 놀이 결과, 기분과 한 줄 일기, 꿈 기록과 풀이, 타로 기록, 친구 연결과 친구의 답변(답한 사람의 닉네임과 관계 포함). Google 계정의 이메일은 로그인 확인에만 쓰이고 다른 사용자에게 보이지 않아요.', '친구에게 보이는 것: 별명, 평소의 결, 오늘의 결, 오늘의 질문에 고른 답, 타고난 오행 하나. 생일, 일기, 기분, 꿈은 보이지 않아요.', 'AI 풀이를 누르면 그때 필요한 내용(결, 오행, 카드, 꿈 글)만 Anthropic의 Claude에 보내 글을 만들어요. 이름과 생일은 보내지 않아요.', '‘마이페이지’에서 언제든 데이터를 내려받거나 계정과 기록을 모두 삭제할 수 있어요. AI 풀이 하루 횟수를 세는 표시(임의의 계정 번호와 시각)만 당일에는 지워지지 않아요.', '만 14세 미만은 보호자의 동의 없이 로그인 기능을 쓸 수 없어요.'],
 };

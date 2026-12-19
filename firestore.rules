@@ -111,7 +111,7 @@ service cloud.firestore {
         function score(v) { return v is int && v >= 1 && v <= 5; }
         allow read: if signedIn() && (me() == uid || invite(code).owner == me());
         allow create, update: if signedIn() && me() == uid && invite(code).on && invite(code).owner != me()
-          && request.resource.data.keys().hasOnly(['name', 'a', 'at']) && text(request.resource.data.name, 20) && request.resource.data.at == request.time
+          && request.resource.data.keys().hasOnly(['name', 'a', 'r', 'at']) && (!('r' in request.resource.data) || request.resource.data.r in ['bestie', 'friend', 'lover', 'family', 'work', 'new']) && text(request.resource.data.name, 20) && request.resource.data.at == request.time
           && request.resource.data.a is list && request.resource.data.a.size() == 12
           && score(request.resource.data.a[0]) && score(request.resource.data.a[1]) && score(request.resource.data.a[2]) && score(request.resource.data.a[3])
           && score(request.resource.data.a[4]) && score(request.resource.data.a[5]) && score(request.resource.data.a[6]) && score(request.resource.data.a[7])

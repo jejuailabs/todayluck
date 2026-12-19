@@ -108,8 +108,8 @@ export async function myInvite(renew = false) {
 }
 export async function renameInvite() { if (isMember() && state.invite) await F.updateDoc(ref('invites', state.invite), { name: state.profile.name || '' }).catch(() => {}); }
 export async function readInvite(c) { await init(); const d = await F.getDoc(ref('invites', c)); return d.exists() && d.data().on ? { code: c, ...d.data(), mine: d.data().owner === cloud.user?.uid } : null; }
-export async function sendAnswer(c, answers, name) {
-  const u = await guest(); await F.setDoc(ref('invites', c, 'answers', u.uid), { name: String(name || '').slice(0, 20), a: answers, at: F.serverTimestamp() });
+export async function sendAnswer(c, answers, name, rel) {
+  const u = await guest(); await F.setDoc(ref('invites', c, 'answers', u.uid), { name: String(name || '').slice(0, 20), a: answers, r: rel, at: F.serverTimestamp() });
   state.given[c] = Date.now(); state.dirty.main = Date.now(); saveQuiet(); if (isMember()) flush();
 }
 const pair = (a, b) => [a, b].sort().join('_');

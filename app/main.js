@@ -9,7 +9,7 @@ import * as W from './flow.js';
 import * as M from './media.js';
 import { startSpread, drawCards } from './spread.js';
 import { allowed } from './plans.js';
-import { TYPES, TYPE_IDS, QUIZ, RITUAL_ELEMENT, ELEMENTS, scoreQuiz, scoreCheck, scoreDaily, dailyItems, CORE, REST, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, rng, daily } from './engine.js';
+import { RELS, TYPES, TYPE_IDS, QUIZ, RITUAL_ELEMENT, ELEMENTS, scoreQuiz, scoreCheck, scoreDaily, dailyItems, CORE, REST, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, rng, daily } from './engine.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), dialog = $('#dialog'), body = $('#dialogBody');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -76,7 +76,7 @@ function shell() {
 
 // ---------------------------------------------------------------- plays
 function startScene(kind) {
-  const d = S.reading(), data = V.sceneData(d), mount = $('#sceneMount'), task = active = { kind, d, selected: new Set(), index: 2, running: false, done: false };
+  const d = S.reading(), data = V.sceneData(d), mount = $('#sceneMount'), task = active = { kind, d, data, selected: new Set(), index: 2, running: false, done: false };
   const classic = () => createRitualScene(mount, kind, data, { onAction: sceneAction, onProgress: numbers, onComplete: finish });
   const recover = () => { if (active !== task) return; scene = classic(); if (task.running && !scene?.run({ index: task.index })) finish(); };
   scene = LIVE_KINDS.includes(kind) ? createLiveScene(mount, kind, data, { onBegin: begin, onComplete: finish, onFail: recover }) : classic();
@@ -89,10 +89,19 @@ function paintSpread(n) {
     onFinish: () => { if (spread !== mine) return; mine.done = { id, n, topic, cards }; S.keep(S.today(), 'spreads', mine.done); const box = $('#spreadResult'); box.innerHTML = V.spreadResult(mine.done); box.hidden = false; say(`<strong>${t('resultReady')}</strong>`); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 }
 function numbers(n) { const row = $('#numberProgress'); if (!row || !active) return; row.innerHTML = active.d.numbers.map((x, i) => `<span ${i < n ? 'class="revealed"' : ''}>${i < n ? String(x).padStart(2, '0') : '?'}</span>`).join(''); if (active.running) $('#ritualStatus').textContent = `${n} / 6`; }
-function band(id) { if (active?.kind !== 'frequency' || active.running || active.done) return; active.selected.add(id); scene?.select(id); $(`[data-band="${id}"]`)?.setAttribute('aria-pressed', 'true'); const n = active.selected.size; $('#ritualPrimary').disabled = n < 3; $('#ritualStatus').textContent = n === 3 ? t('signalReady') : t('signalN', { n }); }
+/** A signal with nothing in it yet asks first; one picked by hand can be changed by pressing it again. */
+function band(id) { if (active?.kind !== 'frequency' || active.running || active.done || !V.SIGNALS.includes(id)) return; if (!V.signalValue(id) || (active.selected.has(id) && V.signalByHand(id))) return open(V.signalBox(id)); light(id); }
+function light(id) {
+  active.selected.add(id); scene?.select(id); const n = active.selected.size, full = V.SIGNALS.length; document.querySelectorAll('[data-band]').forEach(x => { x.outerHTML = V.signalButton(x.dataset.band, active.selected.has(x.dataset.band)); });
+  $('#ritualPrimary').disabled = n < full; $('#ritualPrimary').classList.toggle('ready', n === full); $('#ritualStatus').textContent = n === full ? t('signalReady') : t('signalN', { n }); navigator.vibrate?.(6 + n * 5);
+}
+function pickSignal(x) {
+  const [id, v] = x.split(':'); if (active?.kind !== 'frequency' || active.running || active.done) return; if (id === 'job') S.setProfile({ job: v }); else if (id === 'mood') celebrate(S.setDay(S.today(), { mood: +v })); else S.setProfile({ pick: { ...S.state.profile.pick, [id === 'zodiac' ? 'sign' : id]: +v } });
+  dialog.close(); active.d = S.reading(); Object.assign(active.data, V.sceneData(active.d)); light(id);
+}
 function sceneAction(a) { if (!active || active.running || busy) return; if (a.startsWith('band:')) band(a.slice(5)); else play(a.startsWith('card:') ? +a.slice(5) : undefined); }
 function play(index = 2) {
-  if (!active || active.running || busy) return; if (active.done) { $('#ritualResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (active.kind === 'frequency' && active.selected.size < 3) return toast(t('signalNeed'));
+  if (!active || active.running || busy) return; if (active.done) { $('#ritualResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (active.kind === 'frequency' && active.selected.size < V.SIGNALS.length) return toast(t('signalNeed'));
   begin(index); if (!scene?.run({ index })) { const task = active; setTimeout(() => { if (active === task) finish(); }, 900); }
 }
 function begin(index = active?.index ?? 2) { if (!active || active.running || active.done) return; Object.assign(active, { index, running: true }); const x = t(active.kind + 'Run'), b = $('#ritualPrimary'); b.disabled = true; b.textContent = x; $('#ritualStatus').textContent = x; $('#sceneCaption').textContent = x; }
@@ -103,7 +112,7 @@ function finish() {
 }
 function replay() {
   if (!active || busy) return; active.done = active.running = false; active.selected.clear(); scene?.reset(); $('#ritualResult').hidden = true; const c = $('#sceneCaption'), b = $('#ritualPrimary'), k = active.kind; c.hidden = false; c.textContent = t(k + 'Cap'); b.disabled = k === 'frequency'; b.innerHTML = `${t(k + 'Btn')} ${V.arrow}`;
-  $('#ritualStatus').textContent = k === 'frequency' ? t('signalN', { n: 0 }) : t('directTouch'); document.querySelectorAll('[data-band]').forEach(x => x.setAttribute('aria-pressed', 'false')); if (k === 'numbers') numbers(0); scrollTo({ top: 0, behavior: 'instant' });
+  $('#ritualStatus').textContent = k === 'frequency' ? t('signalN', { n: 0 }) : t('directTouch'); document.querySelectorAll('[data-band]').forEach(x => x.setAttribute('aria-pressed', 'false')); b.classList.remove('ready'); if (k === 'numbers') numbers(0); scrollTo({ top: 0, behavior: 'instant' });
 }
 
 // ---------------------------------------------------------------- sharing
@@ -152,7 +161,7 @@ function newQuiz(peer = false) { const r = rng(S.state.profile.seed + (peer ? in
 async function answer(v) {
   const q = quiz; if (!q || q.lock) return; q.a[q.order[q.i]] = v; if (q.mode === 'core' || q.mode === 'deep') setDraft(q.mode, Array.from({ length: 120 }, (_, k) => q.a[k] || 0).join('')); if (q.i < q.order.length - 1) { q.i++; paint(); $('.statement').focus({ preventScroll: true }); return; }
   if (!q.invite) return finishCheck(q); const axes = scoreQuiz(q.a);
-  q.lock = true; try { await C.sendAnswer(inv.code, q.a, q.name); quiz = null; app.innerHTML = V.answerDone(inv, typeFromAxes(axes)); scrollTo(0, 0); } catch (e) { console.warn(e.code || e.message); q.lock = false; toast(t('cloudOff')); }
+  q.lock = true; try { await C.sendAnswer(inv.code, q.a, q.name, q.rel); quiz = null; app.innerHTML = V.answerDone(inv, typeFromAxes(axes)); scrollTo(0, 0); } catch (e) { console.warn(e.code || e.message); q.lock = false; toast(t('cloudOff')); }
 }
 function testAnswer(i) { const id = route.split('/')[1], x = L.tests[id]; test.a.push(i); if (test.a.length === x.q.length) { const n = [0, 0, 0, 0]; test.a.forEach(k => n[k]++); const m = Math.max(...n); test.done = test.a.findLast(k => n[k] === m); S.state.tests[id] = test.done; S.touch(); } paint(); $('.statement')?.focus({ preventScroll: true }); }
 function dream(text, extra) {
@@ -191,6 +200,7 @@ const actions = {
   'ask-question': () => { const q = V.question(S.reading()); share(t('qShare', { q: q.q, a: q.a[0], b: q.a[1] }), M.typeLink('', 'home')); },
   'test-again': () => { test = { a: [] }; paint(); }, 'quiz-back': () => { if (quiz?.i) { quiz.i--; paint(); } }, befriend,
   logout: async () => { try { await C.signOut(); } catch { return toast(t('offline')); } go('home'); },
+  answer: b => { const x = C.cloud.answers?.find(a => a.id === b.dataset.id); if (x) open(V.answerBox(x)); },
   'invite-new': () => open(V.confirmBox(t('inviteNewAsk'), t('inviteNew'), 'invite-renew')), 'invite-renew': () => { dialog.close(); invite(true); },
   delete: () => open(V.confirmBox(t('deleteAsk'), t('deleteYes'), 'delete-yes', true)), 'delete-yes': removeAll, export: exportAll, reminder: () => { M.download(M.reminderFile(), 'todayluck-daily.ics'); toast(t('reminderNote')); },
   install: async () => { const e = window.installEvent; if (e) { window.installEvent = null; e.prompt(); $('#installButton').hidden = true; } },
@@ -207,7 +217,7 @@ const meetUrl = () => `${location.origin}/#meet/${W.meetCode()}`;
 function month(n) { const [y, m] = view.month.split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + n, 1)); view.month = d.toISOString().slice(0, 7); paint(); }
 document.addEventListener('click', e => {
   if (e.target === dialog) return dialog.close(); const b = e.target.closest('button'); if (!b) { if (e.target.closest('.menu-grid a')) dialog.close(); return; } const d = b.dataset;
-  if (d.action) return actions[d.action]?.(b); if (d.route) return go(d.route); if (d.band) return band(d.band); if (d.answer) return answer(+d.answer); if (d.test) return testAnswer(+d.test);
+  if (d.action) return actions[d.action]?.(b); if (d.route) return go(d.route); if (d.band) return band(d.band); if (d.pick) return pickSignal(d.pick); if (d.answer) return answer(+d.answer); if (d.test) return testAnswer(+d.test);
   if (d.topic) { topic = +d.topic; const y = scrollY; paint(); return scrollTo({ top: y, behavior: 'instant' }); } if (d.tab) { Object.assign(arch, { tab: d.tab, n: 10 }); arch.open.clear(); return repaint(); }
   if (d.mood) { const f = b.closest('.mood-form'), date = f.dataset.date; celebrate(S.setDay(date, { mood: +d.mood })); if (date === S.today()) f.note.placeholder = V.moodHint(+d.mood); return reply(b, V.moodReply(date), { n: 3 + +d.mood * 2, glyph: V.MOOD[d.mood - 1], up: +d.mood > 2 }); }
   if (d.q) { S.setDay(S.today(), { q: d.q }); return reply(b, V.questionReply(), { n: 16, colors: ['#c8ff2e', '#f45f53', '#243ed3', '#f3b33d'] }); }
@@ -225,7 +235,7 @@ document.addEventListener('change', async e => {
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, d = new FormData(f);
   if (f.classList.contains('mood-form')) return f.note.blur();
-  if (f.id === 'answerStart') { quiz = newQuiz(true); quiz.name = d.get('name').trim(); if (!S.state.profile.name && quiz.name) S.setProfile({ name: quiz.name }); paint(); return scrollTo(0, 0); }
+  if (f.id === 'answerStart') { const nick = d.get('name').trim(), rel = d.get('rel'); if (!nick) { f.name.focus(); return toast(t('rlNeedNick')); } if (!Object.hasOwn(RELS, rel || '')) return toast(t('rlNeedRel')); quiz = newQuiz(true); quiz.name = nick; quiz.rel = rel; paint(); return scrollTo(0, 0); }
   if (f.id === 'placeForm') { const on = !!d.get('on'); setSky({ p: d.get('place'), on, job: !!d.get('job') }); if (route === 'start') { toast(t('placeSaved')); return flow.placed(); } dialog.close(); toast(t('placeSaved')); paint(); if (on && !C.member()) auth(false); return; }
   if (f.id === 'profileForm') { const birth = d.get('birth') || ''; if (birth && (!S.DATE.test(birth) || birth > S.today() || birth < '1900-01-01')) return toast(t('badDate')); const type = d.get('type') || '', patch = { name: d.get('name').trim().slice(0, 20), birth, time: birth ? d.get('time') || '' : '', zone: d.get('zone'), job: d.get('job') || '' }; if (type !== S.state.profile.type) Object.assign(patch, { type, axes: axesFromType(type) }); S.setProfile(patch); C.renameInvite(); dialog.close(); toast(t('saved')); return V.RITUALS.includes(route) && active?.done ? null : render(); }
   if (f.id === 'compatForm') { const p = S.state.profile, mine = d.get('mine'), other = d.get('other'), birth = d.get('birth'); if (!mine || !other) return toast(t('theirType')); rep = { other, birth, html: V.chemCard({ axes: mine === p.type ? p.axes : axesFromType(mine), el: p.birth ? stemElement(pillars(p.birth, p.time, p.zone).day[0]) : -1 }, { axes: axesFromType(other), el: birth ? stemElement(pillars(birth, '', p.zone).day[0]) : -1 }, t('you')) }; $('#compatResult').innerHTML = rep.html; $('#compatResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }

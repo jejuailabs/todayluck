@@ -3,12 +3,14 @@ import check from './check-ja.js';
 import react from './react-ja.js';
 import sky from './sky-ja.js';
 import flow from './flow-ja.js';
+import peer from './rel-ja.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
+  peer,
   ui: {
     brandLine: '今日のわたしを引いてみて。', metaDesc: '毎日ちょっとずつ違う自分を引いて、クッキーを割って、タロットをめくって、友だちとシェアしよう。',
     navHome: '今日', navMe: 'わたし', navFriends: '友だち', navRecords: '記録', menu: 'メニュー', close: '閉じる', home: 'ホーム',
@@ -18,11 +20,11 @@ export default {
     vibe: '今日のバイブ', usual: 'いつも', edit: '編集', unset: '未設定', today: '今日', save: '保存', cancel: 'キャンセル', next: '次へ', back: '戻る', more: 'くわしく', start: 'はじめる', share: 'シェア', done: '完了', loading: '読み込み中…', retry: 'もう一度試す', confirm: '確認',
     animal: '干支', sign: '星座', tarot: 'タロット', cookieTag: '今日のひとこと', canvasLabel: '操作できる3Dオブジェクト。Enterキーでも動かせます。',
     drawTitle: '今日のわたしを<br>引いてみて。', drawShort: '今日のバイブ', drawDesc: 'レバーを引いて、今日のわたしに会いましょう。', drawRun: '紙が出ています…', drawCap: 'レバーを下まで引いてください。',
-    frequencyTitle: '今日の周波数に<br>合わせて。', frequencyShort: '今日の周波数', frequencyDesc: '干支・星座・タロットの信号をつけてダイヤルを回すと、今日の四つの流れが見えてきます。', frequencyBtn: '周波数を合わせる', frequencyRun: '周波数を探しています…', frequencyCap: '三つのボタンをつけてから、ダイヤルを押してください。',
+    frequencyTitle: '今日の周波数に<br>合わせて。', frequencyShort: '今日の周波数', frequencyDesc: '干支・星座・仕事・今日の気分・タロット。信号を一つつけるたびに、ダイヤルがもっと大きく回ります。', frequencyBtn: '周波数を合わせる', frequencyRun: '周波数を探しています…', frequencyCap: '五つのボタンをつけてから、ダイヤルを押してください。',
     cookieTitle: '今日の<br>フォーチュンクッキー', cookieShort: 'クッキー', cookieDesc: 'サクッと割って、今日のひとことを取り出しましょう。', cookieBtn: 'クッキーを割る', cookieRun: '割れています…', cookieCap: 'クッキーをつかんで、横に引いてください。',
     tarotTitle: '今日の<br>タロット', tarotShort: 'タロット', tarotDesc: '気になるカードを選んでください。今日のカードは一日一枚です。', tarotBtn: 'カードを引く', tarotRun: 'めくっています…', tarotCap: '気になるカードを押すか、引き出してください。',
     numbersTitle: '今日の<br>ラッキーナンバー', numbersShort: 'ラッキーナンバー', numbersDesc: 'ボールを回して、1から45までの六つの数字に出会いましょう。', numbersBtn: '数字を引く', numbersRun: '数字を引いています…', numbersCap: 'ハンドルを押してスタート。',
-    directTouch: 'オブジェクトに直接さわってもOK。', signalN: '信号 {n}/3', signalReady: '信号 3/3 · ダイヤルを回してください。', signalNeed: '先に三つの信号をつけてください。', resultBtn: '今日の結果を見る', resultReady: '今日の結果が出ました。', otherPlay: '今日のほかの遊び', replay: 'もう一度 ↻', videoBtn: '9:16動画', imageBtn: '画像カード', shareFriend: '友だちにシェア ↗', toFriends: '友だちと比べる', toRecords: 'わたしの記録',
+    directTouch: 'オブジェクトに直接さわってもOK。', signalN: '信号 {n}/5', signalReady: '信号 5/5 · ダイヤルを回してください！', signalNeed: '五つの信号をすべてつけると結果が出ます。', resultBtn: '今日の結果を見る', resultReady: '今日の結果が出ました。', otherPlay: '今日のほかの遊び', replay: 'もう一度 ↻', videoBtn: '9:16動画', imageBtn: '画像カード', shareFriend: '友だちにシェア ↗', toFriends: '友だちと比べる', toRecords: 'わたしの記録',
     videoMaking: '縦動画を作っています…', videoDone: '動画ができました。', videoNo: 'このブラウザでは動画を保存できません。画像カードをお試しください。', imageDone: '画像カードができました。', copied: 'コピーしました。', copyFail: '下の文を長押ししてコピーしてください。', saved: '保存しました。',
     drawResult: 'いつもは{a}、今日は{b}寄り。', drawResultNoBase: '今日のわたしは{b}寄り。', drawSame: '今日もいつものわたしのまま！ {b}', why: 'どうしてこの結果？', whyMoon: '今日の月', noBirth: '誕生日を入れると、干支と星座も合わせて読みます。', addBirth: '誕生日を入れる', doThis: '今日やってみること', love: 'こころ', work: '仕事', money: 'お金', body: '活力',
     fiveEnergy: '今日の五つの気', energyTop: '今日は「{x}」の気がいちばん強め。', energyLack: '「{x}」の気を少し足してみて。', numbersNote: '遊びの数字です。当せんとは関係ありません。', freqNote: '真ん中から離れるほど、今日はそちらに傾いています。',
@@ -34,7 +36,7 @@ story: '絵の物語', inLove: '恋愛', inWork: '仕事', careful: '気をつ�
     exportData: 'データをダウンロード', deleteAccount: 'アカウントと記録を削除', deleteAsk: 'すべての記録、友だちとのつながり、友だちの回答が完全に削除され、元に戻せません。削除しますか？', deleteYes: '完全に削除', deleted: 'すべて削除しました。', reLogin: '安全のため、もう一度ログインしてから削除してください。', language: '言語', privacy: 'プライバシー', reminder: '毎日のお知らせ（カレンダー）', reminderNote: '毎朝9時の予定が入ったファイルをダウンロードしました。', install: 'アプリとして追加', wipeLocal: 'この端末の記録を消す',
     friendsTitle: '友だち', friendsLead: '友だちから見たわたしはどんなバイブ？ リンクひとつで聞いて、毎日のバイブをシェアしましょう。', inviteCta: '友だちに聞いてみる', inviteText: 'あなたから見たわたしって、どんな人？ 1分だけ選んでみて！', inviteLink: 'わたしの招待リンク', inviteNew: '新しいリンクを作る', inviteNewAsk: '今のリンクは使えなくなります。もらった回答と友だちはそのまま残ります。', needLogin: '友だち機能にはログインが必要です。', answersN: '{n}人が答えました', answersNone: 'まだ回答がありません。リンクを送ってみましょう。', peerResult: '友だちから見たわたし', gapSame: 'いちばん近かったところ：{x}', gapDiff: 'いちばん違ったところ：{x}',
     friendList: '友だち {n}人', friendEmpty: '招待リンクから来た友だちがここに表示されます。', friendNotYet: '今日はまだ', chemWith: '{name}さんとの相性', sendEnergy: '気を送る', sentEnergy: '{name}さんに「{x}」の気を送りました。', gotEnergy: '{name}さんが「{x}」の気を送ってくれました。', sentToday: '今日は送信済み', removeFriend: '友だちをやめる', removeAsk: '{name}さんとのつながりを解除しますか？ お互いの今日のバイブが見えなくなります。',
-    inviteHi: '{name}さんからの質問', inviteQ: 'あなたから見た{name}さんは、どんな人？', answerCta: '1分で答える', answerThanks: 'ありがとう！ 回答を届けました。', answerSaw: 'あなたから見た{name}さんは', answerNext: '自分の今日も引いてみる', beFriends: '{name}さんと友だちになる', nowFriends: '{name}さんと友だちになりました！', inviteGone: 'この招待リンクはもう使えません。', inviteMine: '自分で作ったリンクです。友だちに送ってください。', answerAnon: '相手には、入力したニックネームと回答が見えます。', yourName: 'あなたのニックネーム（任意）', someone: '友だち', dailyQ: '今日の質問', dailyQFriends: '友だちの選択',
+    inviteHi: '{name}さんからの質問', inviteQ: 'あなたから見た{name}さんは、どんな人？', answerThanks: 'ありがとう！ 回答を届けました。', answerSaw: 'あなたから見た{name}さんは', answerNext: '自分の今日も引いてみる', beFriends: '{name}さんと友だちになる', nowFriends: '{name}さんと友だちになりました！', inviteGone: 'この招待リンクはもう使えません。', inviteMine: '自分で作ったリンクです。友だちに送ってください。', someone: '友だち', dailyQ: '今日の質問', dailyQFriends: '友だちの選択',
     recordsTitle: 'わたしの記録', recordsLead: '一日一日のバイブがカレンダーにたまっていきます。', calPrev: '前の月', calNext: '次の月', moodQ: '実際、今日はどうだった？', moods: ['つらい', 'いまいち', 'まあまあ', 'いい感じ', '最高'], note: 'ひとこと日記', notePh: '今日をひとことで残そう', dayEmpty: 'この日の記録はありません。', insight: 'わたしのパターン', insightNeed: 'あと{n}日気分を残すと、パターンが見えてきます。', insightBest: '「{x}」の気が強い日に、いちばん気分がよかったみたい。', insightMode: 'いちばんよく出会ったバイブは{x}。', insightAvg: '最近の気分の平均 {n}/5', weekEnergy: 'この7日間の気', badges: '集めたバッジ', daysPlayed: 'いっしょに過ごした日 {n}日', weekday: ['日', '月', '火', '水', '木', '金', '土'],
     reportOpen: '見る', sajuTitle: '四柱推命', sajuLead: '生まれた瞬間を、四つの柱と八つの文字で広げます。', sajuNeed: '生年月日が必要です。', natalTop: '「{x}」の気をいちばん多く持って生まれました。', natalLack: 'いちばん少ないのは「{x}」。足すには：', pillarNames: ['時', '日', '月', '年'], dayMaster: 'わたしを表す文字', sajuBasis: '節気は太陽の位置から計算し、年は立春で切り替わるものとします。生まれた時刻は標準時のまま使い、地域ごとの時差補正はしていません。', unknownTime: '不明',
     compatTitle: 'ふたりの相性', compatLead: 'ふたりのバイブと五行から、話のきっかけを見つけましょう。', me: 'わたし', you: '相手', theirType: '相手のバイブ', theirBirth: '相手の誕生日（任意）', compatNote: '相手の情報はこの画面だけで使い、保存しません。', seeResult: '結果を見る', talkTopic: 'いっしょに話してみること', chemSame: '似ているところ', chemDiff: '違うところ',
@@ -90,5 +92,5 @@ story: '絵の物語', inLove: '恋愛', inWork: '仕事', careful: '気をつ�
   year: [['ともに進む月。ひとりで決めていたことを分けてみて。', '自分の色が濃くなる月。やりたいことを前に。'], ['外に出す月。作って、話して、見せて。', '腕がほぐれる月。小さな作業を終えるのに向いています。'], ['収穫の月。整理した分だけ手に残ります。', '現実がはっきりする月。計画を数字で書いてみて。'], ['固める月。欲を減らすと丈夫になります。', '責任の月。休む日を先に決めて。'], ['学ぶ月。いい先生や本に出会えそう。', '満たす月。急がずに受け取って。']],
   chem: { same: ['充電の仕方が同じ。休みの日がよく合います。', '同じほうを見ているので、話が早い。', '気持ちの読み方が似ています。', '一日のリズムが近いです。'], diff: ['充電の仕方が違います。会う時間を先に決めると楽。', 'ひとりは星を、ひとりは道を見ます。合わせれば地図に。', 'ひとりは抱きしめ、ひとりは解決します。順番だけ合わせて。', '即興と計画の出会い。半分決めて、半分空けておいて。'], el: { same: '五行が同じで、言わなくても通じます。', feed: 'ひとりの五行が、もうひとりを元気づけます。', spark: '五行がお互いを刺激します。緊張が面白さになる仲。' }, topics: ['最近いちばん笑ったこと', 'このごろひとりで考えていること', 'いっしょに行ってみたい場所', 'お互いにありがたかった瞬間', '子どものころ好きだったもの', 'つらいときにしてほしいこと'] },
   badges: { first: ['はじめの一枚', '初めて今日のわたしを引きました'], full: ['五行コンプリート', '一日で五つの遊びを全部しました'], s3: ['3日連続', '3日続けて会いました'], s7: ['一週間', '7日続けて会いました'], s30: ['一か月', '30日続けて会いました'], vibes8: ['バイブ収集家', '8つのバイブに出会いました'], vibes16: ['バイブマスター', '16のバイブ全部に出会いました'], mood7: ['こころの記録係', '気分を7日残しました'], peer3: ['多面体', '友だち3人が答えてくれました'], friend3: ['わたしの味方', '友だち3人とつながりました'] },
-  privacy: ['TODAYLUCKは記録をこの端末に保存します。ログインするか、友だちの招待に答えたときだけ、Google Firebase（ソウルリージョン）に保存します。', '保存するもの：ニックネーム、生年月日と生まれた時刻（入力した場合）、診断結果、毎日の遊びの結果、気分とひとこと日記、夢の記録と読み解き、タロットの記録、友だちとのつながりと友だちの回答。Googleアカウントのメールアドレスはログイン確認だけに使い、ほかの利用者には見えません。', '友だちに見えるもの：ニックネーム、いつものバイブ、今日のバイブ、今日の質問で選んだ答え、生まれ持った五行ひとつ。誕生日、日記、気分、夢は見えません。', 'AIの読み解きを押すと、必要な内容（バイブ、五行、カード、夢の文章）だけをAnthropicのClaudeに送って文章を作ります。名前と誕生日は送りません。', '「マイページ」から、いつでもデータをダウンロードしたり、アカウントと記録をすべて削除したりできます。AI読み解きの一日の回数を数える印（ランダムなアカウント番号と時刻）だけは、その日のうちは消えません。', '14歳未満の方は、保護者の同意なしにログイン機能を使えません。'],
+  privacy: ['TODAYLUCKは記録をこの端末に保存します。ログインするか、友だちの招待に答えたときだけ、Google Firebase（ソウルリージョン）に保存します。', '保存するもの：ニックネーム、生年月日と生まれた時刻（入力した場合）、診断結果、毎日の遊びの結果、気分とひとこと日記、夢の記録と読み解き、タロットの記録、友だちとのつながりと友だちの回答（答えた人のニックネームと関係を含む）。Googleアカウントのメールアドレスはログイン確認だけに使い、ほかの利用者には見えません。', '友だちに見えるもの：ニックネーム、いつものバイブ、今日のバイブ、今日の質問で選んだ答え、生まれ持った五行ひとつ。誕生日、日記、気分、夢は見えません。', 'AIの読み解きを押すと、必要な内容（バイブ、五行、カード、夢の文章）だけをAnthropicのClaudeに送って文章を作ります。名前と誕生日は送りません。', '「マイページ」から、いつでもデータをダウンロードしたり、アカウントと記録をすべて削除したりできます。AI読み解きの一日の回数を数える印（ランダムなアカウント番号と時刻）だけは、その日のうちは消えません。', '14歳未満の方は、保護者の同意なしにログイン機能を使えません。'],
 };

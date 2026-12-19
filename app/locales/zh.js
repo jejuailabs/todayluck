@@ -3,12 +3,14 @@ import check from './check-zh.js';
 import react from './react-zh.js';
 import sky from './sky-zh.js';
 import flow from './flow-zh.js';
+import peer from './rel-zh.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
+  peer,
   ui: {
     brandLine: '抽出今天的你。', metaDesc: '拉一下拉杆，掰开饼干，翻开塔罗。每天遇见有点不一样的自己，再分享给朋友。',
     navHome: '今天', navMe: '我的气场', navFriends: '朋友', navRecords: '记录', menu: '全部菜单', close: '关闭', home: '首页',
@@ -18,11 +20,11 @@ export default {
     vibe: '今日气场', usual: '平时', edit: '修改', unset: '未设置', today: '今天', save: '保存', cancel: '取消', next: '下一步', back: '返回', more: '详情', start: '开始', share: '分享', done: '完成', loading: '加载中…', retry: '再试一次', confirm: '确认一下',
     animal: '生肖', sign: '星座', tarot: '塔罗', cookieTag: '今日一句', canvasLabel: '可操作的 3D 物件，也可以按回车键启动。',
     drawTitle: '抽出<br>今天的我。', drawShort: '今日气场', drawDesc: '拉下拉杆，看看今天的你是谁。', drawRun: '正在出纸…', drawCap: '把拉杆一直拉到底。',
-    frequencyTitle: '调到<br>今天的频率。', frequencyShort: '今日频率', frequencyDesc: '打开生肖、星座、塔罗三个信号，再转动旋钮，就能看到今天的四种走向。', frequencyBtn: '开始调频', frequencyRun: '正在搜索信号…', frequencyCap: '先打开三个按钮，再按下旋钮。',
+    frequencyTitle: '调到<br>今天的频率。', frequencyShort: '今日频率', frequencyDesc: '生肖、星座、工作、今天的心情、塔罗。每打开一个信号，旋钮就转得更大。', frequencyBtn: '开始调频', frequencyRun: '正在搜索信号…', frequencyCap: '先打开五个按钮，再按下旋钮。',
     cookieTitle: '今天的<br>幸运饼干', cookieShort: '幸运饼干', cookieDesc: '掰开酥脆的饼干，取出今天的一句话。', cookieBtn: '掰开饼干', cookieRun: '饼干正在裂开…', cookieCap: '抓住饼干，向两边拉开。',
     tarotTitle: '今天的<br>塔罗', tarotShort: '今日塔罗', tarotDesc: '选一张吸引你的牌。每天只有一张属于你的牌。', tarotBtn: '抽一张牌', tarotRun: '正在翻牌…', tarotCap: '点一下吸引你的牌，或者把它拖出来。',
     numbersTitle: '今天的<br>幸运数字', numbersShort: '幸运数字', numbersDesc: '转动小球，遇见 1 到 45 之间的六个数字。', numbersBtn: '抽数字', numbersRun: '正在抽取…', numbersCap: '按下手柄开始。',
-    directTouch: '也可以直接触碰物件。', signalN: '信号 {n}/3', signalReady: '信号 3/3 · 转动旋钮吧。', signalNeed: '请先打开三个信号。', resultBtn: '查看今日结果', resultReady: '今天的结果出来了。', otherPlay: '今天的其他玩法', replay: '再玩一次 ↻', videoBtn: '9:16 视频', imageBtn: '图片卡', shareFriend: '分享给朋友 ↗', toFriends: '和朋友比一比', toRecords: '我的记录',
+    directTouch: '也可以直接触碰物件。', signalN: '信号 {n}/5', signalReady: '信号 5/5 · 转动旋钮吧！', signalNeed: '五个信号都打开才能看到结果。', resultBtn: '查看今日结果', resultReady: '今天的结果出来了。', otherPlay: '今天的其他玩法', replay: '再玩一次 ↻', videoBtn: '9:16 视频', imageBtn: '图片卡', shareFriend: '分享给朋友 ↗', toFriends: '和朋友比一比', toRecords: '我的记录',
     videoMaking: '正在制作竖屏视频…', videoDone: '视频做好了。', videoNo: '这个浏览器无法保存视频，试试图片卡吧。', imageDone: '图片卡做好了。', copied: '已复制。', copyFail: '请长按下面的文字复制。', saved: '已保存。',
     drawResult: '平时是{a}，今天更接近{b}。', drawResultNoBase: '今天的我更接近{b}。', drawSame: '今天也是平时的自己！{b}', why: '为什么是这个结果？', whyMoon: '今天的月亮', noBirth: '填写生日后，会把生肖和星座也一起看。', addBirth: '填写生日', doThis: '今天试试看', love: '心情', work: '工作', money: '财务', body: '活力',
     fiveEnergy: '今天的五种能量', energyTop: '今天「{x}」的能量最强。', energyLack: '补充一点「{x}」的能量吧。', numbersNote: '只是图个开心，与中奖无关。', freqNote: '离中间越远，说明今天越偏向那一边。',
@@ -34,7 +36,7 @@ story: '画面故事', inLove: '爱情', inWork: '工作', careful: '留意', tr
     exportData: '下载我的数据', deleteAccount: '删除账号和记录', deleteAsk: '所有记录、朋友连接和朋友的回答都会被永久删除，无法恢复。确定删除吗？', deleteYes: '永久删除', deleted: '已全部删除。', reLogin: '为了安全，请重新登录后再删除。', language: '语言', privacy: '隐私说明', reminder: '每日提醒（日历）', reminderNote: '已下载日历文件，每天早上 9 点提醒。', install: '安装为应用', wipeLocal: '清除这台设备上的记录',
     friendsTitle: '朋友', friendsLead: '朋友眼中的你是什么气场？用一个链接问问看，再分享每天的气场。', inviteCta: '问问朋友', inviteText: '你眼中的我是怎样的人？只要 1 分钟！', inviteLink: '我的邀请链接', inviteNew: '生成新链接', inviteNewAsk: '现在的链接将无法再使用。已收到的回答和朋友会保留。', needLogin: '使用朋友功能需要登录。', answersN: '{n} 人回答了', answersNone: '还没有回答，把链接发出去吧。', peerResult: '朋友眼中的我', gapSame: '看法最接近的地方：{x}', gapDiff: '看法差别最大的地方：{x}',
     friendList: '我的朋友 {n} 人', friendEmpty: '通过邀请链接来的朋友会显示在这里。', friendNotYet: '今天还没抽', chemWith: '和{name}的默契', sendEnergy: '送出能量', sentEnergy: '已把「{x}」能量送给{name}。', gotEnergy: '{name}送来了「{x}」能量。', sentToday: '今天已送', removeFriend: '解除朋友', removeAsk: '要和{name}解除连接吗？之后将看不到彼此的今日气场。',
-    inviteHi: '{name}想问问你', inviteQ: '你眼中的{name}是怎样的人？', answerCta: '1 分钟回答', answerThanks: '谢谢！回答已送到。', answerSaw: '你眼中的{name}是', answerNext: '我也抽一个今天的我', beFriends: '和{name}成为朋友', nowFriends: '你和{name}成为朋友啦！', inviteGone: '这个邀请链接已经失效。', inviteMine: '这是你自己的链接，发给朋友吧。', answerAnon: '对方会看到你填写的昵称和回答。', yourName: '你的昵称（选填）', someone: '朋友', dailyQ: '今日一问', dailyQFriends: '朋友们的选择',
+    inviteHi: '{name}想问问你', inviteQ: '你眼中的{name}是怎样的人？', answerThanks: '谢谢！回答已送到。', answerSaw: '你眼中的{name}是', answerNext: '我也抽一个今天的我', beFriends: '和{name}成为朋友', nowFriends: '你和{name}成为朋友啦！', inviteGone: '这个邀请链接已经失效。', inviteMine: '这是你自己的链接，发给朋友吧。', someone: '朋友', dailyQ: '今日一问', dailyQFriends: '朋友们的选择',
     recordsTitle: '我的记录', recordsLead: '每一天的气场都会收进日历。', calPrev: '上个月', calNext: '下个月', moodQ: '今天实际过得怎么样？', moods: ['很难', '一般', '还行', '不错', '超棒'], note: '一句话日记', notePh: '用一句话记下今天', dayEmpty: '这一天没有记录。', insight: '我的规律', insightNeed: '再记录 {n} 天心情，就能看到规律。', insightBest: '「{x}」能量强的日子，你的心情最好。', insightMode: '最常遇见的气场是{x}。', insightAvg: '最近心情平均 {n}/5', weekEnergy: '最近 7 天的能量', badges: '收集的徽章', daysPlayed: '相伴 {n} 天', weekday: ['日', '一', '二', '三', '四', '五', '六'],
     reportOpen: '查看', sajuTitle: '我的八字', sajuLead: '把出生的那一刻展开成四柱八字。', sajuNeed: '需要出生日期。', natalTop: '你天生「{x}」的能量最多。', natalLack: '「{x}」最少，可以这样补充：', pillarNames: ['时', '日', '月', '年'], dayMaster: '代表你的字', sajuBasis: '节气按太阳位置计算，以立春为一年之始。出生时间直接使用标准时间，不做各地时差校正。', unknownTime: '未知',
     compatTitle: '两人默契', compatLead: '用两个人的气场和五行，找找聊天话题。', me: '我', you: '对方', theirType: '对方的气场', theirBirth: '对方的生日（选填）', compatNote: '对方的信息只在这个页面使用，不会保存。', seeResult: '查看结果', talkTopic: '可以一起聊聊', chemSame: '相似之处', chemDiff: '不同之处',
@@ -90,5 +92,5 @@ story: '画面故事', inLove: '爱情', inWork: '工作', careful: '留意', tr
   year: [['同行的月份。把独自决定的事分享出去。', '个人色彩变浓的月份。把想做的放在前面。'], ['表达的月份。去做、去说、去展示。', '手艺舒展的月份。适合完成小作品。'], ['收获的月份。整理多少，就留下多少。', '现实清晰的月份。把计划写成数字。'], ['夯实的月份。少一点贪心，会更稳固。', '责任的月份。先定好休息日。'], ['学习的月份。会遇到好老师或好书。', '充盈的月份。别着急，慢慢接收。']],
   chem: { same: ['你们充电的方式一样，休息日很合拍。', '看向同一边，聊起来很快。', '读懂心情的方式很像。', '一天的节奏相近。'], diff: ['充电方式不同，提前约好见面时间会更轻松。', '一个看星星，一个看路，合起来就是地图。', '一个给拥抱，一个给办法，对好顺序就行。', '随性遇上计划。一半定好，一半留白。'], el: { same: '五行相同，不说也懂。', feed: '一个人的五行滋养着另一个人。', spark: '五行互相激发，有点张力才有趣。' }, topics: ['最近笑得最开心的事', '最近独自在想的事', '想一起去的地方', '感谢彼此的瞬间', '小时候喜欢的东西', '难过时希望对方做的事'] },
   badges: { first: ['第一次', '第一次抽出今天的我'], full: ['五行齐全', '一天玩完五个小游戏'], s3: ['连续 3 天', '连续 3 天相见'], s7: ['一周', '连续 7 天相见'], s30: ['一个月', '连续 30 天相见'], vibes8: ['气场收藏家', '遇见 8 种气场'], vibes16: ['气场大师', '遇见全部 16 种气场'], mood7: ['心情记录员', '记录了 7 天心情'], peer3: ['多面体', '3 位朋友回答了你'], friend3: ['自己人', '和 3 位朋友连接'] },
-  privacy: ['TODAYLUCK 会把记录保存在这台设备上。只有在你登录或回答朋友的邀请时，才会保存到 Google Firebase（首尔区域）。', '保存的内容：昵称、出生日期和时间（如已填写）、测试结果、每天的游戏结果、心情和一句话日记、梦的记录和解读、塔罗记录、朋友连接和朋友的回答。Google 账号的邮箱只用于确认登录，不会显示给其他用户。', '朋友能看到：昵称、平时的气场、今天的气场、今日一问的选择、一个天生的五行。看不到生日、日记、心情和梦。', '使用 AI 解读时，只会把需要的内容（气场、五行、牌、梦的文字）发送给 Anthropic 的 Claude 来撰写。不会发送姓名和生日。', '在“我的主页”里，可以随时下载数据，或删除账号和全部记录。只有用来计算每日 AI 解读次数的标记（随机账号编号和时间）当天不会被删除。', '未满 14 岁者，未经监护人同意不得使用登录功能。'],
+  privacy: ['TODAYLUCK 会把记录保存在这台设备上。只有在你登录或回答朋友的邀请时，才会保存到 Google Firebase（首尔区域）。', '保存的内容：昵称、出生日期和时间（如已填写）、测试结果、每天的游戏结果、心情和一句话日记、梦的记录和解读、塔罗记录、朋友连接和朋友的回答（包括回答者的昵称和关系）。Google 账号的邮箱只用于确认登录，不会显示给其他用户。', '朋友能看到：昵称、平时的气场、今天的气场、今日一问的选择、一个天生的五行。看不到生日、日记、心情和梦。', '使用 AI 解读时，只会把需要的内容（气场、五行、牌、梦的文字）发送给 Anthropic 的 Claude 来撰写。不会发送姓名和生日。', '在“我的主页”里，可以随时下载数据，或删除账号和全部记录。只有用来计算每日 AI 解读次数的标记（随机账号编号和时间）当天不会被删除。', '未满 14 岁者，未经监护人同意不得使用登录功能。'],
 };

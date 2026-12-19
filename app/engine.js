@@ -24,6 +24,8 @@ export const axesFromType = (id, k = .6) => TYPES[id] ? [...TYPES[id]].map((c, i
 export const legacyType = t => /^[EI][NS][FT][PJ]$/.test(t || '') ? BY_CODE[{ E: 'O', I: 'I' }[t[0]] + { N: 'D', S: 'R' }[t[1]] + { F: 'H', T: 'L' }[t[2]] + { P: 'F', J: 'P' }[t[3]]] : '';
 // 12 statements, three per axis; sign says which end agreeing points to.
 export const QUIZ = [[0, 1], [1, 1], [2, 1], [3, 1], [0, -1], [1, -1], [2, -1], [3, -1], [0, 1], [1, 1], [2, 1], [3, -1]];
+/** How the person answering knows me, and the picture for it. */
+export const RELS = { bestie: '💛', friend: '🎒', lover: '💘', family: '🏠', work: '💼', new: '👋' };
 /** answers: 1..5 per statement */
 export function scoreQuiz(answers) { const s = [0, 0, 0, 0], n = [0, 0, 0, 0]; QUIZ.forEach(([ax, sign], i) => { const a = Number(answers[i]); if (!(a >= 1 && a <= 5)) return; s[ax] += (a - 3) / 2 * sign; n[ax]++; }); return s.map((x, i) => n[i] ? Math.round(x / n[i] * 100) / 100 : 0); }
 
@@ -110,7 +112,7 @@ export const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX
 /** Everything about one person on one date. Same input, same result, on every device. */
 export function daily(profile, date) {
   const who = `${profile.seed || 'guest'}/${profile.birth || ''}`, key = `${date}/${who}`, zone = profile.zone || 'Asia/Seoul', today = pillars(date, '12:00', 'Asia/Seoul'), moon = moonPhase(date);
-  const natal = profile.birth ? pillars(profile.birth, profile.time, zone) : null, animal = animalOf(profile.birth), sign = sunSign(profile.birth, profile.time, zone), tarot = pick(22, key + '/tarot'), jitter = rng(key + '/j');
+  const natal = profile.birth ? pillars(profile.birth, profile.time, zone) : null, hand = profile.pick || {}, animal = profile.birth ? animalOf(profile.birth) : hand.animal ?? -1, sign = profile.birth ? sunSign(profile.birth, profile.time, zone) : hand.sign ?? -1, tarot = pick(22, key + '/tarot'), jitter = rng(key + '/j');
   const base = profile.axes?.some(Boolean) ? profile.axes : axesFromType(profile.type), link = animal < 0 ? null : branchRelation(animal, today.day[1]);
   const parts = { animal: link ? BRANCH_SIGNAL[link] : null, zodiac: sign < 0 ? null : SIGN_SIGNAL[moon.sign].map((x, i) => x * .75 + SIGN_SIGNAL[sign][i] * .25), tarot: TAROT_SIGNAL[tarot] };
   const axes = [0, 1, 2, 3].map(i => Math.round(clamp(.34 * base[i] + .24 * (parts.animal?.[i] ?? 0) + .28 * (parts.zodiac?.[i] ?? 0) + .28 * parts.tarot[i] + (jitter() - .5) * .34, -1, 1) * 100) / 100);
