@@ -4,6 +4,7 @@ import { entries, keptDays, state, today, reading, isDone, playedDays, metTypes,
 import { cloud, member } from './cloud.js';
 import { allowed } from './plans.js';
 import { homeCard } from './sky.js';
+import { card as careCard, log as careLog } from './care.js';
 import { homeCard as tableCard, logTables } from './table.js';
 import { homeCard as charmCard, logCharms } from './charm.js';
 import { guideCard, startBanner, myCards, workReport } from './flow.js';
@@ -83,7 +84,7 @@ export function home() {
       ${identity()}</div>
     <section class="daily-strip"><div class="strip-intro"><h2 class="section-underline">${t('collection')}</h2><p>${t('collectionDesc')}</p></div>
       ${RITUALS.slice(1).map(k => `<button class="daily-item" data-route="${k}" type="button">${img(ASSET[k])}<strong>${t(k + 'Short')}</strong>${isDone(k) ? `<span class="done-dot">${t('doneToday')}</span>` : ''}</button>`).join('')}</section>
-    <div class="home-cards">${startBanner()}${guideCard()}${charmCard()}${tableCard()}${homeCard()}${card(t('moodQ'), moodCard())}${questionCard()}${dailyCard()}</div>
+    <div class="home-cards">${startBanner()}${guideCard()}${charmCard()}${tableCard()}${homeCard()}${card(t('moodQ'), moodCard())}${careCard()}${questionCard()}${dailyCard()}</div>
     <section class="reference-strip"><h2><a href="#me">${t('atlas')} <span>›</span></a></h2><div class="reference-links">${Object.entries(REPORTS).map(([id, k]) => `<a href="#report/${id}">${t(k)}</a>`).join('')}</div></section></section>`;
 }
 
@@ -145,7 +146,7 @@ export function dayLog(date, tab = 'all') {
     (plays || tarot) && on.tarot && L.tarot[x.tarot] && item(t('tarotShort'), `<div class="log-card"><img src="${thumb(x.tarot)}" alt="" loading="lazy"><div><b>${L.tarot[x.tarot][0]}</b><p>${L.tarot[x.tarot][2]}</p></div></div>${longCard(x.tarot)}`),
     ...(tarot ? entries(date, 'spreads').map(s => item(`${t('spreadN', { n: s.n })} · ${t('spreadTopics')[s.topic]}`, `${spreadBody(s)}${s.ai ? `<div class="ai-box">${aiText(s.ai)}</div>` : ''}${drop('spreads', s.id)}`)) : []),
     ...(every || tab === 'dream' ? entries(date, 'dreams').map(s => item(t('dreamTitle'), `<blockquote>${esc(s.text)}</blockquote>${(s.hits || []).filter(i => L.dreams[i]).map(i => `<div class="dream-hit"><b>${L.dreams[i][0]}</b><p>${L.dreams[i][2]}</p></div>`).join('')}${s.ai ? `<div class="ai-box">${aiText(s.ai)}</div>` : ''}${drop('dreams', s.id)}`)) : []),
-    every && entries(date, 'charms').length && item(t('cmTitle'), logCharms(date)), every && entries(date, 'tables').length && item(t('tbTitle'), logTables(entries(date, 'tables'))), every && x.self && item(t('c12'), `<p><b>${coded(x.self.type, x.self.axes)}</b> · ${x.self.type} ${typeName(x.self.type)}</p>${axisBars([{ axes: x.self.axes, color: '#f45f53', label: t('today') }])}`), every && x.saju && item(t('sajuAi'), aiText(x.saju)), every && q && item(t('dailyQ'), `<p>${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>`),
+    every && entries(date, 'charms').length && item(t('cmTitle'), logCharms(date)), every && x.quest?.done && item(t('caQuest'), careLog(x)), every && entries(date, 'tables').length && item(t('tbTitle'), logTables(entries(date, 'tables'))), every && x.self && item(t('c12'), `<p><b>${coded(x.self.type, x.self.axes)}</b> · ${x.self.type} ${typeName(x.self.type)}</p>${axisBars([{ axes: x.self.axes, color: '#f45f53', label: t('today') }])}`), every && x.saju && item(t('sajuAi'), aiText(x.saju)), every && q && item(t('dailyQ'), `<p>${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>`),
     every && (x.mood || x.note) && item(t('moodQ'), `${x.mood ? `<p><b>${t('moods')[x.mood - 1]}</b></p>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}`)].filter(Boolean).join('');
 }
 function archive(v) {

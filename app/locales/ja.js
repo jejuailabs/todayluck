@@ -6,13 +6,14 @@ import flow from './flow-ja.js';
 import peer from './rel-ja.js';
 import charm from './charm-ja.js';
 import table from './table-ja.js';
+import care from './care-ja.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
-  peer, charm, table,
+  peer, charm, table, care,
   ui: {
     brandLine: '今日のわたしを引いてみて。', metaDesc: '毎日ちょっとずつ違う自分を引いて、クッキーを割って、タロットをめくって、友だちとシェアしよう。',
     navHome: '今日', navMe: 'わたし', navFriends: '友だち', navRecords: '記録', menu: 'メニュー', close: '閉じる', home: 'ホーム',

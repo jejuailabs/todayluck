@@ -6,13 +6,14 @@ import flow from './flow-zh.js';
 import peer from './rel-zh.js';
 import charm from './charm-zh.js';
 import table from './table-zh.js';
+import care from './care-zh.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
-  peer, charm, table,
+  peer, charm, table, care,
   ui: {
     brandLine: '抽出今天的你。', metaDesc: '拉一下拉杆，掰开饼干，翻开塔罗。每天遇见有点不一样的自己，再分享给朋友。',
     navHome: '今天', navMe: '我的气场', navFriends: '朋友', navRecords: '记录', menu: '全部菜单', close: '关闭', home: '首页',
