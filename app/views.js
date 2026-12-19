@@ -5,12 +5,14 @@ import { cloud, member } from './cloud.js';
 import { allowed } from './plans.js';
 import { homeCard } from './sky.js';
 import { guideCard, startBanner, myCards, workReport } from './flow.js';
-import { JOBS, ANIMAL } from './work.js';
+import { JOBS } from './work.js';
 import { RELS, TYPES, TYPE_IDS, TYPE_COLOR, AXES, ELEMENTS, ELEMENT_COLOR, RITUAL_ELEMENT, ROMAN, scoreCheck, letters, nuance, STEMS, BRANCHES, scoreQuiz, averageAxes, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, yearFlow, chemistry, moonPhase, addDays } from './engine.js';
 
 export const A = 'daily-play/assets/';
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const img = (src, alt = '', extra = '') => `<img src="${A}${src}.webp" alt="${esc(alt)}" ${extra}>`;
+/** The picture of a birth animal (0 = rat) or a star sign (0 = Aries). */
+export const luckImg = (kind, i, small = true, extra = '') => img(`${kind}/${String(i).padStart(2, '0')}${small ? '-s' : ''}`, '', extra);
 export const vibeImg = (id, small, extra = '') => img(`vibe/${id}${small ? '-s' : ''}`, typeFull(id), extra);
 const who = n => esc(n || t('someone'));
 export const RITUALS = ['draw', 'frequency', 'cookie', 'tarot', 'numbers'];
@@ -22,7 +24,7 @@ const THUMB = { saju: 'report-saju', job: 'printer', compat: 'friends', year: 'r
 export const cookieText = d => L.cookies[d.cookie % L.cookies.length];
 export const question = d => { const i = d.question % L.questions.length; return { id: `q${i}`, q: L.questions[i][0], a: L.questions[i].slice(1) }; };
 export function sceneData(d) {
-  return { ...d, baseline: d.type, zodiac: L.signs[d.sign] || '?', animal: L.animals[d.animal] || '?', tarotName: `${L.tarot[d.tarot][0]} (${ROMAN[d.tarot]})`, theme: L.rel[d.rel].t[d.variant], displayDate: d.date.replaceAll('-', '.'), cookie: cookieText(d), card: d.tarot === 17 ? '' : String(d.tarot).padStart(2, '0'),
+  return { ...d, code: letters(d.mode), baseCode: d.type ? letters(d.type) : '', baseline: d.type, zodiac: L.signs[d.sign] || '?', animal: L.animals[d.animal] || '?', tarotName: `${L.tarot[d.tarot][0]} (${ROMAN[d.tarot]})`, theme: L.rel[d.rel].t[d.variant], displayDate: d.date.replaceAll('-', '.'), cookie: cookieText(d), card: d.tarot === 17 ? '' : String(d.tarot).padStart(2, '0'),
     labels: { usual: t('usual'), today: t('todayMe'), animal: t('animal'), sign: t('sign'), tarot: t('tarot'), job: t('jobWork'), mood: t('fqMood'), cookie: t('cookieTag'), canvas: t('canvasLabel') } };
 }
 export function axisBars(list, cls = '') { // list: [{axes, color, label}]
@@ -92,12 +94,12 @@ export function signalValue(id) { const d = reading(), m = state.days[today()]?.
 export const signalByHand = id => id === 'job' || id === 'mood' || (id !== 'tarot' && !state.profile.birth);
 export const signalButton = (id, on) => { const v = signalValue(id); return `<button type="button" data-band="${id}" aria-pressed="${!!on}" class="${v ? '' : 'ask'}">${signalName(id)}<span>${v || `＋ ${t('fqSet')}`}</span></button>`; };
 export function signalBox(id) {
-  const now = reading(), list = id === 'animal' ? L.animals.map((x, i) => [i, ANIMAL[i], x, now.animal === i]) : id === 'zodiac' ? L.signs.map((x, i) => [i, [...'♈♉♊♋♌♍♎♏♐♑♒♓'][i] + '\uFE0E', x, now.sign === i]) : id === 'job' ? Object.entries(JOBS).map(([k, [, pic]]) => [k, pic, L.flow.jobs[k][0], state.profile.job === k]) : t('moods').map((x, i) => [i + 1, MOOD[i], x, state.days[today()]?.mood === i + 1]);
-  return `<h2 id="dialogTitle">${t('fqPick', { x: signalName(id) })}</h2><div class="pick-grid">${list.map(([v, pic, x, on]) => `<button type="button" data-pick="${id}:${v}" aria-pressed="${on}"><i aria-hidden="true">${pic}</i>${x}</button>`).join('')}</div>${['animal', 'zodiac'].includes(id) ? btn(t('fqBirth'), 'begin', 'text-link') : ''}`;
+  const now = reading(), list = id === 'animal' ? L.animals.map((x, i) => [i, luckImg('animal', i), x, now.animal === i]) : id === 'zodiac' ? L.signs.map((x, i) => [i, luckImg('sign', i), x, now.sign === i]) : id === 'job' ? Object.entries(JOBS).map(([k, [, pic]]) => [k, pic, L.flow.jobs[k][0], state.profile.job === k]) : t('moods').map((x, i) => [i + 1, MOOD[i], x, state.days[today()]?.mood === i + 1]);
+  return `<h2 id="dialogTitle">${t('fqPick', { x: signalName(id) })}</h2><div class="pick-grid ${['animal', 'zodiac'].includes(id) ? 'pics' : ''}">${list.map(([v, pic, x, on]) => `<button type="button" data-pick="${id}:${v}" aria-pressed="${on}"><i aria-hidden="true">${pic}</i>${x}</button>`).join('')}</div>${['animal', 'zodiac'].includes(id) ? btn(t('fqBirth'), 'begin', 'text-link') : ''}`;
 }
 function signalLines(d) {
   const p = state.profile, m = state.days[d.date]?.mood, line = { animal: d.link && L.links[d.link], zodiac: d.sign >= 0 && `${L.flow.signs[d.sign]} ${L.moonEl[d.moon.sign % 4]}`, job: JOBS[p.job] && `${t('jobTry')}: ${L.flow.jobs[p.job][1][d.rel]}`, mood: m && L.react.mood[m - 1][Math.floor(Date.parse(d.date) / 864e5) % 3], tarot: L.tarot[d.tarot][2] };
-  return `<h3 class="mini">${t('fqLines')}</h3><ul class="signal-lines">${SIGNALS.filter(k => line[k]).map(k => `<li><small>${signalName(k)} · ${signalValue(k)}</small>${line[k]}</li>`).join('')}</ul>`;
+  return `<h3 class="mini">${t('fqLines')}</h3><ul class="signal-lines">${SIGNALS.filter(k => line[k]).map(k => `<li>${k === 'animal' ? luckImg('animal', d.animal) : k === 'zodiac' ? luckImg('sign', d.sign) : k === 'tarot' ? img(`tarot/${String(d.tarot).padStart(2, '0')}-s`) : `<i aria-hidden="true">${k === 'job' ? JOBS[p.job][1] : MOOD[m - 1]}</i>`}<p><small>${signalName(k)} · ${signalValue(k)}</small>${line[k]}</p></li>`).join('')}</ul>`;
 }
 export function ritualPage(kind) {
   const d = sceneData(reading());
@@ -152,8 +154,8 @@ function archive(v) {
 export const fallbackImage = kind => img(ASSET[kind], t(kind + 'Short'), 'class="scene-fallback"');
 const stars = n => `<span class="stars" role="img" aria-label="${n}/5">${'●'.repeat(n)}<i>${'●'.repeat(5 - n)}</i></span>`;
 export function whyCard(d) {
-  const row = (k, v, x) => `<li><b>${k} · ${v}</b><span>${x}</span></li>`, R = L.rel[d.rel];
-  return `<details class="why"><summary>${t('why')}</summary><ul>${d.hasBirth ? row(t('animal'), L.animals[d.animal], L.links[d.link]) : ''}${row(t('whyMoon'), `${L.moon[d.moon.index]} · ${L.signs[d.moon.sign]}`, L.moonEl[d.moon.sign % 4])}${row(t('tarot'), L.tarot[d.tarot][0], L.tarot[d.tarot][2])}</ul>${axisBars([...(d.type ? [{ axes: state.profile.axes?.some(Boolean) ? state.profile.axes : axesFromType(d.type), color: '#a9adbd', label: t('usual') }] : []), { axes: d.axes, color: '#f45f53', label: t('today') }])}${d.hasBirth ? '' : `<p class="muted">${t('noBirth')}</p>${btn(t('addBirth'), 'begin', 'secondary-button small-button')}`}</details>`;
+  const row = (k, v, x, pic = '') => `<li>${pic}<b>${k} · ${v}</b><span>${x}</span></li>`, R = L.rel[d.rel];
+  return `<details class="why"><summary>${t('why')}</summary><ul>${d.hasBirth ? row(t('animal'), L.animals[d.animal], L.links[d.link], luckImg('animal', d.animal)) : ''}${row(t('whyMoon'), `${L.moon[d.moon.index]} · ${L.signs[d.moon.sign]}`, L.moonEl[d.moon.sign % 4])}${row(t('tarot'), L.tarot[d.tarot][0], L.tarot[d.tarot][2])}</ul>${axisBars([...(d.type ? [{ axes: state.profile.axes?.some(Boolean) ? state.profile.axes : axesFromType(d.type), color: '#a9adbd', label: t('usual') }] : []), { axes: d.axes, color: '#f45f53', label: t('today') }])}${d.hasBirth ? '' : `<p class="muted">${t('noBirth')}</p>${btn(t('addBirth'), 'begin', 'secondary-button small-button')}`}</details>`;
 }
 export function result(kind, d) {
   const s = sceneData(d), R = L.rel[d.rel]; let main = '';

@@ -3,6 +3,7 @@
 import { t, L, lang, typeName } from './i18n.js';
 import { state, today, reading, isDone, setProfile, DATE } from './store.js';
 import { ELEMENTS, ELEMENT_COLOR, STEMS, BRANCHES, TYPES, pillars, stemElement, elementCounts, sunSign, animalOf, relation, letters } from './engine.js';
+import { luckImg } from './views.js';
 import { JOBS, ANIMAL, STARS, nobles, workStars, workOf, workWeek, feeder, fed, ELEMENT_DIR, ELEMENT_TIME } from './work.js';
 import { mySky, placeFields, nearest, whereText } from './sky.js';
 import { member } from './cloud.js';
@@ -34,7 +35,7 @@ const got = () => `<p class="flow-got"><span>✦</span> ${t('flGot')}</p>`;
 
 function birthStep() {
   const [y, m, d] = st.date ||= (state.profile.birth || '2000-01-01').split('-').map(Number), sign = sunSign(`${y}-${pad(m)}-${pad(d)}`, '', state.profile.zone);
-  if (st.open) { const a = animalOf(state.profile.birth); return `<div class="flow-sky open">${sky(sign, true)}</div>${got()}<div class="flow-reveal two"><div><strong>${L.signs[sign]}</strong><p>${L.flow.signs[sign]}</p></div><div><strong><span aria-hidden="true">${ANIMAL[a]}</span> ${L.animals[a]}</strong><p>${L.links[reading().link] || ''}</p></div></div>${nextRow()}`; }
+  if (st.open) { const a = animalOf(state.profile.birth); return `<div class="flow-sky open">${sky(sign, true)}</div>${got()}<div class="flow-reveal two pics"><div>${luckImg('sign', sign)}<strong>${L.signs[sign]}</strong><p>${L.flow.signs[sign]}</p></div><div>${luckImg('animal', a)}<strong>${L.animals[a]}</strong><p>${L.links[reading().link] || ''}</p></div></div>${nextRow()}`; }
   const order = { y: wheel('y', range(1920, +today().slice(0, 4)), y, t('flYear')), m: wheel('m', range(1, 12), m, t('flMonth')), d: wheel('d', range(1, 31), d, t('flDay')) };
   return `<h2>${t('flBirthQ')}</h2><p class="muted">${t('flBirthTip')}</p><div class="flow-sky">${sky(sign)}<b class="sky-name" aria-live="polite">${L.signs[sign]}</b></div><div class="wheels">${(lang === 'en' ? ['m', 'd', 'y'] : ['y', 'm', 'd']).map(k => order[k]).join('')}<i class="wheel-line" aria-hidden="true"></i></div>
     <div class="button-row flow-next">${fbtn(`${t('flBirthGo')} ${arrow}`, 'birth')}${skip()}</div><details class="flow-type"><summary>${t('flType')}</summary><input type="date" aria-label="${t('birth')}" data-date min="1920-01-01" max="${today()}" value="${y}-${pad(m)}-${pad(d)}"></details>`;
@@ -133,7 +134,7 @@ export function startFlow(root, { signIn, onStep }) {
 export function myCards(deal) {
   const p = state.profile, x = natal(), sign = p.birth ? sunSign(p.birth, p.time, p.zone) : -1, animal = animalOf(p.birth), job = JOBS[p.job], me = x && stemElement(x.day[0]);
   const card = (i, ok, kind, pic, title, line, href, c) => ok ? `<a class="luck-card ${deal ? 'deal' : ''}" style="--c:${c};--i:${i}" href="#${href}"><small>${kind}</small>${pic}<b>${title}</b><p>${line}</p></a>` : `<a class="luck-card empty ${deal ? 'deal' : ''}" style="--i:${i}" href="#start"><small>${kind}</small><i class="pic">?</i><b>${t('flCta')} ›</b></a>`;
-  return `<div class="luck-cards">${card(0, sign >= 0, t('sign'), sign >= 0 ? sky(sign, true) : '', L.signs[sign], L.flow.signs[sign], 'frequency', '#141953')}${card(1, animal >= 0, t('animal'), `<i class="pic">${ANIMAL[animal]}</i>`, L.animals[animal], x ? `${pillarsText(x)}` : '', 'report/year', '#f7d774')}${card(2, !!x, t('sajuTitle'), x ? `<i class="pic stem">${STEMS[x.day[0]]}</i>` : '', x ? L.flow.stems[x.day[0]][0] : '', x ? L.flow.stems[x.day[0]][1] : '', 'report/saju', x ? color(me) : '')}${card(3, !!job && !!x, t('jobCard'), `<i class="pic">${job?.[1]}</i>`, job ? L.flow.jobs[p.job][0] : '', job && x ? L.flow.fit[relation(me, job[0])] : '', 'report/job', '#cdbfe8')}</div>`;
+  return `<div class="luck-cards">${card(0, sign >= 0, t('sign'), luckImg('sign', Math.max(0, sign)), L.signs[sign], L.flow.signs[sign], 'frequency', '#141953')}${card(1, animal >= 0, t('animal'), luckImg('animal', Math.max(0, animal)), L.animals[animal], x ? `${pillarsText(x)}` : '', 'report/year', '#f7d774')}${card(2, !!x, t('sajuTitle'), x ? `<i class="pic stem">${STEMS[x.day[0]]}</i>` : '', x ? L.flow.stems[x.day[0]][0] : '', x ? L.flow.stems[x.day[0]][1] : '', 'report/saju', x ? color(me) : '')}${card(3, !!job && !!x, t('jobCard'), `<i class="pic">${job?.[1]}</i>`, job ? L.flow.jobs[p.job][0] : '', job && x ? L.flow.fit[relation(me, job[0])] : '', 'report/job', '#cdbfe8')}</div>`;
 }
 const pillarsText = x => ['year', 'month', 'day', 'hour'].filter(k => x[k]).map(k => STEMS[x[k][0]] + BRANCHES[x[k][1]]).join(' ');
 export const startBanner = () => { const n = missing() - (member() ? 0 : 1); return state.profile.birth && state.profile.job ? '' : `<a class="card flow-banner" href="#start"><span class="mini-orbs" aria-hidden="true">${have().map((x, i) => `<i class="${x ? 'on' : ''}" style="--c:${color(i)}"></i>`).join('')}</span><span><b>${t('flTitle')}</b>${state.profile.birth ? t('flResume', { n }) : t('flBanner')}</span><strong>${t('flCta')} ${arrow}</strong></a>`; };
@@ -144,7 +145,7 @@ export function workReport() {
   const me = stemElement(x.day[0]), now = workOf(me, today()), w = L.flow.works, mine = L.flow.jobs[p.job], n = nobles(x.day[0]), held = workStars(x), stars = reading().stars.work, weekday = d => t('weekday')[new Date(d + 'T12:00:00Z').getUTCDay()];
   return `<section class="work-today" style="--c:${color((me + now) % 5)}"><small>${t('jobToday')} · ${job[1]} ${mine[0]}</small><h2>${w[now][0]}</h2><p class="work-stars" role="img" aria-label="${stars} / 5">${'★'.repeat(stars)}<span>${'★'.repeat(5 - stars)}</span></p><p>${w[now][1]}</p><p class="work-try"><span>${t('jobTry')}</span><b>${mine[1][now]}</b></p></section>
     <h3 class="mini">${t('jobCard')}</h3>${pairLine(me, job[0], relation(me, job[0]))}<p>${L.flow.fit[relation(me, job[0])]}</p>
-    <h3 class="mini">${t('jobNoble')}</h3><p><span class="noble" aria-hidden="true">${n.animals.map(a => ANIMAL[a]).join(' ')}</span> ${t('jobNobleLine', { a: n.animals.map(a => L.animals[a]).join(', '), h: hours(n.hour) })}</p>
+    <h3 class="mini">${t('jobNoble')}</h3><p><span class="noble">${n.animals.map(a => luckImg('animal', a)).join('')}</span> ${t('jobNobleLine', { a: n.animals.map(a => L.animals[a]).join(', '), h: hours(n.hour) })}</p>
     <h3 class="mini">${t('jobWeek')}</h3><div class="work-week">${workWeek(me, today()).map((d, i) => `<div class="${i ? '' : 'now'}" style="--c:${color((me + d.rel) % 5)}"><small>${weekday(d.date)}</small><i></i><b>${w[d.rel][0]}</b><span>${mine[1][d.rel]}</span></div>`).join('')}</div>
     <h3 class="mini">${t('jobStars')}</h3>${held.length ? `<dl class="notes">${held.map(k => `<dt>${L.flow.stars[k][0]}</dt><dd>${L.flow.stars[k][1]}</dd>`).join('')}</dl>` : `<p>${t('jobStarsNone')}</p>`}<p class="fine-print">${t('jobBasis')}</p>`;
 }
