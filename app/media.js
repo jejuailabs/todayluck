@@ -2,11 +2,12 @@
 import { t, L, lang, typeName, named } from './i18n.js';
 import { ROMAN, TYPE_COLOR, letters } from './engine.js';
 import { sceneData } from './views.js';
-const FONT = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Yu Gothic","Hiragino Sans","Microsoft YaHei","PingFang SC",sans-serif', BRAND = 'Impact,"Arial Black",sans-serif';
+export const FONT = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Yu Gothic","Hiragino Sans","Microsoft YaHei","PingFang SC",sans-serif', BRAND = 'Impact,"Arial Black",sans-serif';
 const BG = { draw: '#f8eeeb', frequency: '#eee6f7', cookie: '#ffdf64', tarot: '#141953', numbers: '#eef1fa' };
 const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 export const SITE = location.origin;
 export const typeLink = (id, kind = 'draw') => local ? `${SITE}/?l=${lang}#${kind}` : `${SITE}/s/${id || 'today'}?l=${lang}&k=${kind}`;
+export const charmLink = id => local ? `${SITE}/?l=${lang}#gift/${id}` : `${SITE}/s/charm-${id}?l=${lang}`;
 export const inviteLink = c => local ? `${SITE}/?l=${lang}#i/${c}` : `${SITE}/i/${c}?l=${lang}`;
 export function shareText(kind, d) {
   const s = sceneData(d);
@@ -23,13 +24,13 @@ export async function share(text, url) {
 export function download(blob, name) { const u = URL.createObjectURL(blob), a = Object.assign(document.createElement('a'), { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); }
 
 /** Breaks by words where there are spaces, by characters otherwise. */
-function wrap(ctx, text, width) {
+export function wrap(ctx, text, width) {
   const units = /\s/.test(text) ? text.split(/(?<=\s)/) : [...text], lines = []; let line = '';
   for (const u of units) { if (line && ctx.measureText((line + u).trimEnd()).width > width) { lines.push(line.trimEnd()); line = ''; } line += u; while (ctx.measureText(line.trimEnd()).width > width && line.length > 1) { let n = line.length - 1; while (n > 1 && ctx.measureText(line.slice(0, n)).width > width) n--; lines.push(line.slice(0, n)); line = line.slice(n); } }
   if (line.trim()) lines.push(line.trimEnd()); return lines;
 }
-function block(ctx, text, x, y, width, size, lh = 1.32, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; const ls = wrap(ctx, text, width); ls.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh)); return y + ls.length * size * lh; }
-const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+export function block(ctx, text, x, y, width, size, lh = 1.32, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; const ls = wrap(ctx, text, width); ls.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh)); return y + ls.length * size * lh; }
+export const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 
 export async function imageCard(kind, d) {
   const W = 1080, H = 1350, c = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = c.getContext('2d'), s = sceneData(d), dark = kind === 'tarot'; let bg = BG[kind], ink = dark ? '#fff' : '#111';

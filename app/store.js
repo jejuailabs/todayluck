@@ -6,7 +6,7 @@ export const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const listeners = new Set();
 export let state = load();
 
-const LISTS = ['dreams', 'spreads'];
+const LISTS = ['dreams', 'spreads', 'charms'];
 /** Same entry on two devices: a deletion wins, then the copy that already has an AI reading. */
 function mergeList(a = [], b = []) { const m = new Map(); for (const x of [...a, ...b]) { const y = m.get(x.id); if (!y || x.del || (!y.del && (x.ai || '').length > (y.ai || '').length)) m.set(x.id, x); } return [...m.values()].slice(-12); }
 /** Dreams used to live in one short list; they now belong to their day, so none is dropped. */
@@ -51,7 +51,7 @@ export function setDay(date, patch) { const day = state.days[date] ||= { done: {
 export function keep(date, list, item) { const day = state.days[date] ||= { done: {} }, all = day[list] ||= [], old = all.find(x => x.id === item.id); if (old) Object.assign(old, item); else day[list] = [...all, item].slice(-12); day.u = Date.now(); touch(date); }
 export function forget(date, list, id) { const day = state.days[date]; if (!day?.[list]) return; day[list] = day[list].map(x => x.id === id ? { id, del: 1 } : x); day.u = Date.now(); touch(date); }
 export const entries = (date, list) => (state.days[date]?.[list] || []).filter(x => !x.del);
-export const keptDays = tab => Object.keys(state.days).filter(d => { const x = state.days[d], play = Object.keys(x.done || {}).length; return tab === 'draw' ? play : tab === 'tarot' ? x.done?.tarot || entries(d, 'spreads').length : tab === 'dream' ? entries(d, 'dreams').length : play || x.self || x.mood || x.note || x.q || x.saju || entries(d, 'spreads').length || entries(d, 'dreams').length; }).sort().reverse();
+export const keptDays = tab => Object.keys(state.days).filter(d => { const x = state.days[d], play = Object.keys(x.done || {}).length; return tab === 'draw' ? play : tab === 'tarot' ? x.done?.tarot || entries(d, 'spreads').length : tab === 'dream' ? entries(d, 'dreams').length : play || x.self || x.mood || x.note || x.q || x.saju || LISTS.some(k => entries(d, k).length); }).sort().reverse();
 export function setProfile(patch) { Object.assign(state.profile, patch); if (patch.type !== undefined && !patch.axes) state.profile.axes = axesFromType(TYPES[patch.type] ? patch.type : ''); touch(); }
 export const isDone = (kind, date = today()) => !!state.days[date]?.done?.[kind];
 export const playedDays = () => Object.keys(state.days).filter(d => Object.keys(state.days[d].done || {}).length).sort();

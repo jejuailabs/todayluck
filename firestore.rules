@@ -37,11 +37,12 @@ service cloud.firestore {
       match /days/{date} {
         allow read, delete: if signedIn() && me() == uid;
         allow create, update: if member() && me() == uid && day(date)
-          && request.resource.data.keys().hasOnly(['done', 'type', 'mode', 'energy', 'tarot', 'axes', 'mood', 'note', 'q', 'u', 'cookie', 'numbers', 'spreads', 'dreams', 'saju', 'self'])
+          && request.resource.data.keys().hasOnly(['done', 'type', 'mode', 'energy', 'tarot', 'axes', 'mood', 'note', 'q', 'u', 'cookie', 'numbers', 'spreads', 'dreams', 'saju', 'self', 'charms'])
           && (!('note' in request.resource.data) || text(request.resource.data.note, 200))
           && (!('self' in request.resource.data) || (request.resource.data.self.keys().hasOnly(['type', 'axes']) && type(request.resource.data.self.type) && axes(request.resource.data.self.axes)))
           && (!('saju' in request.resource.data) || text(request.resource.data.saju, 4000))
           && (!('dreams' in request.resource.data) || (request.resource.data.dreams is list && request.resource.data.dreams.size() <= 12))
+          && (!('charms' in request.resource.data) || (request.resource.data.charms is list && request.resource.data.charms.size() <= 12))
           && (!('spreads' in request.resource.data) || (request.resource.data.spreads is list && request.resource.data.spreads.size() <= 12));
       }
     }
