@@ -168,3 +168,4 @@
 @media(prefers-reduced-motion:reduce){.play.fresh,.play.fresh img{animation:none}}
 .play-grid{align-items:stretch}.play.todo img{mix-blend-mode:multiply}.guide-grid b::first-letter{text-transform:uppercase}
 @media(min-width:821px){.guide{grid-column:1/-1}.guide .guide-grid{grid-template-columns:1.9fr repeat(4,minmax(0,1fr))}.guide .guide-grid .wide{grid-column:auto;align-content:center}}
+.home-cards .sky-card .button-row>*{margin:0}
