@@ -8,6 +8,7 @@ const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 export const SITE = location.origin;
 export const typeLink = (id, kind = 'draw') => local ? `${SITE}/?l=${lang}#${kind}` : `${SITE}/s/${id || 'today'}?l=${lang}&k=${kind}`;
 export const charmLink = id => local ? `${SITE}/?l=${lang}#gift/${id}` : `${SITE}/s/charm-${id}?l=${lang}`;
+export const tableLink = (c, share) => local || !share ? `${SITE}/#table/${c}` : `${SITE}/s/table-${c}?l=${lang}`;
 export const inviteLink = c => local ? `${SITE}/?l=${lang}#i/${c}` : `${SITE}/i/${c}?l=${lang}`;
 export function shareText(kind, d) {
   const s = sceneData(d);

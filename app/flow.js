@@ -167,9 +167,13 @@ export function guideCard() {
 // ---------------------------------------------------------------- the person next to me
 export const meetCode = () => `${ELEMENTS[todayEl()]}-${reading().mode}`;
 export const meetOk = x => { const [e, m] = String(x).split('-'); return ELEMENTS.includes(e) && Object.hasOwn(TYPES, m || ''); };
-export async function matchBox(url) {
+/** A QR code as an inline picture. */
+export async function qr(url) {
   const { default: qrcode } = await import('../vendor/qrcode/qrcode.js'), q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
-  return `<h2 id="dialogTitle">${t('mtTitle')}</h2><p>${t('mtLead')}</p><svg class="qr" viewBox="-3 -3 ${n + 6} ${n + 6}" role="img" aria-label="QR"><rect x="-3" y="-3" width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#141953"/></svg><p class="center">${orb(todayEl())} <b>${t('elToday', { x: elName(todayEl()) })}</b></p><div class="button-row"><button type="button" class="secondary-button" data-action="match-share">${t('share')}</button></div>`;
+  return `<svg class="qr" viewBox="-3 -3 ${n + 6} ${n + 6}" role="img" aria-label="QR"><rect x="-3" y="-3" width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#141953"/></svg>`;
+}
+export async function matchBox(url) {
+  return `<h2 id="dialogTitle">${t('mtTitle')}</h2><p>${t('mtLead')}</p>${await qr(url)}<p class="center">${orb(todayEl())} <b>${t('elToday', { x: elName(todayEl()) })}</b></p><div class="button-row"><button type="button" class="secondary-button" data-action="match-share">${t('share')}</button></div>`;
 }
 /** What two elements can do together, seen from the first one. */
 export const together = (a, b) => { const r = relation(a, b), [name, tip] = L.flow.team[r]; return `<div class="together-box">${pairLine(a, b, r)}<h3>${name}</h3><p>${tip}</p><p class="muted">${elName(a)}: ${L.flow.roles[a]} · ${elName(b)}: ${L.flow.roles[b]}</p></div>`; };

@@ -4,6 +4,7 @@ import { entries, keptDays, state, today, reading, isDone, playedDays, metTypes,
 import { cloud, member } from './cloud.js';
 import { allowed } from './plans.js';
 import { homeCard } from './sky.js';
+import { homeCard as tableCard, logTables } from './table.js';
 import { homeCard as charmCard, logCharms } from './charm.js';
 import { guideCard, startBanner, myCards, workReport } from './flow.js';
 import { JOBS } from './work.js';
@@ -82,7 +83,7 @@ export function home() {
       ${identity()}</div>
     <section class="daily-strip"><div class="strip-intro"><h2 class="section-underline">${t('collection')}</h2><p>${t('collectionDesc')}</p></div>
       ${RITUALS.slice(1).map(k => `<button class="daily-item" data-route="${k}" type="button">${img(ASSET[k])}<strong>${t(k + 'Short')}</strong>${isDone(k) ? `<span class="done-dot">${t('doneToday')}</span>` : ''}</button>`).join('')}</section>
-    <div class="home-cards">${startBanner()}${guideCard()}${charmCard()}${homeCard()}${card(t('moodQ'), moodCard())}${questionCard()}${dailyCard()}</div>
+    <div class="home-cards">${startBanner()}${guideCard()}${charmCard()}${tableCard()}${homeCard()}${card(t('moodQ'), moodCard())}${questionCard()}${dailyCard()}</div>
     <section class="reference-strip"><h2><a href="#me">${t('atlas')} <span>›</span></a></h2><div class="reference-links">${Object.entries(REPORTS).map(([id, k]) => `<a href="#report/${id}">${t(k)}</a>`).join('')}</div></section></section>`;
 }
 
@@ -144,7 +145,7 @@ export function dayLog(date, tab = 'all') {
     (plays || tarot) && on.tarot && L.tarot[x.tarot] && item(t('tarotShort'), `<div class="log-card"><img src="${thumb(x.tarot)}" alt="" loading="lazy"><div><b>${L.tarot[x.tarot][0]}</b><p>${L.tarot[x.tarot][2]}</p></div></div>${longCard(x.tarot)}`),
     ...(tarot ? entries(date, 'spreads').map(s => item(`${t('spreadN', { n: s.n })} · ${t('spreadTopics')[s.topic]}`, `${spreadBody(s)}${s.ai ? `<div class="ai-box">${aiText(s.ai)}</div>` : ''}${drop('spreads', s.id)}`)) : []),
     ...(every || tab === 'dream' ? entries(date, 'dreams').map(s => item(t('dreamTitle'), `<blockquote>${esc(s.text)}</blockquote>${(s.hits || []).filter(i => L.dreams[i]).map(i => `<div class="dream-hit"><b>${L.dreams[i][0]}</b><p>${L.dreams[i][2]}</p></div>`).join('')}${s.ai ? `<div class="ai-box">${aiText(s.ai)}</div>` : ''}${drop('dreams', s.id)}`)) : []),
-    every && entries(date, 'charms').length && item(t('cmTitle'), logCharms(date)), every && x.self && item(t('c12'), `<p><b>${coded(x.self.type, x.self.axes)}</b> · ${x.self.type} ${typeName(x.self.type)}</p>${axisBars([{ axes: x.self.axes, color: '#f45f53', label: t('today') }])}`), every && x.saju && item(t('sajuAi'), aiText(x.saju)), every && q && item(t('dailyQ'), `<p>${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>`),
+    every && entries(date, 'charms').length && item(t('cmTitle'), logCharms(date)), every && entries(date, 'tables').length && item(t('tbTitle'), logTables(entries(date, 'tables'))), every && x.self && item(t('c12'), `<p><b>${coded(x.self.type, x.self.axes)}</b> · ${x.self.type} ${typeName(x.self.type)}</p>${axisBars([{ axes: x.self.axes, color: '#f45f53', label: t('today') }])}`), every && x.saju && item(t('sajuAi'), aiText(x.saju)), every && q && item(t('dailyQ'), `<p>${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>`),
     every && (x.mood || x.note) && item(t('moodQ'), `${x.mood ? `<p><b>${t('moods')[x.mood - 1]}</b></p>` : ''}${x.note ? `<p>${esc(x.note)}</p>` : ''}`)].filter(Boolean).join('');
 }
 function archive(v) {
@@ -316,7 +317,7 @@ export function report(id, s) {
 // ---------------------------------------------------------------- dialogs
 export function profileForm() { const p = state.profile; let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch {} if (!zones.includes(p.zone)) zones = [p.zone, ...zones];
   return `<h2 id="dialogTitle">${t('profileTitle')}</h2><form id="profileForm"><div class="form-grid"><label>${t('nickname')}<input name="name" maxlength="20" value="${esc(p.name)}" autocomplete="nickname"></label><label>${t('baseType')}${typeSelect('type', p.type)}</label><label>${t('birth')}<input type="date" name="birth" min="1900-01-01" max="${today()}" value="${esc(p.birth)}"></label><label>${t('birthTime')}<input type="time" name="time" value="${esc(p.time)}"></label><label class="wide">${t('birthZone')}<select name="zone">${zones.map(z => `<option ${z === p.zone ? 'selected' : ''}>${z}</option>`).join('')}</select></label><label class="wide">${t('jobWork')}<select name="job"><option value="">${t('unset')}</option>${Object.keys(JOBS).map(k => `<option value="${k}" ${k === p.job ? 'selected' : ''}>${L.flow.jobs[k][0]}</option>`).join('')}</select></label></div><p class="fine-print">${t('knowBirth')}</p><button class="primary-button" type="submit">${t('save')} ${arrow}</button></form>`; }
-export const menu = () => `<h2 id="dialogTitle">${t('menu')}</h2><div class="menu-grid">${[['home', t('navHome')], ['start', t('flTitle')], ...RITUALS.map(k => [k, t(k + 'Short')]), ['charm', t('cmTitle')], ['me', t('navMe')], ['friends', t('navFriends')], ['records', t('navRecords')], ['mypage', t('myPage')], ['sky', t('skyTitle')], ...Object.entries(REPORTS).map(([k, v]) => [`report/${k}`, t(v)])].map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}</div>`;
-export const privacy = () => `<h2 id="dialogTitle">${t('privacy')}</h2>${[...L.privacy, t('skyPrivacy'), t('flPrivacy')].map(x => `<p>${x}</p>`).join('')}`;
+export const menu = () => `<h2 id="dialogTitle">${t('menu')}</h2><div class="menu-grid">${[['home', t('navHome')], ['start', t('flTitle')], ...RITUALS.map(k => [k, t(k + 'Short')]), ['charm', t('cmTitle')], ['table', t('tbTitle')], ['me', t('navMe')], ['friends', t('navFriends')], ['records', t('navRecords')], ['mypage', t('myPage')], ['sky', t('skyTitle')], ...Object.entries(REPORTS).map(([k, v]) => [`report/${k}`, t(v)])].map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}</div>`;
+export const privacy = () => `<h2 id="dialogTitle">${t('privacy')}</h2>${[...L.privacy, t('skyPrivacy'), t('flPrivacy'), t('tbPrivacy')].map(x => `<p>${x}</p>`).join('')}`;
 export const madeBox = (title, url, film, canShare) => `<h2 id="dialogTitle">${title}</h2>${film ? `<video class="made" src="${url}" controls autoplay loop muted playsinline></video>` : `<img class="made" src="${url}" alt="${title}">`}<div class="button-row made-actions">${btn(t('save'), 'save-made')}${canShare ? btn(t('shareFriend'), 'share-made', 'secondary-button') : ''}</div><p class="made-note" id="madeNote" role="status"></p>`;
 export const confirmBox = (text, yes, action, danger) => `<h2 id="dialogTitle">${t('confirm')}</h2><p>${text}</p><div class="button-row">${btn(t('cancel'), 'close', 'secondary-button')}${btn(yes, action, `primary-button ${danger ? 'danger-button' : ''}`)}</div>`;

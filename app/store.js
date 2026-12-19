@@ -6,7 +6,7 @@ export const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const listeners = new Set();
 export let state = load();
 
-const LISTS = ['dreams', 'spreads', 'charms'];
+const LISTS = ['dreams', 'spreads', 'charms', 'tables'];
 /** Same entry on two devices: a deletion wins, then the copy that already has an AI reading. */
 function mergeList(a = [], b = []) { const m = new Map(); for (const x of [...a, ...b]) { const y = m.get(x.id); if (!y || x.del || (!y.del && (x.ai || '').length > (y.ai || '').length)) m.set(x.id, x); } return [...m.values()].slice(-12); }
 /** Dreams used to live in one short list; they now belong to their day, so none is dropped. */

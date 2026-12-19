@@ -37,11 +37,13 @@ service cloud.firestore {
       match /days/{date} {
         allow read, delete: if signedIn() && me() == uid;
         allow create, update: if member() && me() == uid && day(date)
-          && request.resource.data.keys().hasOnly(['done', 'type', 'mode', 'energy', 'tarot', 'axes', 'mood', 'note', 'q', 'u', 'cookie', 'numbers', 'spreads', 'dreams', 'saju', 'self', 'charms'])
+          && request.resource.data.keys().hasOnly(['done', 'type', 'mode', 'energy', 'tarot', 'axes', 'mood', 'note', 'q', 'u', 'cookie', 'numbers', 'spreads', 'dreams', 'saju', 'self', 'charms', 'tables', 'care', 'quest'])
           && (!('note' in request.resource.data) || text(request.resource.data.note, 200))
           && (!('self' in request.resource.data) || (request.resource.data.self.keys().hasOnly(['type', 'axes']) && type(request.resource.data.self.type) && axes(request.resource.data.self.axes)))
           && (!('saju' in request.resource.data) || text(request.resource.data.saju, 4000))
           && (!('dreams' in request.resource.data) || (request.resource.data.dreams is list && request.resource.data.dreams.size() <= 12))
+          && (!('tables' in request.resource.data) || (request.resource.data.tables is list && request.resource.data.tables.size() <= 12))
+          && (!('care' in request.resource.data) || (request.resource.data.care is map && request.resource.data.care.size() <= 4)) && (!('quest' in request.resource.data) || (request.resource.data.quest is map && request.resource.data.quest.size() <= 4))
           && (!('charms' in request.resource.data) || (request.resource.data.charms is list && request.resource.data.charms.size() <= 12))
           && (!('spreads' in request.resource.data) || (request.resource.data.spreads is list && request.resource.data.spreads.size() <= 12));
       }
@@ -118,6 +120,31 @@ service cloud.firestore {
           && score(request.resource.data.a[4]) && score(request.resource.data.a[5]) && score(request.resource.data.a[6]) && score(request.resource.data.a[7])
           && score(request.resource.data.a[8]) && score(request.resource.data.a[9]) && score(request.resource.data.a[10]) && score(request.resource.data.a[11]);
         allow delete: if signedIn() && (me() == uid || invite(code).owner == me());
+      }
+    }
+
+    // today's table: whoever holds the code can look for a day; the people sitting there move it on
+    match /tables/{code} {
+      function seat() { return /databases/$(db)/documents/tables/$(code)/seats/$(me()); }
+      function shape() { return request.resource.data.step is int && request.resource.data.step >= 0 && request.resource.data.step <= 5 && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 9999
+        && request.resource.data.show is bool && text(request.resource.data.seed, 12); }
+      function fresh(x) { return x.at > request.time - duration.value(1, 'd'); }
+      allow get: if fresh(resource.data) || (signedIn() && resource.data.owner == me());
+      allow create: if signedIn() && code.matches('[a-z2-9]{8}') && request.resource.data.keys().hasOnly(['owner', 'host', 'step', 'n', 'show', 'seed', 'at']) && shape()
+        && request.resource.data.owner == me() && request.resource.data.host == me() && request.resource.data.at == request.time;
+      allow update: if signedIn() && fresh(resource.data) && exists(seat()) && shape() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['host', 'step', 'n', 'show', 'seed'])
+        && (request.resource.data.host == me() || resource.data.host == request.resource.data.host);
+      allow delete: if signedIn() && resource.data.owner == me();
+
+      match /seats/{uid} {
+        function at() { return get(/databases/$(db)/documents/tables/$(code)).data; }
+        allow read: if fresh(at()) || (signedIn() && (me() == uid || at().owner == me()));
+        allow create, update: if signedIn() && me() == uid && fresh(at()) && request.resource.data.keys().hasOnly(['name', 'el', 'animal', 'at', 'v', 'vn'])
+          && text(request.resource.data.name, 12) && request.resource.data.name.size() > 0 && request.resource.data.el is int && request.resource.data.el >= 0 && request.resource.data.el <= 4
+          && request.resource.data.animal is int && request.resource.data.animal >= -1 && request.resource.data.animal <= 11
+          && (request.resource.data.at == request.time || (resource != null && request.resource.data.at == resource.data.at))
+          && (!('v' in request.resource.data) || text(request.resource.data.v, 128)) && (!('vn' in request.resource.data) || request.resource.data.vn is int);
+        allow delete: if signedIn() && (me() == uid || at().owner == me());
       }
     }
 

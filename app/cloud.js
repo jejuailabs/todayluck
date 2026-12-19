@@ -47,6 +47,12 @@ export async function signIn() {
   await adopt(user); return user;
 }
 export async function guest() { await init(); if (!auth.currentUser) cloud.user = (await A.signInAnonymously(auth)).user; return auth.currentUser; }
+let LF, ldb;
+/** The live connection, for the table only: a change arrives by itself, so nobody has to keep asking. */
+export async function live(join) {
+  await (join ? guest() : init()); LF ||= await import(`${SDK}firebase-firestore.js`); if (!ldb) { ldb = LF.getFirestore(auth.app); if (emulator) LF.connectFirestoreEmulator(ldb, '127.0.0.1', emulator.firestore); }
+  return { F: LF, db: ldb, uid: auth.currentUser?.uid || '' };
+}
 export async function signOut() { clearTimeout(timer); await push(); await A.signOut(auth); cloud.user = cloud.pass = null; cloud.gifts = []; cloud.gave = {}; cloud.friends = cloud.answers = null; cloud.pokes = []; wipe(); set('guest'); }
 export const idToken = () => auth.currentUser.getIdToken();
 

@@ -5,13 +5,14 @@ import sky from './sky-en.js';
 import flow from './flow-en.js';
 import peer from './rel-en.js';
 import charm from './charm-en.js';
+import table from './table-en.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
-  peer, charm,
+  peer, charm, table,
   ui: {
     brandLine: 'Pull today’s you.', metaDesc: 'Pull a ticket, crack a cookie, flip a card. Meet a slightly different you every day, and share it with friends.',
     navHome: 'Today', navMe: 'My Vibe', navFriends: 'Friends', navRecords: 'Journal', menu: 'Menu', close: 'Close', home: 'Home',

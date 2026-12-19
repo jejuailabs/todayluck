@@ -35,23 +35,32 @@ function ground(d) {
 /** Everything the painter needs, loaded once. */
 export async function prepare(d) {
   if (!brush) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('d', BRUSH); brush = { path: new Path2D(BRUSH), n: s.getTotalLength() }; }
-  const [img, seal] = await Promise.all([load(d.pic), d.seal ? load(d.seal).catch(() => null) : null]); return { ...d, img, sealImg: seal, ground: ground(d) };
+  const faces = d.faces && await Promise.all(d.faces.map(async f => ({ ...f, img: f.src ? await load(f.src).catch(() => null) : null })));
+  const [img, seal] = await Promise.all([d.pic ? load(d.pic) : null, d.seal ? load(d.seal).catch(() => null) : null]); return { ...d, faces, img, sealImg: seal, ground: ground(d) };
 }
 /** p runs 0..1: the brush, the picture, the words, then the seal. */
 export function paint(x, d, p) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.drawImage(d.ground, 0, 0); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   const b = ease(span(p, 0, .42)), im = span(p, .18, .6), w = span(p, .48, .78), s = span(p, .9, 1);
   x.save(); x.strokeStyle = '#d93a30'; x.lineCap = x.lineJoin = 'round'; x.globalAlpha = .1; x.lineWidth = 15; x.stroke(brush.path); if (b > 0) { x.globalAlpha = 1; x.setLineDash([brush.n * b, brush.n * 2]); x.stroke(brush.path); } x.restore();
-  x.save(); x.globalCompositeOperation = 'multiply'; const z = 770, px = (W - z) / 2, py = 450; x.globalAlpha = .13; x.drawImage(d.img, px, py, z, z); if (im > 0) { x.globalAlpha = 1; x.beginPath(); x.arc(W / 2, py + z / 2, ease(im) * 560, 0, 7); x.clip(); x.drawImage(d.img, px, py, z, z); } x.restore();
+  if (d.faces) ring(x, d, p); else { x.save(); x.globalCompositeOperation = 'multiply'; const z = 770, px = (W - z) / 2, py = 450; x.globalAlpha = .13; x.drawImage(d.img, px, py, z, z); if (im > 0) { x.globalAlpha = 1; x.beginPath(); x.arc(W / 2, py + z / 2, ease(im) * 560, 0, 7); x.clip(); x.drawImage(d.img, px, py, z, z); } x.restore(); }
   x.fillStyle = '#a3231b'; let size = 124; x.font = `900 ${size}px ${FONT}`; let lines = [d.title]; while (size > 84 && x.measureText(d.title).width > 760) x.font = `900 ${size -= 4}px ${FONT}`; if (x.measureText(d.title).width > 760) lines = wrap(x, d.title, 760).slice(0, 2);
   const y0 = lines.length > 1 ? 1228 : 1270; x.globalAlpha = .12 + .88 * w; lines.forEach((l, i) => x.fillText(l, W / 2, y0 + i * size * 1.12)); const y1 = y0 + (lines.length - 1) * size * 1.12;
-  x.fillStyle = '#141953'; x.globalAlpha = w; let y = block(x, d.line, W / 2, y1 + 78, 690, 41, 1.34, 750); if (d.sub) { x.fillStyle = '#a3231b'; y = block(x, d.sub, W / 2, y + 20, 690, 32, 1.34, 700); }
+  x.fillStyle = '#141953'; x.globalAlpha = w; let y = y1 + 78; for (const l of [].concat(d.line)) y = block(x, l, W / 2, y, 690, 41, 1.34, 750); if (d.sub) { x.fillStyle = '#a3231b'; y = block(x, d.sub, W / 2, y + 20, 690, 32, 1.34, 700); }
   x.fillStyle = '#141953'; x.textAlign = 'left'; x.font = `900 42px ${BRAND}`; x.fillText('TODAYLUCK', 196, 1692); x.font = `700 29px ${FONT}`; x.fillText(d.foot, 196, 1650); x.globalAlpha = 1; x.textAlign = 'center';
   if (s > 0) { const k = 1 + (1 - ease(s)) * 1.5; x.save(); x.translate(800, 1620); x.rotate(-.16); x.scale(k, k); x.globalAlpha = Math.min(1, s * 2); x.fillStyle = '#d93a30'; x.beginPath(); x.arc(0, 0, 106, 0, 7); x.fill(); x.strokeStyle = d.paper; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 95, 0, 7); x.stroke();
     if (d.sealImg) { x.save(); x.beginPath(); x.arc(0, -8, 66, 0, 7); x.clip(); x.drawImage(d.sealImg, -66, -74, 132, 132); x.restore(); } else { x.fillStyle = d.paper; x.font = `900 104px "Batang","Songti SC","Yu Mincho",serif`; x.fillText('吉', 0, 30); }
     if (d.sealText) { x.font = `800 22px ${FONT}`; const q = Math.min(190, x.measureText(d.sealText).width + 26); x.fillStyle = '#d93a30'; x.beginPath(); x.roundRect(-q / 2, 50, q, 36, 18); x.fill(); x.fillStyle = d.paper; x.fillText(d.sealText, 0, 76, 176); } x.restore(); }
 }
-export async function sheet(d) { const c = Object.assign(document.createElement('canvas'), { width: W, height: H }); paint(c.getContext('2d'), await prepare(d), 1); return new Promise(r => c.toBlob(r, 'image/png')); }
+/** The people of one table, arriving one by one around it. */
+function ring(x, d, p) {
+  const n = d.faces.length, R = n < 3 ? 165 : n < 5 ? 190 : 225, q = n < 3 ? 135 : n < 5 ? 112 : n < 7 ? 92 : 78, cy = 830; x.save(); x.fillStyle = '#ffffff88'; x.beginPath(); x.arc(W / 2, cy, R + 12, 0, 7); x.fill(); x.strokeStyle = '#d93a30'; x.lineWidth = 5; x.setLineDash([4, 16]); x.lineCap = 'round'; x.stroke(); x.restore();
+  for (const names of [false, true]) d.faces.forEach((f, i) => {
+    const k = ease(span(p, .2 + i / n * .3, .42 + i / n * .3)), a = i / n * Math.PI * 2 - (n === 2 ? Math.PI : Math.PI / 2); if (!k) return; const far = R + (1 - k) * 260; x.save(); x.globalAlpha = k; x.translate(W / 2 + Math.cos(a) * far * 1.12, cy + Math.sin(a) * far);
+    if (!names) { x.fillStyle = f.color; x.beginPath(); x.arc(0, 0, q + 9, 0, 7); x.fill(); x.save(); x.beginPath(); x.arc(0, 0, q, 0, 7); x.clip(); if (f.img) x.drawImage(f.img, -q * 1.12, -q * 1.12, q * 2.24, q * 2.24); x.restore(); x.restore(); return; }
+    x.font = `850 30px ${FONT}`; const w = Math.min(230, x.measureText(f.name).width + 34); x.fillStyle = '#141953'; x.beginPath(); x.roundRect(-w / 2, q - 18, w, 46, 23); x.fill(); x.fillStyle = '#fff'; x.fillText(f.name, 0, q + 16, 206); x.restore();
+  });
+}
 function data(id, text, gift) {
   const r = reading(), w = words(id, text), [, paper, back] = CHARMS[id] || [0, '#fff3cf', '#141953'], a = gift ? -1 : r.animal >= 0 ? r.animal : -1;
   return { id, title: w[0], line: w[1], sub: L.charm.boost[r.top], paper, back, pic: pic(id, false), seal: a >= 0 ? `${A}animal/${String(a).padStart(2, '0')}-s.webp` : '', sealText: a >= 0 ? t('cmFor', { x: L.animals[a].replace(/^属|[（(].*$/g, '') }) : '', foot: `${today().replaceAll('-', '.')} · ${t('cmToday')} ${strength(id)}%` };
