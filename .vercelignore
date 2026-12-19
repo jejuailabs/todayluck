@@ -1,0 +1,15 @@
+/TODAYLUCK_*
+/cabinet-preview.html
+/cabinet3d.js
+/todayluck.css
+/todayluck.js
+/tools
+/daily-play/app.js
+/daily-play/assets/product-sheet.png
+/firestore.rules
+/firestore.indexes.json
+/firebase.json
+/.firebaserc
+/.claude
+/node_modules
+*.md

@@ -1,0 +1,153 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function signedIn() { return request.auth != null; }
+    function member() { return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'; }
+    function pairId(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function friends(a, b) { return exists(/databases/$(db)/documents/links/$(pairId(a, b))); }
+    function invite(code) { return get(/databases/$(db)/documents/invites/$(code)).data; }
+    function text(v, n) { return v is string && v.size() <= n; }
+    function day(v) { return v is string && v.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}'); }
+    function type(v) { return v in ['', 'FIZZ', 'BEAM', 'BOLT', 'PEAK', 'JAZZ', 'NEST', 'SURF', 'HELM', 'MOON', 'LAKE', 'NOVA', 'MAZE', 'MOSS', 'LAMP', 'DUNE', 'ROCK']; }
+    function axes(v) { return v is list && v.size() == 4 && v[0] is number && v[1] is number && v[2] is number && v[3] is number; }
+    function element(v) { return v in ['wood', 'fire', 'earth', 'metal', 'water']; }
+
+    // ---- Math Lab Feedback (shares this Firebase project): copied unchanged, keep it when deploying ----
+    // 학생 피드백: 익명으로 추가만 가능. 읽기·수정·삭제는 관리자(콘솔·관리 도구)만.
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['kind','chapter','lesson','lessonName','target','selection','comment','device','createdAt','page'])
+        && request.resource.data.kind in ['unit','item','selection']
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 300
+        && (!('selection' in request.resource.data) || (request.resource.data.selection is string && request.resource.data.selection.size() <= 500))
+        && (!('target' in request.resource.data) || (request.resource.data.target is string && request.resource.data.target.size() <= 200))
+        && request.resource.data.device is string && request.resource.data.device.size() <= 64;
+      allow read, update, delete: if false;
+    }
+    // ---- TODAYLUCK ----
+
+    // private: only the owner
+    match /users/{uid} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if member() && me() == uid
+        && request.resource.data.keys().hasOnly(['profile', 'tests', 'palm', 'face', 'badges', 'dreams', 'given', 'invite', 'at'])
+        && request.resource.data.profile is map && request.resource.data.dreams is list && request.resource.data.dreams.size() <= 60;
+      match /days/{date} {
+        allow read, delete: if signedIn() && me() == uid;
+        allow create, update: if member() && me() == uid && day(date)
+          && request.resource.data.keys().hasOnly(['done', 'type', 'mode', 'energy', 'tarot', 'axes', 'mood', 'note', 'q', 'u', 'cookie', 'numbers', 'spreads', 'dreams', 'saju', 'self'])
+          && (!('note' in request.resource.data) || text(request.resource.data.note, 200))
+          && (!('self' in request.resource.data) || (request.resource.data.self.keys().hasOnly(['type', 'axes']) && type(request.resource.data.self.type) && axes(request.resource.data.self.axes)))
+          && (!('saju' in request.resource.data) || text(request.resource.data.saju, 4000))
+          && (!('dreams' in request.resource.data) || (request.resource.data.dreams is list && request.resource.data.dreams.size() <= 12))
+          && (!('spreads' in request.resource.data) || (request.resource.data.spreads is list && request.resource.data.spreads.size() <= 12));
+      }
+    }
+
+    // paid passes: the owner can see theirs, nobody can write one from a browser
+    match /passes/{uid} { allow get: if signedIn() && me() == uid; }
+
+    // the small card friends can see
+    match /public/{uid} {
+      allow get: if signedIn() && (me() == uid || friends(me(), uid));
+      allow delete: if signedIn() && me() == uid;
+      allow create, update: if member() && me() == uid
+        && request.resource.data.keys().hasOnly(['name', 'type', 'axes', 'el', 'today', 'at'])
+        && text(request.resource.data.name, 20) && type(request.resource.data.type) && axes(request.resource.data.axes)
+        && (request.resource.data.el == '' || element(request.resource.data.el))
+        && request.resource.data.today.keys().hasOnly(['date', 'mode', 'axes', 'q']) && day(request.resource.data.today.date)
+        && type(request.resource.data.today.mode) && axes(request.resource.data.today.axes) && text(request.resource.data.today.q, 12)
+        && request.resource.data.at is number;
+    }
+
+    // today's map: only people who switched it on. The id comes from the owner's private seed, so it cannot be traced to an account
+    match /sky/{id} {
+      function mine() { return get(/databases/$(db)/documents/users/$(me())).data.profile; }
+      function owner() { return signedIn() && id == hashing.sha256(me() + '/' + mine().seed).toHexString().lower(); }
+      function stat(v) { return v is int && v >= 0 && v <= 100; }
+      allow get: if owner();
+      allow list: if request.query.limit <= 200;
+      allow delete: if owner();
+      allow create, update: if member() && owner() && mine().sky.on == true
+        && request.resource.data.keys().hasOnly(['date', 'place', 'mode', 'score', 'stats', 'tag', 'at', 'el', 'job']) && request.resource.data.at == request.time
+        && day(request.resource.data.date) && request.resource.data.place is string && request.resource.data.place.matches('[a-z]{2}[0-9]{2,4}')
+        && type(request.resource.data.mode) && request.resource.data.mode != '' && stat(request.resource.data.score)
+        && request.resource.data.tag is int && request.resource.data.tag >= 0 && request.resource.data.tag <= 999
+        && (!('el' in request.resource.data) || (request.resource.data.el is int && request.resource.data.el >= 0 && request.resource.data.el <= 4))
+        && (!('job' in request.resource.data) || request.resource.data.job in ['student', 'teach', 'seek', 'art', 'sales', 'shop', 'home', 'maker', 'office', 'public', 'dev', 'care'])
+        && request.resource.data.stats is list && request.resource.data.stats.size() == 5 && stat(request.resource.data.stats[0]) && stat(request.resource.data.stats[1])
+        && stat(request.resource.data.stats[2]) && stat(request.resource.data.stats[3]) && stat(request.resource.data.stats[4])
+        && timestamp.date(int(request.resource.data.date[0:4]), int(request.resource.data.date[5:7]), int(request.resource.data.date[8:10])) > request.time - duration.value(2, 'd')
+        && timestamp.date(int(request.resource.data.date[0:4]), int(request.resource.data.date[5:7]), int(request.resource.data.date[8:10])) < request.time + duration.value(1, 'd');
+    }
+
+    // energy sent between two people on the map, by their short map ids. One a day for each pair, only the two of them can see it
+    match /gifts/{id} {
+      function mine() { return get(/databases/$(db)/documents/users/$(me())).data.profile; }
+      function short() { return hashing.sha256(me() + '/' + mine().seed).toHexString().lower()[0:10]; }
+      allow read, delete: if signedIn() && (resource.data.to == short() || resource.data.from == short());
+      allow create: if member() && mine().sky.on == true && request.resource.data.keys().hasOnly(['from', 'to', 'date', 'el', 'at'])
+        && request.resource.data.from == short() && request.resource.data.to is string && request.resource.data.to.matches('[0-9a-f]{10}') && request.resource.data.to != request.resource.data.from
+        && day(request.resource.data.date) && id == request.resource.data.date + '_' + request.resource.data.from + '_' + request.resource.data.to
+        && request.resource.data.el is int && request.resource.data.el >= 0 && request.resource.data.el <= 4 && request.resource.data.at == request.time
+        && timestamp.date(int(request.resource.data.date[0:4]), int(request.resource.data.date[5:7]), int(request.resource.data.date[8:10])) > request.time - duration.value(2, 'd')
+        && timestamp.date(int(request.resource.data.date[0:4]), int(request.resource.data.date[5:7]), int(request.resource.data.date[8:10])) < request.time + duration.value(1, 'd');
+    }
+
+    // whoever holds the unguessable code can open the invitation; nobody can list others'
+    match /invites/{code} {
+      allow get: if true;
+      allow list: if signedIn() && resource.data.owner == me();
+      allow create: if member() && code.matches('[a-z2-9]{12}') && request.resource.data.keys().hasOnly(['owner', 'name', 'on', 'at'])
+        && request.resource.data.owner == me() && text(request.resource.data.name, 20) && request.resource.data.on == true && request.resource.data.at == request.time;
+      allow update: if member() && resource.data.owner == me() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'on'])
+        && text(request.resource.data.name, 20) && request.resource.data.on is bool && (resource.data.on || !request.resource.data.on);
+      allow delete: if signedIn() && resource.data.owner == me();
+
+      // one answer per person, never from the owner
+      match /answers/{uid} {
+        function score(v) { return v is int && v >= 1 && v <= 5; }
+        allow read: if signedIn() && (me() == uid || invite(code).owner == me());
+        allow create, update: if signedIn() && me() == uid && invite(code).on && invite(code).owner != me()
+          && request.resource.data.keys().hasOnly(['name', 'a', 'at']) && text(request.resource.data.name, 20) && request.resource.data.at == request.time
+          && request.resource.data.a is list && request.resource.data.a.size() == 12
+          && score(request.resource.data.a[0]) && score(request.resource.data.a[1]) && score(request.resource.data.a[2]) && score(request.resource.data.a[3])
+          && score(request.resource.data.a[4]) && score(request.resource.data.a[5]) && score(request.resource.data.a[6]) && score(request.resource.data.a[7])
+          && score(request.resource.data.a[8]) && score(request.resource.data.a[9]) && score(request.resource.data.a[10]) && score(request.resource.data.a[11]);
+        allow delete: if signedIn() && (me() == uid || invite(code).owner == me());
+      }
+    }
+
+    // a friendship needs the other person's live invitation code
+    match /links/{id} {
+      allow get: if signedIn() && (resource == null || me() in resource.data.members);
+      allow list: if signedIn() && me() in resource.data.members;
+      allow create: if member() && request.resource.data.keys().hasOnly(['members', 'code', 'at']) && request.resource.data.at == request.time
+        && request.resource.data.members.size() == 2 && request.resource.data.members[0] < request.resource.data.members[1]
+        && id == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && me() in request.resource.data.members && invite(request.resource.data.code).on
+        && invite(request.resource.data.code).owner in request.resource.data.members && invite(request.resource.data.code).owner != me();
+      allow delete: if signedIn() && me() in resource.data.members;
+
+      match /pokes/{poke} {
+        function inLink() { return signedIn() && me() in get(/databases/$(db)/documents/links/$(id)).data.members; }
+        allow read, delete: if inLink();
+        allow create: if member() && inLink() && request.resource.data.keys().hasOnly(['from', 'date', 'el', 'at'])
+          && request.resource.data.from == me() && day(request.resource.data.date) && poke == request.resource.data.date + '_' + me()
+          && element(request.resource.data.el) && request.resource.data.at == request.time
+          && timestamp.date(int(request.resource.data.date[0:4]), int(request.resource.data.date[5:7]), int(request.resource.data.date[8:10])) > request.time - duration.value(2, 'd')
+          && timestamp.date(int(request.resource.data.date[0:4]), int(request.resource.data.date[5:7]), int(request.resource.data.date[8:10])) < request.time + duration.value(1, 'd');
+      }
+    }
+
+    // up to three AI readings a day; the marker holds no content and cannot be removed the same day
+    match /quota/{id} {
+      allow create: if member() && request.resource.data.keys().hasOnly(['uid', 'at']) && request.resource.data.uid == me() && request.resource.data.at == request.time
+        && (id == me() + '_' + utcDay() + '_1' || id == me() + '_' + utcDay() + '_2' || id == me() + '_' + utcDay() + '_3');
+      allow delete: if signedIn() && resource.data.uid == me() && resource.data.at < request.time - duration.value(1, 'd');
+    }
+    function utcDay() { return string(request.time.year()) + '-' + string(request.time.month()) + '-' + string(request.time.day()); }
+  }
+}

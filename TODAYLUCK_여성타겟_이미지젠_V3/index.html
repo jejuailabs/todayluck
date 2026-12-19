@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TODAYLUCK — 여성 타겟 UI V3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efede8;color:#27231f;font-family:"Malgun Gothic",sans-serif}header{padding:20px 4%;border-bottom:1px solid #bdb7ac;background:#faf8f1}header h1{font:700 24px Georgia,serif;letter-spacing:.03em;margin:0 0 5px}header p{font-size:13px;color:#675e56;margin:0 0 17px}.tabs{display:flex;gap:7px;flex-wrap:wrap}button{font:inherit;font-size:12px;padding:10px 14px;cursor:pointer;background:transparent;border:1px solid #b5aea2;color:#42382f}button[aria-selected=true]{background:#27231f;color:#fff;border-color:#27231f}.wrap{max-width:1720px;padding:22px 3%;margin:auto}.slide{display:none}.slide.active{display:block}.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.meta h2{margin:0;font:700 clamp(22px,4vw,34px) Georgia,serif}.meta p{font-size:13px;margin:5px 0 0;color:#6c6259}.meta a{font-size:12px;white-space:nowrap;color:#40362f;text-underline-offset:4px}.board{display:block;width:100%;height:auto;box-shadow:0 6px 24px #38261228;border:1px solid #ccc4b8}.description{font-size:14px;line-height:1.7}.bottom{font-size:12px;color:#77716a;line-height:1.6}@media(max-width:680px){header{padding:15px}button{padding:9px 11px;font-size:11px}.wrap{padding:14px 9px}.meta{align-items:start}.meta p{font-size:11px}.board{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><h1>TODAYLUCK</h1><p>20~40대 여성 · 네 가지 사용자 경험 중심 디자인</p><div class="tabs" role="tablist" aria-label="디자인 시안"><button type="button" data-index="0" role="tab" aria-selected="true">01 ONE PAGE</button>
+<button type="button" data-index="1" role="tab" aria-selected="false">02 BETWEEN US</button>
+<button type="button" data-index="2" role="tab" aria-selected="false">03 AFTER HOURS</button>
+<button type="button" data-index="3" role="tab" aria-selected="false">04 THE DAILY EDIT</button></div></header>
+<main class="wrap"><section class="slide active"><div class="meta"><div><h2>ONE PAGE</h2><p>하루의 편지와 기분 기록을 중심으로 구성</p></div><a href="01-ONE-PAGE.png" target="_blank" rel="noopener">원본 확대 ↗</a></div><img class="board" src="01-ONE-PAGE.png" alt="ONE PAGE PC 및 모바일 UI 시안"><p class="description">매일 아침 짧은 메시지, 기분 체크, 지난 기록. 오늘의 세 가지 운세는 필요한 순간에 이어서 확인.</p></section>
+<section class="slide "><div class="meta"><div><h2>BETWEEN US</h2><p>친구의 실제 평가와 나의 관점을 비교</p></div><a href="02-BETWEEN-US.png" target="_blank" rel="noopener">원본 확대 ↗</a></div><img class="board" src="02-BETWEEN-US.png" alt="BETWEEN US PC 및 모바일 UI 시안"><p class="description">내피셜과 니피셜, 친구 참여 및 공유에 집중. SNS에서 들어온 사용자가 질문에 바로 참여.</p></section>
+<section class="slide "><div class="meta"><div><h2>AFTER HOURS</h2><p>한 장의 타로를 고르는 몰입형 감성 경험</p></div><a href="03-AFTER-HOURS.png" target="_blank" rel="noopener">원본 확대 ↗</a></div><img class="board" src="03-AFTER-HOURS.png" alt="AFTER HOURS PC 및 모바일 UI 시안"><p class="description">일, 관계, 자기 시간을 선택하여 오늘 카드 열기. 그 결과를 띠와 별자리, 오늘 모드로 연결.</p></section>
+<section class="slide "><div class="meta"><div><h2>THE DAILY EDIT</h2><p>잡지형 콘텐츠 탐색 홈</p></div><a href="04-THE-DAILY-EDIT.png" target="_blank" rel="noopener">원본 확대 ↗</a></div><img class="board" src="04-THE-DAILY-EDIT.png" alt="THE DAILY EDIT PC 및 모바일 UI 시안"><p class="description">나, 관계, 일과 돈, 마음을 기준으로 운세와 자기 이해 이야기를 살펴보고 선택. 기사형 탐색과 회원 기록 연결.</p></section><p class="bottom">ImageGen으로 생성한 브랜드·UI 컨셉 이미지다. 화면의 날짜·결과·기능 문구는 디자인 검토용 예시다.</p></main>
+<script>
+const tabs = [...document.querySelectorAll('[data-index]')];
+const slides = [...document.querySelectorAll('.slide')];
+function select(i){tabs.forEach((tab,j)=>tab.setAttribute('aria-selected',String(i===j)));slides.forEach((slide,j)=>slide.classList.toggle('active',i===j));}
+tabs.forEach((tab,i)=>tab.addEventListener('click',()=>select(i)));
+</script>
+</body>
+</html>

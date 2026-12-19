@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3e8dc">
+  <title>TODAYLUCK — 오늘, 나를 열어보다</title>
+  <link rel="stylesheet" href="todayluck.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+  <script src="todayluck.js" defer></script>
+  <script src="cabinet3d.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="TODAYLUCK 홈">TODAYLUCK<span></span></a>
+    <nav class="desktop-nav" aria-label="주요 메뉴">
+      <button class="nav-current" data-action="home">오늘</button>
+      <button data-action="services">운세 탐색</button>
+      <button data-action="peer">친구</button>
+      <button data-action="records">기록</button>
+    </nav>
+    <button class="account desktop-account" data-action="records">나의 기록 <span>↗</span></button>
+    <button class="menu-toggle" data-action="services" aria-label="전체 메뉴"><span></span><span></span><span></span></button>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="main-heading">
+      <div class="introducer">
+        <p class="edition">LUCK LENS</p>
+        <p class="sub-edition">오늘의 행운 보관함</p>
+        <div class="intro-rule"></div>
+      </div>
+      <h1 id="main-heading">오늘,<br class="desktop-break"> 나를 열어보다<span class="ink-stroke"></span></h1>
+      <p class="intro-copy">세 가지 운세를 겹쳐<br>오늘의 나를 찾아보세요.</p>
+      <div class="baseline-desktop" aria-live="polite"><span>평소</span><strong class="baseline-value">ENFP</strong><small>예시</small></div>
+      <button class="primary-action desktop-primary" id="desktopPrimary" data-action="primary">오늘의 서랍 열기 <span aria-hidden="true">›</span></button>
+      <p class="sample-note">디자인 체험 · 운세 예시</p>
+      <div class="step-indicator" aria-live="polite" hidden><b id="stepCount">0 / 3</b><span id="stepCaption">오늘의 운세를 차례로 열어보세요.</span></div>
+    </section>
+
+    <section class="cabinet-section" aria-label="오늘의 행운 보관함">
+      <div class="cabinet-wrap">
+        <div class="cabinet-stage" id="cabinetStage" data-state="closed">
+          <div class="cabinet-scene" id="cabinetScene" aria-label="직접 열고 닫을 수 있는 3D 운세 보관함"></div>
+          <div class="scene-loading" id="sceneLoading">오늘의 보관함을 준비하고 있어요.</div>
+          <div class="scene-note" id="sceneNote">서랍을 직접 눌러 열어보세요.</div>
+        </div>
+        <div class="drawer-status" id="drawerStatus" hidden><div><strong id="drawerStatusTitle"></strong><span>열린 서랍의 오브젝트를 선택해 내용을 확인하세요.</span></div><button id="drawerDetail" data-action="drawer-detail">자세히 보기 ›</button></div>
+        <div class="mobile-result-line"><span class="baseline-value">ENFP</span> <span class="result-arrow">→</span> <strong>INFJ</strong><small>· 예시</small></div>
+        <button class="primary-action mobile-primary" id="mobilePrimary" data-action="primary">오늘의 서랍 열기 <span aria-hidden="true">›</span></button>
+      </div>
+
+      <div class="lens-console" id="lensConsole" hidden>
+        <div class="console-heading"><h2>오늘의 세 렌즈</h2><span id="lensProgress">0 / 3</span></div>
+        <p id="lensInstruction">각 렌즈를 한 번씩 열어 오늘의 세 가지 테마를 확인하세요.</p>
+        <div class="lens-options">
+          <button class="lens-option animal" data-lens="animal" aria-pressed="false"><span class="lens-dot">卯</span><span><small>띠</small><b>토끼띠</b></span><span class="lens-check">＋</span></button>
+          <button class="lens-option zodiac" data-lens="zodiac" aria-pressed="false"><span class="lens-dot">♎&#xfe0e;</span><span><small>별자리</small><b>천칭자리</b></span><span class="lens-check">＋</span></button>
+          <button class="lens-option tarot" data-lens="tarot" aria-pressed="false"><span class="lens-dot">✧</span><span><small>타로</small><b>별</b></span><span class="lens-check">＋</span></button>
+        </div>
+        <p class="lens-message" id="lensMessage" aria-live="polite"></p>
+      </div>
+
+      <div class="result-summary" id="resultSummary" hidden>
+        <div><small>오늘의 모드 · 디자인 예시</small><strong>INFJ<span>차분하게 정리하는 하루</span></strong></div>
+        <p>작은 계획을 정리하고 잠깐 나만의 여유를 만들어 보세요.</p>
+      </div>
+
+      <section class="mobile-drawers" aria-label="다른 운세 서랍">
+        <h2><span></span> 다른 운세 열기 <span></span></h2>
+        <div class="mobile-drawer-grid">
+          <button data-domain="saju"><i>⛰</i><span>사주</span></button>
+          <button data-domain="compatibility"><i>◎</i><span>궁합</span></button>
+          <button data-domain="dream"><i>☁</i><span>해몽</span></button>
+          <button data-domain="mbti"><i>✣</i><span>MBTI</span></button>
+          <button data-domain="palm"><i>✋&#xfe0e;</i><span>손금</span></button>
+          <button data-domain="face"><i>◈</i><span>관상</span></button>
+          <button data-domain="tojeong"><i>▤</i><span>토정비결</span></button>
+          <button data-action="services"><i>⊞</i><span>전체 운세</span></button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <section class="action-dock" aria-label="운세 결과 추가 기능">
+    <button data-action="peer"><span class="dock-icon people-icon" aria-hidden="true">♧</span>친구와 비교</button>
+    <button data-action="save"><span class="dock-icon bookmark-icon" aria-hidden="true">♧</span>기록 저장</button>
+    <button data-action="video"><span class="dock-icon play-icon" aria-hidden="true">▶</span>영상 만들기</button>
+  </section>
+
+  <nav class="mobile-nav" aria-label="모바일 주요 메뉴">
+    <button class="nav-current" data-action="home"><i>⌂</i>오늘</button>
+    <button data-action="services"><i>✧</i>운세</button>
+    <button data-action="peer"><i>◎</i>친구</button>
+    <button data-action="records"><i>▱</i>기록</button>
+  </nav>
+
+  <dialog class="sheet" id="dialog" aria-labelledby="dialogTitle">
+    <div class="sheet-header"><small>TODAYLUCK</small><button class="close-sheet" data-action="close" aria-label="닫기">×</button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

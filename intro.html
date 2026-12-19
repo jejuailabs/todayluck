@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>TODAYLUCK</title>
+  <meta name="description" content="뽑고, 쪼개고, 뒤집으며 오늘의 나를 만나요.">
+  <meta property="og:title" content="TODAYLUCK"><meta property="og:description" content="오늘의 나를 뽑아봐. Pull today's you."><meta property="og:type" content="website">
+  <meta property="og:image" content="https://todayluck.vercel.app/daily-play/assets/og/today.jpg"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/daily-play/assets/og/icon-192.png">
+  <link rel="stylesheet" href="daily-play/app.css"><link rel="stylesheet" href="app/app.css">
+  <style>
+    .film{position:relative;min-height:min(86vh,820px);display:grid;align-items:center;overflow:hidden;background:#ece6e0}
+    .film video{position:absolute;inset:0 0 0 auto;width:66%;height:100%;object-fit:cover;object-position:46% 50%}
+    .film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ece6e0 34%,#ece6e000 46%)}
+    .film div{position:relative;z-index:1;padding:40px clamp(22px,6vw,100px);width:40%}
+    .film h1{font-size:clamp(38px,4.6vw,76px);font-weight:1000;letter-spacing:-.07em;line-height:1.08;word-break:keep-all}
+    :lang(en) .film h1{letter-spacing:-.05em}:lang(ja) .film h1,:lang(zh) .film h1{word-break:normal}
+    .film p{font-size:18px;line-height:1.65;margin:20px 0 26px;max-width:29em}.film .primary-button{display:inline-flex}
+    .points{max-width:1280px;margin:auto;padding:30px clamp(20px,4vw,52px)}.point{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,90px);align-items:center;padding:46px 0;border-bottom:1px solid #ddd}.point:nth-child(even)>figure{order:2}
+    .point figure{margin:0;display:flex;justify-content:center;gap:14px}.point img{max-height:360px;min-width:0;object-fit:contain}.point h2{font-size:clamp(28px,3.6vw,50px);font-weight:1000;letter-spacing:-.06em;line-height:1.18;margin-bottom:13px;word-break:keep-all}.point p{font-size:17px;line-height:1.7}
+    .duo img{width:48%;border-radius:22px}.mini-cal{display:grid!important;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:430px;margin:auto!important}.mini-cal img{border-radius:14px;width:100%}
+    .end{background:var(--lime);text-align:center;padding:70px 22px}.end h2{font-size:clamp(34px,5vw,68px);font-weight:1000;letter-spacing:-.07em;margin-bottom:24px}.end .primary-button{display:inline-flex}
+    .primary-button{width:auto;padding:0 34px}.lang{margin-left:auto;border:1px solid #aaa;border-radius:9px;padding:8px;background:#fff}
+    @media(max-width:680px){.film{min-height:0;display:block;background:#f3efea}.film video{position:static;width:100%;height:auto;aspect-ratio:4/3;display:block}.film::after{display:none}.film div{width:auto;padding:26px 20px 34px}.point{grid-template-columns:1fr;gap:20px;padding:32px 0}.point:nth-child(even)>figure{order:0}.point img{max-height:250px}}
+  </style>
+</head>
+<body>
+  <header class="masthead"><a class="wordmark" href="/">TODAYLUCK</a><select class="lang" id="lang" aria-label="Language"></select></header>
+  <main id="intro"></main>
+  <footer class="foot"><span>© 2026 TODAYLUCK</span></footer>
+  <script type="module">
+    import { LANGS, L, lang, detect, setLang, t } from './app/i18n.js';
+    const A = 'daily-play/assets/', cta = () => `<a class="primary-button" href="/#draw">${t('introCta')} <span aria-hidden="true">→</span></a>`;
+    function paint() {
+      const still = matchMedia('(prefers-reduced-motion:reduce)').matches, P = t('introPoints'), days = ['FIZZ', 'LAKE', 'NEST', 'MOON', 'BOLT', 'SURF', 'MOSS', 'ROCK'];
+      const art = [`<figure><img src="${A}printer.webp" alt=""><img src="${A}cookie.webp" alt="" style="max-width:42%"></figure>`, `<figure class="duo"><img src="${A}portrait-me.webp" alt=""><img src="${A}portrait-friend.webp" alt=""></figure>`, `<figure class="mini-cal">${days.map(d => `<img src="${A}vibe/${d}-s.webp" alt="${d}" loading="lazy">`).join('')}</figure>`];
+      document.querySelector('#intro').innerHTML = `<section class="film"><video src="${A}intro/hero.mp4" poster="${A}intro/hero.webp" ${still ? '' : 'autoplay'} muted playsinline loop aria-hidden="true"></video><div><h1>${t('introTitle')}</h1><p>${t('introLead')}</p>${cta()}</div></section><div class="points">${P.map(([h, p], i) => `<section class="point">${art[i]}<div><h2>${h}</h2><p>${p}</p></div></section>`).join('')}</div><section class="end"><h2>${t('brandLine')}</h2>${cta()}</section>`;
+      document.title = `TODAYLUCK — ${t('introTitle')}`; document.querySelector('meta[name=description]').content = t('introLead');
+    }
+    const s = document.querySelector('#lang'); await setLang(detect(), false); s.innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${v}</option>`).join(''); paint();
+    s.addEventListener('change', async () => { await setLang(s.value); paint(); });
+  </script>
+</body>
+</html>

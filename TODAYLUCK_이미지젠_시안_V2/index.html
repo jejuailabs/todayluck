@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TODAYLUCK — 디자인 시안 V2</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#ebe8e1;color:#272521;font-family:"Malgun Gothic",sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 4%;border-bottom:1px solid #bdb7ac;background:#f7f4ec}h1{font:700 22px Georgia,serif;letter-spacing:.045em;margin:0}header p{font-size:12px;color:#67615b;margin:4px 0 0}.tabs{display:flex;gap:5px;flex-wrap:wrap}button{font:inherit;font-size:12px;padding:10px 13px;cursor:pointer;background:transparent;border:1px solid #b5aea2;color:#332e27}button[aria-selected="true"]{background:#272521;border-color:#272521;color:#faf7f0}.wrap{max-width:1700px;padding:24px 3%;margin:auto}.slide{display:none}.slide.active{display:block}.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}.meta h2{margin:0;font:600 clamp(23px,4vw,36px) Georgia,serif}.meta p{margin:5px 0 0;font-size:12px;color:#66605a}a{color:inherit}a.full{font-size:12px;white-space:nowrap;text-underline-offset:4px}.board{display:block;width:100%;height:auto;background:#fff;box-shadow:0 7px 28px #3332;border:1px solid #c9c3b7}.bottom{padding:18px 0;color:#5e5b56;font-size:12px;line-height:1.6}@media(max-width:680px){header{align-items:start;flex-direction:column;gap:10px;padding:16px}.tabs{gap:4px}button{padding:9px 10px}.wrap{padding:16px 10px}.meta{align-items:start}.meta p{font-size:11px}.board{box-shadow:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>TODAYLUCK</h1><p>이미지 생성 기반 브랜드·반응형 UI 시안</p></div>
+    <div class="tabs" role="tablist" aria-label="컨셉 선택">
+      <button data-index="0" role="tab" aria-selected="true">01 한지</button>
+      <button data-index="1" role="tab" aria-selected="false">02 Paper Club</button>
+      <button data-index="2" role="tab" aria-selected="false">03 Umbra</button>
+      <button data-index="3" role="tab" aria-selected="false">04 Fieldnotes</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="slide active"><div class="meta"><div><h2>HANJI</h2><p>한국 전통 공예와 동양적 정서</p></div><a class="full" href="01-HANJI.png" target="_blank" rel="noopener">원본 확대 ↗</a></div><img class="board" src="01-HANJI.png" alt="한지 컨셉의 PC와 모바일 운세 웹사이트 시안"></section>
+    <section class="slide"><div class="meta"><div><h2>PAPER CLUB</h2><p>캐릭터 굿즈와 SNS 공유형 엔터테인먼트</p></div><a class="full" href="02-PAPERCLUB.png" target="_blank" rel="noopener">원본 확대 ↗</a></div><img class="board" src="02-PAPERCLUB.png" alt="페이퍼클럽 컨셉의 PC와 모바일 운세 웹사이트 시안"></section>
+    <section class="slide"><div class="meta"><div><h2>UMBRA</h2><p>타로·운세를 위한 고급스러운 실사 제품 사진</p></div><a class="full" href="03-UMBRA.png" target="_blank" rel="noopener">원본 확대 ↗</a></div><img class="board" src="03-UMBRA.png" alt="엄브라 컨셉의 PC와 모바일 운세 웹사이트 시안"></section>
+    <section class="slide"><div class="meta"><div><h2>FIELDNOTES</h2><p>일상 사진과 개인 기록을 결합한 대시보드</p></div><a class="full" href="04-FIELDNOTES.png" target="_blank" rel="noopener">원본 확대 ↗</a></div><img class="board" src="04-FIELDNOTES.png" alt="필드노트 컨셉의 PC와 모바일 운세 웹사이트 시안"></section>
+    <p class="bottom">브랜드·비주얼 검토용 이미지 시안입니다. 실제 운세, 날짜, 회원 혜택, 상호작용은 제품 구현 및 검증 단계에서 확정합니다.</p>
+  </main>
+  <script>
+    const tabs = [...document.querySelectorAll('[data-index]')];
+    const slides = [...document.querySelectorAll('.slide')];
+    function select(index) { tabs.forEach((tab,i)=>tab.setAttribute('aria-selected',String(i===index))); slides.forEach((slide,i)=>slide.classList.toggle('active',i===index)); }
+    tabs.forEach((tab,index)=>tab.addEventListener('click',()=>select(index)));
+  </script>
+</body>
+</html>
