@@ -10,13 +10,14 @@ import * as M from './media.js';
 import * as H from './charm.js';
 import * as B from './table.js';
 import * as Q from './care.js';
+import * as R from './rarity.js';
 import { startSpread, drawCards } from './spread.js';
 import { allowed } from './plans.js';
 import { RELS, TYPES, TYPE_IDS, QUIZ, RITUAL_ELEMENT, ELEMENTS, scoreQuiz, scoreCheck, scoreDaily, dailyItems, CORE, REST, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, rng, daily } from './engine.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), dialog = $('#dialog'), body = $('#dialogBody');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-let route = '', scene = null, active = null, busy = false, quiz = null, test = null, inv, invCode = '', view = null, rep = {}, fromAuth = false, pendingInvite = null, topic = 0, spread = null, arch = null;
+let route = '', scene = null, active = null, busy = false, quiz = null, test = null, inv, invCode = '', view = null, rep = {}, fromAuth = false, pendingInvite = null, topic = 0, spread = null, arch = null, rarity = null;
 
 // ---------------------------------------------------------------- small helpers
 function toast(text) { const n = $('#toast'); n.hidden = false; n.textContent = text; clearTimeout(toast.id); toast.id = setTimeout(() => { n.hidden = true; }, 3200); }
@@ -41,7 +42,7 @@ function repaint() { if (route === 'start') return flow?.refresh(); const y = sc
 
 // ---------------------------------------------------------------- routing
 function parse() { let r = decodeURIComponent(location.hash.slice(1)) || 'home'; if (r === 'profile') r = 'me'; const [a, b] = r.split('/');
-  if (V.RITUALS.includes(r) || ['home', 'me', 'friends', 'records', 'quiz', 'mypage', 'sky', 'start', 'charm', 'table', 'quest'].includes(r)) return r; if (a === 'table' && B.tableOk(b)) return r; if (a === 'charm' && H.charmOk(b) && (b !== 'own' || ownText())) return r; if (a === 'gift' && b !== 'own' && H.charmOk(b)) return r; if (a === 'meet' && W.meetOk(b)) return r; if (a === 'report' && V.REPORTS[b]) return r; if (a === 'spread' && ['2', '3'].includes(b)) return r; if (a === 'quiz' && ['daily', 'core', 'deep', 'result'].includes(b)) return b === 'result' && !S.state.tests.check ? 'quiz' : b === 'deep' && !S.state.tests.check ? 'quiz/core' : r; if (a === 'type' && TYPES[b]) return r; if (a === 'test' && Object.hasOwn(L.tests, b)) return r; if (a === 'i' && /^[a-z2-9]{12}$/.test(b || '')) return r; return 'home'; }
+  if (V.RITUALS.includes(r) || ['home', 'me', 'friends', 'records', 'quiz', 'mypage', 'sky', 'start', 'charm', 'table', 'quest', 'rarity'].includes(r)) return r; if (a === 'table' && B.tableOk(b)) return r; if (a === 'charm' && H.charmOk(b) && (b !== 'own' || ownText())) return r; if (a === 'gift' && b !== 'own' && H.charmOk(b)) return r; if (a === 'meet' && W.meetOk(b)) return r; if (a === 'report' && V.REPORTS[b]) return r; if (a === 'spread' && ['2', '3'].includes(b)) return r; if (a === 'quiz' && ['daily', 'core', 'deep', 'result'].includes(b)) return b === 'result' && !S.state.tests.check ? 'quiz' : b === 'deep' && !S.state.tests.check ? 'quiz/core' : r; if (a === 'type' && TYPES[b]) return r; if (a === 'test' && Object.hasOwn(L.tests, b)) return r; if (a === 'i' && /^[a-z2-9]{12}$/.test(b || '')) return r; return 'home'; }
 let skyTab = 'map', map = null, flow = null, desk = null, table = null, quest = null, ownDraft = '';
 const ownText = () => ownDraft || S.entries(S.today(), 'charms').find(x => x.id === 'own')?.text;
 function paintSky() { map?.dispose(); map = null; app.innerHTML = K.page(skyTab); const box = $('.sky-map'); if (box) K.startMap(box, l => open(l.length === 1 ? K.personBox(l[0]) : K.listBox(l))).then(m => { if (m && box.isConnected) map = m; else m?.dispose(); }).catch(() => toast(t('skyFail'))); }
@@ -58,19 +59,19 @@ function paint() {
   else if (a === 'quest') { quest?.dispose(); quest = Q.play(app, { calm: calm(), back: () => go('today'), cheer: (x, e) => { const r = x.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, { n: 26, glyph: ['🌿', '✨', '🍞', '💎', '💧'][e], up: true }); } }); }
   else if (a === 'table' && !b) { app.innerHTML = B.startPage(); B.sweep().catch(() => {}); }
   else if (a === 'table') { table?.dispose(); table = B.sit(app, b, { link: M.tableLink, say: toast, calm: calm(), gone: () => { dialog.close(); go('table'); }, confirm: () => open(V.confirmBox(t('tbCloseAsk'), t('tbClose'), 'table-close')), made: x => showMade(x, `TODAYLUCK_table_${S.today()}.png`, t('tbEndTitle')) }); }
-  else if (a === 'sky') paintSky(); else if (a === 'start') { flow?.dispose(); flow = W.startFlow(app, { signIn: V.loginButton, onStep: x => x && toast(t(x)) }); }
+  else if (a === 'sky') paintSky(); else if (a === 'rarity') { rarity?.dispose(); rarity = R.play(app, { toast, share: (text, url) => share(text, url) }); } else if (a === 'start') { flow?.dispose(); flow = W.startFlow(app, { signIn: V.loginButton, onStep: x => x && toast(t(x)) }); }
   else if (a === 'meet') { if (W.todayEl() < 0) sessionStorage.setItem('todayluck-meet', b); else sessionStorage.removeItem('todayluck-meet'); app.innerHTML = W.meetPage(b); }
   else if (a === 'type') app.innerHTML = V.typePage(b); else if (a === 'test') app.innerHTML = V.testPage(b, test); else if (a === 'report') app.innerHTML = V.report(b, rep);
   else if (a === 'quiz') app.innerHTML = !b ? V.checkPage() : b === 'result' ? V.checkResult() : quiz.done ? V.dailyDone() : V.quizPage(quiz); else if (a === 'i') app.innerHTML = quiz?.invite ? V.quizPage(quiz, inv) : V.invitePage(inv); else app.innerHTML = V.home();
 }
 function render() {
-  scene?.dispose(); scene = null; active = null; map?.dispose(); map = null; flow?.dispose(); flow = null; desk?.dispose(); desk = null; table?.dispose(); table = null; quest?.dispose(); quest = null; spread?.it?.dispose(); spread = null; busy = false; if (dialog.open) dialog.close(); { const was = route; route = parse(); if (V.RITUALS.includes(route) || route === 'quiz/daily') fromSky = was === 'sky' || (fromSky && was === route); else fromSky = false; if (route === 'start' && was !== 'start') W.resetFlow(again); again = false; } const [a, b] = route.split('/'), nav = ['me', 'quiz', 'type', 'test', 'report'].includes(a) ? 'me' : a === 'i' ? 'friends' : ['friends', 'records', 'mypage'].includes(a) ? a : 'home';
+  scene?.dispose(); scene = null; active = null; map?.dispose(); map = null; flow?.dispose(); flow = null; desk?.dispose(); desk = null; table?.dispose(); table = null; quest?.dispose(); quest = null; spread?.it?.dispose(); spread = null; rarity?.dispose(); rarity = null; busy = false; if (dialog.open) dialog.close(); { const was = route; route = parse(); if (route === 'rarity') R.enter(); if (V.RITUALS.includes(route) || route === 'quiz/daily') fromSky = was === 'sky' || (fromSky && was === route); else fromSky = false; if (route === 'start' && was !== 'start') W.resetFlow(again); again = false; } const [a, b] = route.split('/'), nav = ['me', 'quiz', 'type', 'test', 'report', 'rarity'].includes(a) ? 'me' : a === 'i' ? 'friends' : ['friends', 'records', 'mypage'].includes(a) ? a : 'home';
   document.querySelectorAll('[data-nav]').forEach(x => x.dataset.nav === nav ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
   quiz = a === 'quiz' && b && b !== 'result' ? newCheck(b) : null; if (a === 'test') test = { a: [], done: S.state.tests[b] }; if (a === 'records') view = { month: S.today().slice(0, 7), day: S.today() }; if (a === 'report') rep = b === 'saju' && S.dayOf(S.today())?.saju ? { aiText: S.dayOf(S.today()).saju } : {}; if (a === 'mypage') arch = { tab: 'all', n: 10, open: new Set() };
   if (a === 'i') { invCode = b; inv = undefined; C.readInvite(b).then(x => { inv = x; }).catch(() => { inv = null; toast(t('cloudOff')); }).finally(() => { if (route === `i/${b}`) paint(); }); }
   if (['friends', 'mypage'].includes(a) && C.member()) C.loadFriends().then(celebrate).catch(() => toast(t('cloudOff')));
   header(); paint(); scrollTo({ top: 0, behavior: 'instant' }); if (['home', 'sky'].includes(a)) loadSky();
-  const name = V.RITUALS.includes(route) ? t(route + 'Short') : { me: t('meTitle'), mypage: t('myPage'), spread: a === 'spread' && t(`spread${b}Title`), friends: t('friendsTitle'), records: t('recordsTitle'), sky: t('skyTitle'), start: t('flTitle'), charm: t('cmTitle'), table: t('tbTitle'), quest: t('caQuest'), gift: t('cmGot'), meet: t('mtTitle'), quiz: t('quizTitle'), type: typeFull(b), report: V.REPORTS[b] && t(V.REPORTS[b]), test: L.tests[b]?.title }[a] || t('brandLine'); document.title = `TODAYLUCK — ${name}`;
+  const name = V.RITUALS.includes(route) ? t(route + 'Short') : { me: t('meTitle'), rarity: t('rarityTitle'), mypage: t('myPage'), spread: a === 'spread' && t(`spread${b}Title`), friends: t('friendsTitle'), records: t('recordsTitle'), sky: t('skyTitle'), start: t('flTitle'), charm: t('cmTitle'), table: t('tbTitle'), quest: t('caQuest'), gift: t('cmGot'), meet: t('mtTitle'), quiz: t('quizTitle'), type: typeFull(b), report: V.REPORTS[b] && t(V.REPORTS[b]), test: L.tests[b]?.title }[a] || t('brandLine'); document.title = `TODAYLUCK — ${name}`;
 }
 function header() { const n = $('#authBox'), html = V.authBox(); if (header.last !== html) n.innerHTML = header.last = html; if (route === 'mypage') n.querySelector('a')?.setAttribute('aria-current', 'page'); else n.querySelector('a')?.removeAttribute('aria-current'); }
 /** Change the language in place. A check being answered keeps its answers. */
@@ -180,13 +181,13 @@ function dream(text, extra) {
 }
 async function ai(kind) {
   const b = $('[data-action=ai]'); b.disabled = true; b.textContent = t('aiWait'); const d = S.reading(), p = S.state.profile, x = p.birth ? pillars(p.birth, p.time, p.zone) : null, here = route;
-  try { const r = await fetch('/api/reading', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${await C.idToken()}` }, body: JSON.stringify({ kind, lang, type: p.type, mode: d.mode, tarot: d.tarot, me: x ? ELEMENTS[stemElement(x.day[0])] : '', counts: x ? elementCounts(x) : [], dream: kind === 'dream' ? rep.text : '', job: p.job || '' }) }), j = await r.json().catch(() => ({}));
+  try { const r = await fetch('/api/reading', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${await C.idToken()}` }, body: JSON.stringify({ kind, lang, type: p.type, sub: p.sub || '', mode: d.mode, tarot: d.tarot, me: x ? ELEMENTS[stemElement(x.day[0])] : '', counts: x ? elementCounts(x) : [], dream: kind === 'dream' ? rep.text : '', job: p.job || '' }) }), j = await r.json().catch(() => ({}));
     if (here !== route) return; if (r.ok && j.text) { rep.aiText = j.text; if (kind === 'dream') S.keep(S.today(), 'dreams', { id: rep.id, ai: j.text }); else S.setDay(S.today(), { saju: j.text }); paint(); } else { toast(r.status === 429 ? t('aiLimit') : t('aiFail')); rep.ai = false; paint(); } } catch { if (here === route) { toast(t('aiFail')); paint(); } }
 }
 
 async function aiSpread(b) {
   const x = spread, day = S.today(); b.disabled = true; b.textContent = t('aiWait');
-  try { const r = await fetch('/api/reading', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${await C.idToken()}` }, body: JSON.stringify({ kind: 'tarot', lang, type: S.state.profile.type, mode: S.reading().mode, cards: x.cards, topic: x.topic }) }), j = await r.json().catch(() => ({}));
+  try { const r = await fetch('/api/reading', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${await C.idToken()}` }, body: JSON.stringify({ kind: 'tarot', lang, type: S.state.profile.type, sub: S.state.profile.sub || '', mode: S.reading().mode, cards: x.cards, topic: x.topic }) }), j = await r.json().catch(() => ({}));
     if (r.ok && j.text) { x.done = { ...x.done, ai: j.text }; S.keep(day, 'spreads', { id: x.id, ai: j.text }); if (spread === x) $('#spreadResult').innerHTML = V.spreadResult(x.done); } else { toast(r.status === 429 ? t('aiLimit') : t('aiFail')); b.closest('.ai-box')?.remove(); } } catch { toast(t('aiFail')); b.disabled = false; b.textContent = `✦ ${t('aiRead')}`; }
 }
 

@@ -1,7 +1,7 @@
 // Everything the person made lives here first; the cloud module copies it up when they are signed in.
 import { TYPES, axesFromType, legacyType, localDate, code, daily, streak, deviceZone } from './engine.js';
 const KEY = 'todayluck-v8', OLD = 'todayluck-daily-play-v7';
-const fresh = () => ({ v: 8, uid: '', at: 0, profile: { name: '', birth: '', time: '', zone: deviceZone(), type: '', axes: [0, 0, 0, 0], seed: code(10) }, days: {}, dreams: [], tests: {}, palm: {}, face: {}, badges: {}, given: {}, invite: '', dirty: { main: false, days: {} } });
+const fresh = () => ({ v: 8, uid: '', at: 0, profile: { name: '', birth: '', time: '', zone: deviceZone(), type: '', sub: '', axes: [0, 0, 0, 0], seed: code(10) }, days: {}, dreams: [], tests: {}, palm: {}, face: {}, badges: {}, given: {}, invite: '', dirty: { main: false, days: {} } });
 export const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const listeners = new Set();
 export let state = load();
@@ -36,13 +36,13 @@ export function wipe() { state = fresh(); try { localStorage.removeItem(OLD); lo
 
 export const today = () => localDate();
 /** Once a play has shown something, the rest of the day keeps it, even if the profile changes later. */
-export function reading(date = today()) { const d = daily(state.profile, date), s = state.days[date]; if (s) for (const k of ['mode', 'axes', 'energy', 'tarot', 'cookie', 'numbers']) if (s[k] !== undefined) d[k] = s[k]; if (s?.energy) { d.top = s.energy.indexOf(Math.max(...s.energy)); d.lack = s.energy.indexOf(Math.min(...s.energy)); } return d; }
+export function reading(date = today()) { const d = daily(state.profile, date), s = state.days[date]; if (s) for (const k of ['mode', 'axes', 'energy', 'tarot', 'cookie', 'numbers', 'sub']) if (s[k] !== undefined) d[k] = s[k]; if (s?.energy) { d.top = s.energy.indexOf(Math.max(...s.energy)); d.lack = s.energy.indexOf(Math.min(...s.energy)); } return d; }
 export const dayOf = date => state.days[date];
 /** Past days are shown from what was saved then, so changing the profile later never rewrites them. */
 export function mark(kind, data) {
   const d = data.date, day = state.days[d] ||= { done: {} };
   day.done ||= {}; day.done[kind] = 1; day.energy ??= data.energy;
-  if (kind === 'tarot' || kind === 'draw') day.tarot ??= data.tarot; if (kind === 'cookie' || kind === 'numbers') day[kind] ??= data[kind]; if (kind === 'draw' || kind === 'frequency') { day.mode ??= data.mode; day.axes ??= data.axes; day.type ??= data.type; }
+  if (kind === 'tarot' || kind === 'draw') day.tarot ??= data.tarot; if (kind === 'cookie' || kind === 'numbers') day[kind] ??= data[kind]; if (kind === 'draw' || kind === 'frequency') { day.mode ??= data.mode; day.axes ??= data.axes; day.type ??= data.type; if (data.sub && !day.sub) day.sub = data.sub; }
   day.u = Date.now(); touch(d); return badges();
 }
 /** Keep today's reading stable once the first play has fixed it. */
@@ -73,6 +73,7 @@ export function mergeMain(remote) {
   const newer = (remote.at || 0) >= (state.at || 0), pick = (a, b) => ({ ...(newer ? a : b), ...(newer ? b : a) });
   const p = pick(state.profile, remote.profile || {}); for (const k of ['name', 'birth', 'time', 'type']) if (!p[k]) p[k] = state.profile[k] || remote.profile?.[k] || '';
   if (!p.axes?.some(Boolean)) p.axes = [state.profile.axes, remote.profile?.axes].find(x => x?.some(Boolean)) || [0, 0, 0, 0];
+  if (!/^[AO][HC]$/.test(p.sub || '')) p.sub = [state.profile.sub, remote.profile?.sub].find(x => /^[AO][HC]$/.test(x || '')) || ''; // 64-type detail traits: keep the one that exists
   if (remote.profile?.seed) p.seed = remote.profile.seed; // the account keeps one seed so every device agrees
   moveDreams(state, remote.dreams);
   Object.assign(state, { profile: p, tests: pick(state.tests, remote.tests || {}), palm: pick(state.palm, remote.palm || {}), face: pick(state.face, remote.face || {}), badges: { ...remote.badges, ...state.badges }, given: { ...remote.given, ...state.given }, invite: remote.invite || state.invite, at: Math.max(state.at || 0, remote.at || 0) });
