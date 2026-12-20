@@ -77,7 +77,7 @@ function header() { const n = $('#authBox'), html = V.authBox(); if (header.last
 /** Change the language in place. A check being answered keeps its answers. */
 async function switchLang(next) {
   await setLang(next); const u = new URL(location.href); if (u.searchParams.has('l')) { u.searchParams.delete('l'); history.replaceState(history.state, '', u); }
-  shell(); if (quiz || route.startsWith('test/') || route.startsWith('i/')) { header(); paint(); } else render();
+  shell(); if (quiz || route === 'rarity' || route.startsWith('test/') || route.startsWith('i/')) { header(); paint(); } else render();
 }
 function shell() {
   $('#langTop').value = lang; $('#langNow').textContent = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' }[lang]; $('#langNow').dataset.short = lang.toUpperCase();
