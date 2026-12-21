@@ -45,6 +45,8 @@ export function mark(kind, data) {
   if (kind === 'tarot' || kind === 'draw') day.tarot ??= data.tarot; if (kind === 'cookie' || kind === 'numbers') day[kind] ??= data[kind]; if (kind === 'draw' || kind === 'frequency') { day.mode ??= data.mode; day.axes ??= data.axes; day.type ??= data.type; if (data.sub && !day.sub) day.sub = data.sub; }
   day.u = Date.now(); touch(d); return badges();
 }
+/** Save the latest AI palm or face reading beside the hand-picked guide answers; the photo itself is never kept. */
+export function setPhotoReading(kind, reading) { state[kind] = { ...state[kind], reading }; touch(); }
 /** Keep today's reading stable once the first play has fixed it. */
 export function setDay(date, patch) { const day = state.days[date] ||= { done: {} }; Object.assign(day, patch, { u: Date.now() }); touch(date); return badges(); }
 /** Add or update one dream or spread of a day. */
