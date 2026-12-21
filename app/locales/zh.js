@@ -7,6 +7,7 @@ import peer from './rel-zh.js';
 import charm from './charm-zh.js';
 import table from './table-zh.js';
 import care from './care-zh.js';
+import seo from './seo-zh.js';
 import rarity from './rarity-zh.js';
 export default {
   deck,
@@ -14,7 +15,7 @@ export default {
   react,
   sky,
   flow,
-  peer, charm, table, care, rarity,
+  peer, charm, table, care, rarity, seo,
   ui: {
     brandLine: '抽出今天的你。', metaDesc: '拉一下拉杆，掰开饼干，翻开塔罗。每天遇见有点不一样的自己，再分享给朋友。',
     navHome: '今天', navMe: '我的气场', navFriends: '朋友', navRecords: '记录', menu: '全部菜单', close: '关闭', home: '首页',
@@ -52,6 +53,7 @@ story: '画面故事', inLove: '爱情', inWork: '工作', careful: '留意', tr
     photoRetakeTitle: '请重新拍一张。', photoRetakeHint: '照片里的手相或脸部不够清楚。请在光线明亮的地方再拍一次。', photoErrType: '只能上传图片文件（JPG、PNG、WebP）。', photoErrBig: '照片太大了，请换一张。', photoErrDecode: '无法打开这张照片，请重新选择 JPG 或 PNG。', photoErrBadImage: '没能读取照片，请重新选择。', photoErrAuth: '登录已失效，请重新登录。',
     palmAtlas: '自己挑一挑手相形状', faceAtlas: '自己挑一挑面相形状', photoAtlasLead: '不传照片，也可以在图鉴里挑最接近的形状轻松看看。', dreamTitle: '解梦', dreamLead: '写下或选出昨晚梦里出现的东西。', dreamPh: '例：在清澈的海里遇见一条大鱼', dreamNone: '没有找到认识的象征，请在下面选择。', dreamKeep: '梦的内容只保存在这台设备和你的账号里。', dreamPick: '梦里出现了', aiRead: 'AI 综合解读', aiNote: '由 AI（Claude）撰写，请当作消遣阅读。', aiFail: '现在无法使用 AI 解读。', aiLimit: '今天的 3 次 AI 解读已经用完。', aiWait: 'AI 正在写…',
     funNote: '这是轻松解读传统象征的内容，请不要作为重要决定的依据。', shareDraw: '今天的我是{x}', shareType: '我的气场是{x}', tryToo: '也抽出今天的你', newBadge: '新徽章：{x}',
+    rtTitle: "今日习惯仪表盘", rtLead: "一眼看清今天做了和没做的事，把五个小习惯补满吧。", rtProgress: "{done} / {total} 完成", rtDone: "完成", rtTodo: "还没", rtToday: "今日习惯", rtAnalysis: "还没做过的自我分析", rtAnalysisLead: "偶尔打开看看的深度分析。", rtGuestTitle: "登录后开启今日习惯仪表盘", rtGuestLead: "一眼看清今天做了和没做的事，把剩下的5件一件件补上。登录后记录会在多台设备间同步。", rtGuestCta: "登录查看习惯", rtItem1: "抽出今天的你 · 心情打卡", rtItem1Hint: "抽卡、心情记录或今天的你12题", rtItem2: "抽一张塔罗", rtItem2Hint: "今天的一张牌", rtItem3: "掰开幸运饼干", rtItem3Hint: "饼干里的今天一句话", rtItem4: "幸运数字 · 今日频率", rtItem4Hint: "6个幸运数字或调今日频率", rtItem5: "查看·制作今日时尚护身符", rtItem5Hint: "在护身符工坊制作或在商店查看", rtChipSaju: "查看四柱五行", rtChipSajuNeed: "填生日查看四柱五行", rtChipPalm: "AI手相解析", rtChipFace: "AI面相解析", rtChipSub: "MBTI 64型详细测试", rtChipYear: "查看一年流势", rtChipNew: "还没试过", rtChipAgo: "{n}天前", rtAllDone: "今天的5个习惯全部完成！", rtKeep: "只统计今天实际留下的记录。", rtGoShop: "前往时尚护身符商店", shTitle: "今日时尚护身符商店", shNav: "护身符商店", shLead: "按今天的能量（五行·星期·心情·MBTI）挑一枚数字时尚护身符，做壁纸或礼物卡片。500韩元每日款、1000韩元定制·礼物套餐。", shEyebrow: "TODAYLUCK · CHARM SHOP", shEnergy: "今日能量", shEnergyLead: "今天是{el}能量最强的一天。", shTodayPicks: "今日推荐护身符", shPick: "挑选护身符", shPickHint: "换一个护身符，预览和定制护身符会立即更新。", shLine500: "今日每日时尚护身符", shLine500Desc: "一款与今天能量和配色相配的护身符。1080×1920高清壁纸·故事图片，立刻保存分享。", shLine500F1: "1080×1920 高清（壁纸·社交故事）", shLine500F2: "按今天的五行·星期·心情推荐", shLine500F3: "数字商品 · 保存·分享用1款", shLine1000: "定制能量护身符＋礼物套餐", shLine1000Desc: "刻上对方名字和一句加油话的护身符，加上专属印章，用礼物卡片·链接送出心意。", shLine1000F1: "对方名字·一句加油话刻字", shLine1000F2: "名字首字母专属印章＋礼物卡片草稿", shLine1000F3: "分享礼物链接 · 收藏保存", shPrice500: "500韩元", shPrice1000: "1000韩元", shBuy500: "500韩元领取每日护身符", shBuy1000: "1000韩元准备定制·礼物", shSample: "免费样品预览", shSampleNote: "样品是带水印的预览。正式商品是无水印的1080×1920高清图片。", shSampleSave: "保存样品", shCheckoutTitle: "确认商品", shCheckoutLead: "请确认商品和价格。现在是支付开放准备中的测试预览，不会实际扣款。", shProduct: "商品", shPrice: "价格", shRecipient: "对方名字", shRecipientPh: "例：小智", shNote: "一句加油话", shNotePh: "例：今天我也站你这边！", shCharmPick: "护身符种类", shDigitalNote: "数字商品 · 付款后即可保存·分享。（目前支付准备中）", shPayPrep: "支付开放准备中", shPayPrepDesc: "接入Toss Payments、KakaoPay、PortOne等支付后，这个按钮会直接进入付款。现在可以先存到这台设备，并制作免费样品和礼物卡片草稿。", shReserve: "先存到这台设备", shReserved: "已存到这台设备。支付开放后可以从这里继续。", shMakeCard: "制作礼物卡片草稿", shCardTitle: "礼物卡片草稿", shCopy: "复制", shShare: "分享", shCopied: "已复制", shGiftMsg: "{to}，送你一枚{charm}。{note}", shGiftMsgNoNote: "{to}，送你一枚{charm}。", shGiftLinkLabel: "礼物链接", shNeedRecipient: "请填写对方名字。", shDraftSaved: "礼物卡片草稿已保存。", shPreview: "预览", shPreviewMaking: "正在绘制护身符…", shPreviewFail: "没能生成预览，请再试一次。", shForPerson: "给{x}", shSealGift: "今日礼物", shGiftArrived: "{x}送来的礼物卡片", shGiftArrivedNoName: "礼物卡片到了", shHome: "按今天的能量遇见时尚护身符——500韩元每日款、1000韩元定制·礼物套餐。", shHomeCta: "时尚护身符商店", shShelfCta: "去时尚护身符商店挑一挑", shKindDaily: "每日款", shKindGift: "定制·礼物", shCardNote: "支付开放后，可以直接把这张礼物卡片草稿作为礼物送出。", shBetaTag: "测试预览", shPaymentOpening: "支付准备中", shChooser: "选择护身符", shAutoPick: "按今日能量自动推荐",
   },
   axes: [['向外', '向内', '在人群中充电', '独处时充电'], ['想象', '现实', '先看可能性', '先看眼前'], ['共情', '分析', '先看心情', '先看原因'], ['随性', '计划', '边走边定', '定好再走']],
   quiz: ['和第一次见面的人也能很快熟起来', '喜欢以“如果……”开头的故事', '听到别人的烦恼，先共情再想办法', '没有计划就出发的日子反而让我兴奋', '约会取消时，心里其实有点高兴', '比起新方法，验证过的方法更让我安心', '关系越好，我越会坦率地指出问题', '旅行前会整理好路线和时间', '说着说着，想法就理清了', '比起看说明书，我先勾勒整体', '周围气氛一变，我马上就能察觉', '要在截止日期前提早完成才安心'],
