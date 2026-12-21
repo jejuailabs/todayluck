@@ -11,6 +11,7 @@ import * as H from './charm.js';
 import * as B from './table.js';
 import * as Q from './care.js';
 import { startSpread, drawCards } from './spread.js';
+import { preparePhoto } from './photo.js';
 import { allowed } from './plans.js';
 import { RELS, TYPES, TYPE_IDS, QUIZ, RITUAL_ELEMENT, ELEMENTS, scoreQuiz, scoreCheck, scoreDaily, dailyItems, CORE, REST, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, rng, daily } from './engine.js';
 
@@ -43,6 +44,7 @@ function repaint() { if (route === 'start') return flow?.refresh(); const y = sc
 function parse() { let r = decodeURIComponent(location.hash.slice(1)) || 'home'; if (r === 'profile') r = 'me'; const [a, b] = r.split('/');
   if (V.RITUALS.includes(r) || ['home', 'me', 'friends', 'records', 'quiz', 'mypage', 'sky', 'start', 'charm', 'table', 'quest'].includes(r)) return r; if (a === 'table' && B.tableOk(b)) return r; if (a === 'charm' && H.charmOk(b) && (b !== 'own' || ownText())) return r; if (a === 'gift' && b !== 'own' && H.charmOk(b)) return r; if (a === 'meet' && W.meetOk(b)) return r; if (a === 'report' && V.REPORTS[b]) return r; if (a === 'spread' && ['2', '3'].includes(b)) return r; if (a === 'quiz' && ['daily', 'core', 'deep', 'result'].includes(b)) return b === 'result' && !S.state.tests.check ? 'quiz' : b === 'deep' && !S.state.tests.check ? 'quiz/core' : r; if (a === 'type' && TYPES[b]) return r; if (a === 'test' && Object.hasOwn(L.tests, b)) return r; if (a === 'i' && /^[a-z2-9]{12}$/.test(b || '')) return r; return 'home'; }
 let skyTab = 'map', map = null, flow = null, desk = null, table = null, quest = null, ownDraft = '';
+const photos = { palm: null, face: null }; // this visit's picked photo per report: { status, data, preview, name, width, height, error, reason, reading }
 const ownText = () => ownDraft || S.entries(S.today(), 'charms').find(x => x.id === 'own')?.text;
 function paintSky() { map?.dispose(); map = null; app.innerHTML = K.page(skyTab); const box = $('.sky-map'); if (box) K.startMap(box, l => open(l.length === 1 ? K.personBox(l[0]) : K.listBox(l))).then(m => { if (m && box.isConnected) map = m; else m?.dispose(); }).catch(() => toast(t('skyFail'))); }
 /** Bring in today's people, then refresh only what shows them. */
@@ -60,7 +62,7 @@ function paint() {
   else if (a === 'table') { table?.dispose(); table = B.sit(app, b, { link: M.tableLink, say: toast, calm: calm(), gone: () => { dialog.close(); go('table'); }, confirm: () => open(V.confirmBox(t('tbCloseAsk'), t('tbClose'), 'table-close')), made: x => showMade(x, `TODAYLUCK_table_${S.today()}.png`, t('tbEndTitle')) }); }
   else if (a === 'sky') paintSky(); else if (a === 'start') { flow?.dispose(); flow = W.startFlow(app, { signIn: V.loginButton, onStep: x => x && toast(t(x)) }); }
   else if (a === 'meet') { if (W.todayEl() < 0) sessionStorage.setItem('todayluck-meet', b); else sessionStorage.removeItem('todayluck-meet'); app.innerHTML = W.meetPage(b); }
-  else if (a === 'type') app.innerHTML = V.typePage(b); else if (a === 'test') app.innerHTML = V.testPage(b, test); else if (a === 'report') app.innerHTML = V.report(b, rep);
+  else if (a === 'type') app.innerHTML = V.typePage(b); else if (a === 'test') app.innerHTML = V.testPage(b, test); else if (a === 'report') { rep.photo = photos[b] || null; app.innerHTML = V.report(b, rep); }
   else if (a === 'quiz') app.innerHTML = !b ? V.checkPage() : b === 'result' ? V.checkResult() : quiz.done ? V.dailyDone() : V.quizPage(quiz); else if (a === 'i') app.innerHTML = quiz?.invite ? V.quizPage(quiz, inv) : V.invitePage(inv); else app.innerHTML = V.home();
 }
 function render() {
@@ -190,6 +192,32 @@ async function aiSpread(b) {
     if (r.ok && j.text) { x.done = { ...x.done, ai: j.text }; S.keep(day, 'spreads', { id: x.id, ai: j.text }); if (spread === x) $('#spreadResult').innerHTML = V.spreadResult(x.done); } else { toast(r.status === 429 ? t('aiLimit') : t('aiFail')); b.closest('.ai-box')?.remove(); } } catch { toast(t('aiFail')); b.disabled = false; b.textContent = `✦ ${t('aiRead')}`; }
 }
 
+// ---------------------------------------------------------------- palm & face photos
+/** Resize the picked photo on this device, then show it ready to measure. */
+async function pickPhoto(kind, file) {
+  const here = `report/${kind}`, prev = photos[kind]?.data ? photos[kind] : { status: 'idle' };
+  try {
+    const x = await preparePhoto(file); if (route !== here) return;
+    photos[kind] = { status: 'ready', data: x.dataUrl, preview: x.dataUrl, name: file.name || '', width: x.width, height: x.height, error: '', reason: '' };
+  } catch (e) { if (route !== here) return; photos[kind] = { ...prev, error: e.code || 'decode', reason: '' }; }
+  paint(); $('#photoBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+async function measurePhoto(kind) {
+  const ph = photos[kind], here = `report/${kind}`; if (!ph?.data || ph.status === 'loading') return; if (!C.member()) return auth(false);
+  photos[kind] = { ...ph, status: 'loading', error: '', reason: '' }; paint();
+  const fail = (error, reason = '') => { if (route !== here) return; photos[kind] = { ...photos[kind], status: 'ready', error, reason }; paint(); };
+  try {
+    const res = await fetch('/api/reading', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${await C.idToken()}` }, body: JSON.stringify({ kind, lang, image: ph.data, type: S.state.profile.type, mode: S.reading().mode }) }), j = await res.json().catch(() => ({}));
+    if (route !== here) return;
+    if (res.ok && (j.reading?.summary || j.text)) {
+      const reading = { title: j.reading?.title || '', keywords: j.reading?.keywords || [], sections: j.reading?.sections || [], summary: j.reading?.summary || j.text, advice: j.reading?.advice || '', date: S.today(), at: Date.now(), kind };
+      S.setPhotoReading(kind, reading); photos[kind] = { ...photos[kind], status: 'done', reading, error: '', reason: '' }; paint();
+      requestAnimationFrame(() => $('#photoResult')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    } else if (res.status === 422 && j.error === 'retake') fail('retake', j.message || '');
+    else if (res.status === 429) fail('limit'); else if (res.status === 401) fail('auth'); else if (res.status === 400) fail('bad'); else if (res.status === 422) fail('refusal'); else fail('fail');
+  } catch { fail('fail'); }
+}
+
 // ---------------------------------------------------------------- events
 const actions = {
   'save-made': () => { M.download(made.file, made.file.name); $('#madeNote').textContent = `✓ ${t('savedFile')}`; }, 'share-made': () => navigator.share({ files: [made.file] }).catch(() => {}),
@@ -224,6 +252,7 @@ const actions = {
   'more-days': () => { arch.n += 20; repaint(); }, forget: b => { open(V.confirmBox(t('removeOneAsk'), t('removeOne'), 'forget-yes', true)); Object.assign(body.querySelector('[data-action=forget-yes]').dataset, { date: b.dataset.date, list: b.dataset.list, id: b.dataset.id }); },
   'forget-yes': b => { const { date, list, id } = b.dataset; dialog.close(); S.forget(date, list, list === 'dreams' ? +id : id); repaint(); },
   'month-prev': () => month(-1), 'month-next': () => month(1), ai: b => ai(b.dataset.kind),
+  'photo-measure': b => measurePhoto(b.dataset.kind), 'photo-again': b => { const k = b.dataset.kind; photos[k] = { status: 'idle' }; paint(); $('#photoBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
 };
 const meetUrl = () => `${location.origin}/#meet/${W.meetCode()}`;
 function month(n) { const [y, m] = view.month.split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + n, 1)); view.month = d.toISOString().slice(0, 7); paint(); }
@@ -240,12 +269,15 @@ document.addEventListener('click', e => {
   if (d.atlas) { const [k, i, v] = d.atlas.split(':'); S.state[k][i] = +v; S.touch(); const y = scrollY; paint(); scrollTo({ top: y, behavior: 'instant' }); return; }
   if (d.dream) { const i = +d.dream, h = new Set(rep.hits || []); h.has(i) ? h.delete(i) : h.add(i); dream($('#dreamForm textarea').value, [...h]); }
 });
-document.addEventListener('toggle', e => { const x = e.target, d = x.dataset?.kept; if (!d || !arch) return; if (!x.open) arch.open.delete(d); else { arch.open.add(d); if (!x.querySelector('.log')) x.insertAdjacentHTML('beforeend', V.dayLog(d, arch.tab)); } }, true);
+document.addEventListener('toggle', e => { const x = e.target; if (x.classList?.contains('photo-atlas')) { rep.atlasOpen = x.open; return; } const d = x.dataset?.kept; if (!d || !arch) return; if (!x.open) arch.open.delete(d); else { arch.open.add(d); if (!x.querySelector('.log')) x.insertAdjacentHTML('beforeend', V.dayLog(d, arch.tab)); } }, true);
 document.addEventListener('change', async e => {
-  const x = e.target; if (x.id === 'langSelect' || x.id === 'langTop') await switchLang(x.value); else if (x.id === 'yearSelect') { rep.year = +x.value; paint(); }
+  const x = e.target; if (x.dataset?.photo) { const f = x.files?.[0]; x.value = ''; if (f) await pickPhoto(x.dataset.photo, f); return; } if (x.id === 'langSelect' || x.id === 'langTop') await switchLang(x.value); else if (x.id === 'yearSelect') { rep.year = +x.value; paint(); }
   else if (x.name === 'area') x.form.place.innerHTML = K.towns(x.value);
   else if (x.name === 'note' && x.closest('.mood-form')) { S.setDay(x.closest('.mood-form').dataset.date, { note: x.value.trim().slice(0, 120) }); toast(t('noteKept')); }
 });
+document.addEventListener('dragover', e => { const z = e.target.closest?.('.photo-drop'); if (z) { e.preventDefault(); z.classList.add('over'); } });
+document.addEventListener('dragleave', e => { const z = e.target.closest?.('.photo-drop'); if (z) z.classList.remove('over'); });
+document.addEventListener('drop', e => { const z = e.target.closest?.('.photo-drop'); if (!z) return; e.preventDefault(); z.classList.remove('over'); const f = e.dataTransfer?.files?.[0], kind = z.closest('.photo-box')?.dataset.kind; if (f && kind) pickPhoto(kind, f); });
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, d = new FormData(f);
   if (f.classList.contains('mood-form')) return f.note.blur();

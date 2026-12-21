@@ -302,6 +302,52 @@ function insight() {
 // ---------------------------------------------------------------- reports
 const needBirth = () => `<p>${t('sajuNeed')}</p>${btn(t('addBirth'), 'begin')}`;
 const typeSelect = (name, v) => `<select name="${name}">${['', ...TYPE_IDS].map(k => `<option value="${k}" ${k === v ? 'selected' : ''}>${k ? typeFull(k) : t('unset')}</option>`).join('')}</select>`;
+// ---------------------------------------------------------------- palm & face photo readings
+function photoMeasureButton(id, busy) {
+  return `<button type="button" class="primary-button photo-measure" data-action="photo-measure" data-kind="${id}" ${busy ? 'disabled aria-busy="true"' : ''}>${busy ? `<i class="photo-spin" aria-hidden="true"></i>${t('photoMeasuring')}` : t(id === 'palm' ? 'palmMeasure' : 'faceMeasure')}</button>`;
+}
+function photoErrorText(ph) {
+  if (!ph?.error) return '';
+  if (ph.error === 'retake') return ph.reason ? `${t('photoRetakeTitle')} ${ph.reason}` : t('photoRetakeHint');
+  return t({ type: 'photoErrType', big: 'photoErrBig', decode: 'photoErrDecode', bad: 'photoErrBadImage', limit: 'aiLimit', auth: 'photoErrAuth', refusal: 'photoRetakeHint' }[ph.error] || 'aiFail');
+}
+const photoInput = (id, label, extra = '') => `<input type="file" id="photoInput-${id}" class="photo-input" accept="image/*" data-photo="${id}" aria-label="${label}" ${extra}>`;
+function photoPicker(id, ph) {
+  const busy = ph?.status === 'loading', err = photoErrorText(ph), name = id === 'palm' ? 'palm' : 'face';
+  if (ph?.data) return `<section class="photo-box has-photo${busy ? ' busy' : ''}" id="photoBox" data-kind="${id}" data-status="${busy ? 'loading' : 'ready'}">
+    <div class="photo-stage"><img class="photo-preview" src="${ph.data}" alt="${t('photoPreviewAlt')}"><div class="photo-meta"><b>${esc(ph.name || t('photoPick'))}</b><span>${t('photoSize', { w: ph.width, h: ph.height, kb: Math.max(1, Math.round(ph.data.length * 0.75 / 1024)) })}</span></div></div>
+    ${busy ? photoMeasureButton(id, true) : member() ? photoMeasureButton(id, false) : cloud.on ? `<div class="save-hint photo-login"><p>${t('photoLoginWhy')}</p>${loginButton()}</div>` : `<p class="muted">${t('cloudOff')}</p>`}
+    ${err ? `<p class="photo-error" role="alert">${esc(err)}</p>` : ''}
+    ${busy ? photoInput(id, t('photoChange'), 'disabled') : `<div class="photo-change-row"><label class="secondary-button small-button" for="photoInput-${id}">${t('photoChange')}</label>${photoInput(id, t('photoChange'))}</div>`}
+    <p class="fine-print">${t(name + 'PhotoKeep')}</p>
+  </section>`;
+  return `<section class="photo-box${busy ? ' busy' : ''}" id="photoBox" data-kind="${id}" data-status="${busy ? 'loading' : 'idle'}">
+    <label class="photo-drop" for="photoInput-${id}"><span class="photo-icon" aria-hidden="true">${id === 'palm' ? '🖐' : '🙂'}</span><b>${t(name + 'UploadTitle')}</b><span>${t(name + 'UploadHint')}</span><em class="primary-button small-button">${t('photoPick')}</em></label>
+    ${photoInput(id, t('photoPick'))}
+    <p class="photo-drop-alt">${t('photoDropHint')}</p>
+    ${err ? `<p class="photo-error" role="alert">${esc(err)}</p>` : ''}
+    <p class="fine-print">${t(name + 'PhotoKeep')}</p>
+  </section>`;
+}
+function photoResultView(id, reading, preview) {
+  const summary = esc(reading.summary || '').split(/\n+/).filter(Boolean).map(x => `<p>${x}</p>`).join('');
+  return `<section class="photo-result" id="photoResult" data-kind="${id}">
+    <header class="photo-result-head">${preview ? `<img class="photo-thumb" src="${preview}" alt="">` : `<span class="photo-thumb photo-thumb-icon" aria-hidden="true">${id === 'palm' ? '🖐' : '🙂'}</span>`}<div><p class="result-kicker">${t('photoResultKicker')}${reading.date ? ` · ${fmtDate(reading.date, { month: 'long', day: 'numeric', weekday: 'short' })}` : ''}</p><h2>${esc(reading.title || t(id === 'palm' ? 'palmTitle' : 'faceTitle'))}</h2>${reading.keywords?.length ? `<div class="photo-keywords">${reading.keywords.map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>` : ''}</div></header>
+    ${reading.sections?.length ? `<h3 class="mini">${t(id === 'palm' ? 'photoLines' : 'photoParts')}</h3><div class="photo-sections">${reading.sections.map(x => `<article class="photo-section"><b>${esc(x.label)}</b>${x.trait ? `<p class="photo-trait">${esc(x.trait)}</p>` : ''}${x.meaning ? `<p>${esc(x.meaning)}</p>` : ''}</article>`).join('')}</div>` : ''}
+    <h3 class="mini">${t('photoReading')}</h3><div class="photo-summary">${summary}</div>
+    ${reading.advice ? `<div class="todo photo-advice"><small>${t('photoAdvice')}</small><strong>${esc(reading.advice)}</strong></div>` : ''}
+    <div class="button-row"><button type="button" class="primary-button small-button" data-action="photo-again" data-kind="${id}">${t('photoRetake')}</button></div>
+    <p class="fine-print">${t('aiNote')}</p>
+  </section>`;
+}
+function photoAtlas(id, open) {
+  const picks = state[id] || {};
+  return `<details class="photo-atlas"${open ? ' open' : ''}><summary>${t(id === 'palm' ? 'palmAtlas' : 'faceAtlas')}</summary><p class="muted">${t('photoAtlasLead')}</p>${L[id].map(([name, opts], i) => `<fieldset class="atlas"><legend>${name}</legend><div class="choices three">${opts.map(([o], k) => `<button type="button" data-atlas="${id}:${i}:${k}" aria-pressed="${picks[i] === k}">${o}</button>`).join('')}</div>${picks[i] !== undefined ? `<p>${opts[picks[i]][1]}</p>` : ''}</fieldset>`).join('')}</details>`;
+}
+function photoReport(id, s) {
+  const saved = state[id]?.reading, ph = s.photo || null, reading = ph?.reading || saved, show = ph ? ph.status === 'done' && !!reading : !!reading;
+  return `${show ? photoResultView(id, reading, ph?.preview || '') : photoPicker(id, ph)}${photoAtlas(id, s.atlasOpen)}`;
+}
 export function report(id, s) {
   const p = state.profile; let body = '';
   if (id === 'saju') { if (!p.birth) body = needBirth(); else { const x = pillars(p.birth, p.time, p.zone), el = stemElement(x.day[0]), counts = elementCounts(x), sum = counts.reduce((a, b) => a + b, 0);
@@ -309,7 +355,7 @@ export function report(id, s) {
   if (id === 'job') body = workReport();
   if (id === 'year') { const now = +today().slice(0, 4), y = s.year || now; body = !p.birth ? needBirth() : `<label class="field">${t('year')}<select id="yearSelect">${[now - 1, now, now + 1].map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></label><div class="months">${yearFlow(p, y).map(m => `<div class="${y === now && m.month === +today().slice(5, 7) ? 'now' : ''}"><b>${t('monthN', { n: m.month })}</b><small>${STEMS[m.pillar[0]]}${BRANCHES[m.pillar[1]]}</small><p>${L.year[m.rel][m.variant]}</p></div>`).join('')}</div><p class="fine-print">${t('sajuBasis')}</p>`; }
   if (id === 'compat') body = `<form id="compatForm"><div class="form-grid"><label>${t('me')}${typeSelect('mine', p.type)}</label><label>${t('theirType')}${typeSelect('other', s.other || '')}</label><label>${t('theirBirth')}<input type="date" name="birth" min="1900-01-01" max="${today()}" value="${esc(s.birth || '')}"></label></div><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('compatNote')}</p><div id="compatResult">${s.html || ''}</div>`;
-  if (id === 'palm' || id === 'face') { const picks = state[id]; body = L[id].map(([name, opts], i) => `<fieldset class="atlas"><legend>${name}</legend><div class="choices three">${opts.map(([o], k) => `<button type="button" data-atlas="${id}:${i}:${k}" aria-pressed="${picks[i] === k}">${o}</button>`).join('')}</div>${picks[i] !== undefined ? `<p>${opts[picks[i]][1]}</p>` : ''}</fieldset>`).join(''); }
+  if (id === 'palm' || id === 'face') body = photoReport(id, s);
   if (id === 'dream') { const hit = s.hits || []; body = `<form id="dreamForm"><label class="field">${t('dreamLead')}<textarea name="text" maxlength="400" placeholder="${t('dreamPh')}">${esc(s.text || '')}</textarea></label><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('dreamKeep')}</p><h3 class="mini">${t('dreamPick')}</h3><div class="tags">${L.dreams.map(([n], i) => `<button type="button" data-dream="${i}" aria-pressed="${hit.includes(i)}">${n}</button>`).join('')}</div>${hit.map(i => `<div class="dream-hit"><b>${L.dreams[i][0]}</b><p>${L.dreams[i][2]}</p></div>`).join('')}${s.none ? `<p>${t('dreamNone')}</p>` : ''}${s.text ? `<p class="saved-line">✓ ${t('dreamSaved')} <a class="text-link" href="#mypage">${t('toArchive')} ›</a></p>` : ''}`; }
   const ai = s.ai !== false && member() && window.aiReady && (id === 'dream' ? s.text : id === 'saju' && p.birth);
   return `<article class="report-page"><nav class="breadcrumb"><a href="#me">${t('navMe')}</a><span>›</span><span>${t(REPORTS[id])}</span></nav><h1 class="subpage-title">${t(REPORTS[id])}</h1><p class="subpage-lead">${id === 'dream' ? '' : t(id + 'Lead')}</p><div class="report-content">${body}${ai ? `<div class="ai-box">${s.aiText ? `<p class="ai-text">${esc(s.aiText).replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p>` : btn(`✦ ${t('aiRead')}`, 'ai', 'primary-button', `data-kind="${id}"`)}</div>` : ''}</div><p class="fine-print">${t('funNote')}</p></article>`;
