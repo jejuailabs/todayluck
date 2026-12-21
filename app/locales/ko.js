@@ -7,13 +7,14 @@ import peer from './rel-ko.js';
 import charm from './charm-ko.js';
 import table from './table-ko.js';
 import care from './care-ko.js';
+import rarity from './rarity-ko.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
-  peer, charm, table, care,
+  peer, charm, table, care, rarity,
   ui: {
     brandLine: '오늘의 나를 뽑아봐.', metaDesc: '매일 달라지는 나의 결을 뽑고, 쿠키를 깨고, 타로를 뒤집고, 친구와 나눠요.',
     navHome: '오늘', navMe: '나의 결', navFriends: '친구', navRecords: '기록', menu: '전체 메뉴', close: '닫기', home: '홈',
