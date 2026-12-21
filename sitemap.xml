@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODAYLUCK is a single-page app: every feature lives at https://todayluck.vercel.app/ under a hash route.
+     Hash fragments are not separate URLs for crawlers, so this sitemap lists the document and its language variants.
+     Each hash view (SPA routes inside the same document) has its own runtime title, meta description and FAQPage JSON-LD:
+       #draw  #frequency  #cookie  #tarot  #numbers  #report/saju  #report/job  #report/compat  #report/year
+       #report/palm  #report/face  #report/dream  #rarity  #quiz  #charm  #shop  #table  #quest  #sky  #mypage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://todayluck.vercel.app/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=en</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ja</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=zh</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/intro.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

@@ -1,0 +1,88 @@
+# robots.txt for TODAYLUCK (https://todayluck.vercel.app)
+# Search engines and AI answer engines are welcome. Private API routes and personal invite links are not crawled.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+# Search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: Yeti
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+# AI crawlers and answer engines
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /i/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://todayluck.vercel.app/sitemap.xml

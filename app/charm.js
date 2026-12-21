@@ -49,7 +49,7 @@ export function paint(x, d, p) {
   x.fillStyle = '#141953'; x.globalAlpha = w; let y = y1 + 78; for (const l of [].concat(d.line)) y = block(x, l, W / 2, y, 690, 41, 1.34, 750); if (d.sub) { x.fillStyle = '#a3231b'; y = block(x, d.sub, W / 2, y + 20, 690, 32, 1.34, 700); }
   x.fillStyle = '#141953'; x.textAlign = 'left'; x.font = `900 42px ${BRAND}`; x.fillText('TODAYLUCK', 196, 1692); x.font = `700 29px ${FONT}`; x.fillText(d.foot, 196, 1650); x.globalAlpha = 1; x.textAlign = 'center';
   if (s > 0) { const k = 1 + (1 - ease(s)) * 1.5; x.save(); x.translate(800, 1620); x.rotate(-.16); x.scale(k, k); x.globalAlpha = Math.min(1, s * 2); x.fillStyle = '#d93a30'; x.beginPath(); x.arc(0, 0, 106, 0, 7); x.fill(); x.strokeStyle = d.paper; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 95, 0, 7); x.stroke();
-    if (d.sealImg) { x.save(); x.beginPath(); x.arc(0, -8, 66, 0, 7); x.clip(); x.drawImage(d.sealImg, -66, -74, 132, 132); x.restore(); } else { x.fillStyle = d.paper; x.font = `900 104px "Batang","Songti SC","Yu Mincho",serif`; x.fillText('吉', 0, 30); }
+    if (d.sealImg) { x.save(); x.beginPath(); x.arc(0, -8, 66, 0, 7); x.clip(); x.drawImage(d.sealImg, -66, -74, 132, 132); x.restore(); } else { x.fillStyle = d.paper; x.font = `900 104px "Batang","Songti SC","Yu Mincho",serif`; x.fillText(d.sealLetter || '吉', 0, 30); }
     if (d.sealText) { x.font = `800 22px ${FONT}`; const q = Math.min(190, x.measureText(d.sealText).width + 26); x.fillStyle = '#d93a30'; x.beginPath(); x.roundRect(-q / 2, 50, q, 36, 18); x.fill(); x.fillStyle = d.paper; x.fillText(d.sealText, 0, 76, 176); } x.restore(); }
 }
 /** The people of one table, arriving one by one around it. */
@@ -61,16 +61,25 @@ function ring(x, d, p) {
     x.font = `850 30px ${FONT}`; const w = Math.min(230, x.measureText(f.name).width + 34); x.fillStyle = '#141953'; x.beginPath(); x.roundRect(-w / 2, q - 18, w, 46, 23); x.fill(); x.fillStyle = '#fff'; x.fillText(f.name, 0, q + 16, 206); x.restore();
   });
 }
-function data(id, text, gift) {
+/** Everything the painter needs for one charm. `opts.recipient` / `opts.note` turn it into a personalised gift charm:
+ *  the recipient is engraved under the art and becomes the seal letter (their own seal), with the cheer line below. */
+export function charmData(id, text = '', opts = {}) {
+  const { gift = false, recipient = '', note = '' } = opts;
   const r = reading(), w = words(id, text), [, paper, back] = CHARMS[id] || [0, '#fff3cf', '#141953'], a = gift ? -1 : r.animal >= 0 ? r.animal : -1;
-  return { id, title: w[0], line: w[1], sub: L.charm.boost[r.top], paper, back, pic: pic(id, false), seal: a >= 0 ? `${A}animal/${String(a).padStart(2, '0')}-s.webp` : '', sealText: a >= 0 ? t('cmFor', { x: L.animals[a].replace(/^属|[（(].*$/g, '') }) : '', foot: `${today().replaceAll('-', '.')} · ${t('cmToday')} ${strength(id)}%` };
+  const rec = String(recipient || '').trim().slice(0, 12), cheer = String(note || '').trim().slice(0, 40), custom = !!(rec || cheer);
+  const sub = custom ? [rec ? t('shForPerson', { x: rec }) : '', cheer].filter(Boolean).join(' · ') : L.charm.boost[r.top];
+  return { id, title: w[0], line: w[1], sub, paper, back, pic: pic(id, false), seal: custom ? '' : a >= 0 ? `${A}animal/${String(a).padStart(2, '0')}-s.webp` : '',
+    sealText: custom ? (rec ? t('cmFor', { x: rec }) : t('shSealGift')) : a >= 0 ? t('cmFor', { x: L.animals[a].replace(/^属|[（(].*$/g, '') }) : '',
+    sealLetter: custom ? (rec ? [...rec][0] : '吉') : '', foot: `${today().replaceAll('-', '.')} · ${t('cmToday')} ${strength(id)}%` };
 }
+const data = (id, text, gift) => charmData(id, text, { gift });
 
 // ---------------------------------------------------------------- pages
 const tile = (id, text) => `<a class="charm-tile${madeOne(id) ? ' made' : ''}" href="#charm/${id}" style="--p:${(CHARMS[id] || [0, '#fff3cf'])[1]}"><img src="${pic(id)}" alt="" loading="lazy"><b>${esc(words(id, text)[0])}</b></a>`;
 export function shelf() {
   const mine = made();
   return `<section class="subpage charm-page"><h1 class="subpage-title">${t('cmTitle')}</h1><p class="lead">${t('cmLead')}</p>
+    <a class="card charm-shop-banner" href="#shop"><span class="charm-shop-copy"><small>${t('shBetaTag')}</small><b>${t('shTitle')}</b><span>${t('shHome')}</span></span><em>${t('shShelfCta')} ${arrow}</em></a>
     ${mine.length ? `<section><h2>${t('cmMine')}</h2><div class="charm-grid">${mine.map(x => tile(x.id, x.text)).join('')}</div></section>` : ''}
     <section><h2>${t('cmPick')}</h2><div class="charm-grid best">${picks().map(i => tile(i)).join('')}</div></section>
     ${t('cmKinds').map((k, n) => `<section><h2>${k}</h2><div class="charm-grid">${Object.keys(CHARMS).filter(i => CHARMS[i][0] === n).map(i => tile(i)).join('')}</div></section>`).join('')}
@@ -78,7 +87,7 @@ export function shelf() {
     <p class="fine-print">${t('cmNote')}</p></section>`;
 }
 const facts = (id, text) => { const w = words(id, text); return `<dl class="charm-facts"><dt>${t('cmPower')}</dt><dd>${w[1]}</dd><dt>${t('cmUse')}</dt><dd>${w[2]}</dd><dt>${t('cmSmall')}</dt><dd>${w[3]}</dd></dl>`; };
-export const homeCard = () => `<section class="card charm-home"><div class="charm-fan" aria-hidden="true">${picks().map(i => `<span style="--p:${CHARMS[i][1]}"><img src="${pic(i)}" alt=""></span>`).join('')}</div><h3>${t('cmTitle')}</h3><p>${t('cmHome')}</p><a class="primary-button small-button" href="#charm">${t('cmGo')} ${arrow}</a></section>`;
+export const homeCard = () => `<section class="card charm-home"><div class="charm-fan" aria-hidden="true">${picks().map(i => `<span style="--p:${CHARMS[i][1]}"><img src="${pic(i)}" alt=""></span>`).join('')}</div><h3>${t('cmTitle')}</h3><p>${t('cmHome')}</p><div class="button-row charm-home-links"><a class="primary-button small-button" href="#charm">${t('cmGo')} ${arrow}</a><a class="secondary-button small-button" href="#shop">${t('shNav')} ${arrow}</a></div></section>`;
 export const logCharms = date => { const l = entries(date, 'charms'); return l.length ? `<p class="charm-log">${l.filter(x => charmOk(x.id)).map(x => `<span><img src="${pic(x.id)}" alt="" loading="lazy">${esc(words(x.id, x.text)[0])}</span>`).join('')}</p>` : ''; };
 
 /** One charm on the desk. Returns what the page can ask of it. */
