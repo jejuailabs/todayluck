@@ -1,4 +1,4 @@
-// AEO·SEO guide content for every view. Pure data (no DOM) so api/share previews can import it too.
+// Page guide content for every view. Pure data (no DOM) so api/share previews can import it too.
 const p = (title, desc, keywords, heading, lead, faqs) => ({ title, desc, keywords, heading, lead, faqs });
 
 export default {

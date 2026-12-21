@@ -1,9 +1,9 @@
-// AEO·SEO guide content for every view. Pure data (no DOM) so api/share previews can import it too.
+// Page guide content for every view. Pure data (no DOM) so api/share previews can import it too.
 const p = (title, desc, keywords, heading, lead, faqs) => ({ title, desc, keywords, heading, lead, faqs });
 
 export default {
   ui: {
-    guideLabel: '本页说明 · 常见问题',
+    guideLabel: '页面说明 · 常见问题',
     open: '展开查看',
     faqTitle: '常见问题',
     keywordsTitle: '相关关键词',

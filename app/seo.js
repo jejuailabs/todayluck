@@ -1,4 +1,4 @@
-// Per-view AEO/SEO: title, meta description/keywords, WebPage + FAQPage JSON-LD, and a collapsible guide.
+// Per-view search metadata: title, meta description/keywords, WebPage + FAQPage JSON-LD, and a collapsible guide.
 // Content lives in locales/seo-{ko,en,ja,zh}.js so every feature has a natural heading, keywords and FAQs in 4 languages.
 import { L, lang } from './i18n.js';
 import { letters } from './engine.js';
@@ -79,11 +79,11 @@ export function routeLd(data, url, route) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-/** The collapsible AEO/SEO guide rendered at the bottom of every view. */
+/** The collapsible page guide rendered at the bottom of every view. */
 export function guideHtml(data) {
   const ui = L.seo.ui;
   return `<details class="seo-guide">
-    <summary><span class="seo-tag">AEO · SEO</span><b>${esc(ui.guideLabel)}</b><em>${esc(ui.open)}</em></summary>
+    <summary><b>${esc(ui.guideLabel)}</b><em>${esc(ui.open)}</em></summary>
     <div class="seo-body">
       <h2>${esc(data.heading)}</h2>
       <p class="seo-lead">${esc(data.lead)}</p>
