@@ -7,13 +7,14 @@ import peer from './rel-en.js';
 import charm from './charm-en.js';
 import table from './table-en.js';
 import care from './care-en.js';
+import rarity from './rarity-en.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
-  peer, charm, table, care,
+  peer, charm, table, care, rarity,
   ui: {
     brandLine: 'Pull today’s you.', metaDesc: 'Pull a ticket, crack a cookie, flip a card. Meet a slightly different you every day, and share it with friends.',
     navHome: 'Today', navMe: 'My Vibe', navFriends: 'Friends', navRecords: 'Journal', menu: 'Menu', close: 'Close', home: 'Home',
