@@ -7,7 +7,7 @@ export default {
     flTimeQ: '是一天里的什么时候？', flTimeTip: '在十二生肖时钟上点出生时间。', flTimeGo: '立起四柱', flTimeSkip: '不知道时间', flTimeExact: '准确时间',
     flJobQ: '你的一天都花在哪里？', flJobTip: '选一张卡，看看你和工作的缘分。', flPlaceQ: '你的气在哪个地方？', flPlaceTip: '选好地区，就能看到周围人的气、方向和距离。',
     flGot: '找到一块碎片', flNext: '下一块碎片', flLater: '以后再说', flYouAre: '你是{x}', flDone: '五块碎片都集齐了', flDoneSome: '收集了 {n} 块碎片', flDoneLead: '这些卡片一直在“我的页面”里，内容随时可以修改。', flDraw: '去抽今天的气', flAgain: '重新填写', flCards: '我的运势卡', flFix: '修改',
-    jobCard: '和工作的缘分', jobTitle: '我的工作运', jobLead: '把出生那天的气和现在的工作放在一起看。', jobNeed: '填好生日和工作，就能打开工作运。', jobToday: '今天的工作', jobTry: '今天试试', jobNoble: '贵人', jobNobleLine: '{a}的人会帮到你，重要的联系适合放在 {h} 点。', jobStars: '与生俱来的工作星', jobWeek: '这周的工作节奏', jobBasis: '依据传统八字的日干、天乙贵人、文昌、驿马、桃花和十神来解读。', jobStarsNone: '没有特别的星，节奏平稳。坚持就是你最好的武器。',
+    jobCard: '和工作的缘分', jobTitle: '我的工作运', jobLead: '把出生那天的气和现在的工作放在一起看。', jobNeed: '填好生日和工作，就能打开工作运。', jobToday: '今天的工作', jobTry: '今天试试', jobNoble: '贵人', jobNobleLine: '{a}的人会帮到你，重要的联系适合放在 {h} 点。', jobStars: '与生俱来的工作星', jobWeek: '这周的工作节奏', jobBasis: '依据传统八字的日干、天乙贵人、文昌、驿马、桃花和十神来解读。', jobStarsNone: '没有特别的星，节奏平稳。坚持就是你最好的武器。', jobEnvTitle: '我的五行优势 · 推荐环境', jobStrength: '天生优势', jobRole: '工作角色',
     fqMood: '今天心情', fqSet: '请选择', fqPick: '选择{x}', fqBirth: '填写生日自动补全', fqLines: '五个信号说的今天',
     guTitle: '今日五行指南', guMine: '今天我是{x}的气', guPeople: '合得来的人', guPeopleLine: '{a}的气给我力量，我能给{b}的气力量。', guColor: '颜色', guDir: '方向', guTime: '时间', guDo: '补充', guWait: '抽出今天的我，就能看到合适的人、颜色和方向。', guNear: '{w}有给我力量的{x}之气。', guNone: '附近还没有给我力量的{x}之气。', guWhy: '按五行相生的顺序（木→火→土→金→水）挑选。', guCall: '和身边的人配一配',
     tmTitle: '我们这儿的五行小队', tmLead: '用附近的人今天的气组成了一支小队。', tmFull: '五种气都齐了！今天很适合一起做点什么。', tmNeed: '正在找{x}的气。', tmCall: '召唤这种气', tmShare: '我们这儿今天缺{x}的气。你今天是什么气？', tabEl: '五行',

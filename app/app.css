@@ -504,3 +504,85 @@
 .fr-actions li{font-size:14.5px;line-height:1.55}
 .fr-closing{padding:12px 15px;border-radius:14px;background:#f0f1fb;font-size:15px;font-weight:800;line-height:1.6;margin:0}
 @media(max-width:680px){.fr-source-head{align-items:flex-start}.fr-toc-row{align-items:flex-start}.fr-entry h2{font-size:21px}}
+
+/* element sprites on the saju and work reports */
+.el-art{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;border-radius:50%}
+.el-frame{position:relative;display:grid;place-items:center;flex:none;width:128px;height:128px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 34%,#fff 55%,color-mix(in srgb,var(--el,#d8d8d3) 16%,#fff));border:2px solid color-mix(in srgb,var(--el,#c9c9c4) 45%,#fff);box-shadow:0 10px 24px color-mix(in srgb,var(--el,#333) 22%,transparent),inset 0 0 0 5px #ffffffcc}
+.el-frame.sm{width:74px;height:74px;box-shadow:0 4px 12px color-mix(in srgb,var(--el,#333) 18%,transparent),inset 0 0 0 3px #ffffffcc}
+.saju-hero{display:flex;align-items:center;gap:18px;border-radius:22px;padding:18px 20px;margin-bottom:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--el) 20%,#fff),color-mix(in srgb,var(--el) 7%,#fff));border:1px solid color-mix(in srgb,var(--el) 35%,#fff)}
+.saju-hero-copy{min-width:0}
+.saju-hero-copy small{display:block;font-size:12px;font-weight:850;color:#4b4d5c;letter-spacing:.02em}
+.saju-hero-name{display:flex;align-items:baseline;gap:9px;margin:2px 0 6px}
+.saju-hero-name b{font:900 54px/1 "Batang","Songti SC","Yu Mincho",serif}
+.saju-hero-name span{font-size:20px;font-weight:950;letter-spacing:-.03em;color:color-mix(in srgb,var(--el) 72%,#111)}
+.saju-hero-copy strong{display:block;font-size:17px;font-weight:950;letter-spacing:-.03em}
+.saju-hero-copy p{font-size:13.5px;line-height:1.5;color:#4b4d5c;margin:4px 0 0!important}
+.pillars .me{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--el,#c8ff2e) 55%,transparent)}
+.el-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:4px 0 14px}
+.el-tile{position:relative;display:grid;justify-items:center;gap:2px;border-radius:16px;padding:9px 3px 8px;background:color-mix(in srgb,var(--el) 8%,#fff);border:1.5px solid color-mix(in srgb,var(--el) 22%,#fff);text-align:center;min-width:0}
+.el-tile.me{border-color:var(--el);background:color-mix(in srgb,var(--el) 15%,#fff);box-shadow:0 4px 12px color-mix(in srgb,var(--el) 20%,transparent)}
+.el-tile.zero .el-thumb{opacity:.38;filter:grayscale(.75)}
+.el-thumb{display:block;width:100%;max-width:54px;aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid color-mix(in srgb,var(--el) 30%,#fff);overflow:hidden;box-shadow:inset 0 0 0 2px #ffffffcc}
+.el-tile b{font-size:12.5px;font-weight:900;line-height:1.2}
+.el-tile em{font-style:normal;font-size:16px;font-weight:950;line-height:1.1}
+.el-meter{width:100%;height:5px;border-radius:99px;background:color-mix(in srgb,var(--el) 16%,#fff);overflow:hidden}
+.el-meter i{display:block;height:100%;border-radius:99px;background:var(--el)}
+.el-tile small{font-size:10px;font-weight:800;color:#666a7c;line-height:1}
+.el-me{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;font-weight:900;line-height:1;background:#111;color:#fff;border-radius:99px;padding:3px 7px;white-space:nowrap}
+.el-summary{font-size:14.5px;line-height:1.65}
+.work-hero{display:flex;align-items:center;gap:16px}
+.work-hero-art{width:112px;height:112px}
+.work-hero-copy{min-width:0}
+.work-hero-copy h2{font-size:34px}
+.work-hero-copy p:last-child{font-size:14px;line-height:1.55;margin:0!important}
+.job-pair{padding:16px 18px;margin-bottom:14px;background:color-mix(in srgb,var(--me) 9%,#fff);border:1px solid color-mix(in srgb,var(--me) 26%,#fff)}
+.job-pair-art{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:12px}
+.job-side{display:grid;justify-items:center;gap:4px;text-align:center;min-width:0;flex:1}
+.job-side b{font-size:15px;font-weight:950}
+.job-side small{font-size:12px;color:#55586a;font-weight:750}
+.job-link{font-size:26px;font-weight:900;color:#55586a;flex:none}
+.job-fit{font-size:15px;line-height:1.65;font-weight:750;margin:0!important;background:#fff;border-radius:13px;padding:12px 14px}
+.job-env-card{padding:16px 18px;margin-bottom:6px;background:color-mix(in srgb,var(--el) 6%,#fff)}
+.job-env-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.job-strength{display:grid;gap:2px;margin:0!important;min-width:0}
+.job-strength small{font-size:11.5px;font-weight:850;color:#55586a}
+.job-strength b{font-size:16px;font-weight:950;letter-spacing:-.03em}
+.job-strength span{font-size:13px;line-height:1.5;color:#444}
+.job-env-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;text-align:center}
+.job-env-grid>div{display:grid;justify-items:center;align-content:start;gap:6px;background:#fff;border-radius:13px;padding:10px 5px;min-width:0}
+.job-env-grid small{font-size:11.5px;font-weight:850;color:#55586a}
+.job-env-grid b{font-size:13.5px;font-weight:950;line-height:1.3}
+.job-env-grid .swatch-big{width:32px;height:32px}
+
+/* records: mood colours on the calendar and the little mood sheet */
+.cal button.now{border:1.5px solid #e4e4e0}
+.cal button.has-mood{border:2px solid var(--mood);background:color-mix(in srgb,var(--mood) 14%,#fff)}
+.cal button.now::after{content:"";position:absolute;inset:2px;border-radius:inherit;border:1.5px solid #111;pointer-events:none;z-index:2}
+.cal .mood-dot{position:absolute;top:4px;right:4px;width:11px;height:11px;border-radius:50%;background:var(--mood);border:1.5px solid #fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--mood) 55%,#111);z-index:1}
+.cal .memo-dot{position:absolute;right:3px;bottom:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid #b9bac6;z-index:1;display:grid;place-items:center}
+.cal .memo-dot::after{content:"✎";font-size:8.5px;line-height:1;color:#141953;font-style:normal}
+.mood-legend{display:flex;flex-wrap:nowrap;gap:4px 6px;overflow-x:auto;list-style:none;margin:0 0 10px;padding:0 0 2px;scrollbar-width:none}
+.mood-legend::-webkit-scrollbar{display:none}
+.mood-legend li{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#4b4d5c;white-space:nowrap;background:#f6f6f3;border-radius:99px;padding:4px 8px 4px 5px;flex:none}
+.mood-legend li i{width:10px;height:10px;border-radius:50%;background:var(--mood);border:1px solid #fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--mood) 50%,#111)}
+dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100vw,520px);max-width:100vw;max-height:88vh;border-radius:22px 22px 0 0;border-bottom:0;box-shadow:0 -16px 50px #0005;animation:sheet-up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet-up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:681px){dialog.modal.sheet{top:0;bottom:0;left:0;right:0;margin:auto;width:min(92vw,460px);max-height:84vh;border-radius:22px;border-bottom:1px solid #bbb}}
+.mood-sheet{display:grid;gap:12px}
+.mood-sheet .mini{margin:0 0 7px}
+.ms-line{display:grid;gap:2px;background:#f3f4fb;border-radius:13px;padding:11px 14px;margin:0 0 8px!important}
+.ms-line small{font-size:11.5px;font-weight:850;color:#55586a}
+.ms-line b{font-size:15.5px;font-weight:950;letter-spacing:-.02em}
+.ms-item{display:flex;align-items:center;gap:10px;margin-top:7px}
+.ms-item img{width:34px;height:34px;border-radius:9px;object-fit:cover;flex:none}
+.ms-item p{font-size:13.5px;margin:0!important}
+.ms-q{font-size:13.5px;margin:8px 0 0!important}
+.ms-empty{margin:8px 0 0!important;font-size:13px}
+.mood-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.mood-chips button{display:grid;justify-items:center;gap:3px;border:1.5px solid color-mix(in srgb,var(--mood) 40%,#fff);background:color-mix(in srgb,var(--mood) 7%,#fff);border-radius:14px;padding:8px 2px;font:inherit;font-size:11px;font-weight:850;line-height:1.2;color:#333;min-width:0;word-break:keep-all}
+.mood-chips button i{font-size:23px;line-height:1;font-style:normal}
+.mood-chips button[aria-pressed=true]{background:color-mix(in srgb,var(--mood) 30%,#fff);border:2px solid var(--mood);box-shadow:0 0 0 2px color-mix(in srgb,var(--mood) 30%,transparent);color:#111}
+.mood-chips button[aria-pressed=true] i{transform:scale(1.12)}
+.ms-why input{background:#fff}
+.mood-sheet .primary-button{width:100%;margin-top:2px}
+@media(max-width:680px){.saju-hero{gap:13px;padding:14px 15px;border-radius:18px}.saju-hero .el-frame{width:104px;height:104px}.saju-hero-name b{font-size:44px}.saju-hero-name span{font-size:17px}.saju-hero-copy strong{font-size:15px}.saju-hero-copy p{font-size:12.5px}.el-board{gap:5px}.el-tile{border-radius:13px;padding:7px 2px 6px}.el-thumb{max-width:44px}.el-tile b{font-size:11px}.el-tile em{font-size:14px}.work-hero{gap:12px}.work-hero-art{width:94px;height:94px}.work-hero-copy h2{font-size:28px}.job-env-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.job-pair{padding:14px 13px}.job-env-card{padding:14px 13px}.cal .mood-dot{width:9px;height:9px;top:2px;right:2px}.cal .memo-dot{width:12px;height:12px;right:1px;bottom:1px}.cal .memo-dot::after{font-size:7px}.mood-chips button{font-size:10.5px;padding:7px 1px}.mood-chips button i{font-size:21px}}

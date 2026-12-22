@@ -26,7 +26,22 @@ let route = '', scene = null, active = null, busy = false, quiz = null, test = n
 
 // ---------------------------------------------------------------- small helpers
 function toast(text) { const n = $('#toast'); n.hidden = false; n.textContent = text; clearTimeout(toast.id); toast.id = setTimeout(() => { n.hidden = true; }, 3200); }
-function open(html) { body.innerHTML = html; if (!dialog.open) dialog.showModal(); }
+function open(html) { body.innerHTML = html; dialog.classList.remove('sheet'); if (!dialog.open) dialog.showModal(); }
+/** Open one date's mood sheet as a bottom-sheet modal. */
+function openMoodSheet(date) {
+  open(V.moodSheet(date)); dialog.classList.add('sheet');
+  const sel = body.querySelector('[data-sheet-mood][aria-pressed="true"]'); sel?.focus({ preventScroll: true });
+}
+/** Save the chosen mood and the one-line reason straight into that day's record. */
+function saveMoodSheet() {
+  const f = body.querySelector('#moodSheetForm'); if (!f) return;
+  const date = f.dataset.date, sel = f.querySelector('[data-sheet-mood][aria-pressed="true"]'), note = (f.why?.value || '').trim().slice(0, 120), patch = { note };
+  if (sel) patch.mood = +sel.dataset.sheetMood;
+  if (route === 'records') view.day = date;
+  celebrate(S.setDay(date, patch));
+  toast(t('moodSaved'));
+  dialog.close();
+}
 const go = r => { if (location.hash === `#${r}`) render(); else location.hash = r; };
 const celebrate = ids => { if (ids?.length) setTimeout(() => toast(t('newBadge', { x: ids.map(i => L.badges[i][0]).join(', ') })), 900); };
 const inApp = () => /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|; wv\)/i.test(navigator.userAgent);
@@ -293,9 +308,10 @@ document.addEventListener('click', e => {
   if (d.action) return actions[d.action]?.(b); if (d.route) return go(d.route); if (d.band) return band(d.band); if (d.pick) return pickSignal(d.pick); if (d.answer) return answer(+d.answer); if (d.test) return testAnswer(+d.test);
   if (d.topic) { topic = +d.topic; const y = scrollY; paint(); return scrollTo({ top: y, behavior: 'instant' }); } if (d.tab) { Object.assign(arch, { tab: d.tab, n: 10 }); arch.open.clear(); return repaint(); }
   if (d.mood) { const f = b.closest('.mood-form'), date = f.dataset.date; celebrate(S.setDay(date, { mood: +d.mood })); if (date === S.today()) { f.note.placeholder = V.moodHint(+d.mood); Q.refresh(); } return reply(b, V.moodReply(date), { n: 3 + +d.mood * 2, glyph: V.MOOD[d.mood - 1], up: +d.mood > 2 }); }
+  if (d.sheetMood) { const f = b.closest('#moodSheetForm'); f?.querySelectorAll('[data-sheet-mood]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
   if (d.q) { S.setDay(S.today(), { q: d.q }); return reply(b, V.questionReply(), { n: 16, colors: ['#c8ff2e', '#f45f53', '#243ed3', '#f3b33d'] }); }
   if (d.sky) { skyTab = d.sky; const y = scrollY; paint(); return scrollTo({ top: y, behavior: 'instant' }); } if (d.person) { const x = K.find(d.person); return x && open(K.personBox(x)); }
-  if (d.day) { view.day = d.day; const y = scrollY; paint(); scrollTo({ top: y, behavior: 'instant' }); return; }
+  if (d.day) { view.day = d.day; openMoodSheet(d.day); return; }
   if (d.atlas) { const [k, i, v] = d.atlas.split(':'); S.state[k][i] = +v; S.touch(); const y = scrollY; paint(); scrollTo({ top: y, behavior: 'instant' }); return; }
   if (d.dream) { const i = +d.dream, h = new Set(rep.hits || []); h.has(i) ? h.delete(i) : h.add(i); dream($('#dreamForm textarea').value, [...h]); }
 });
@@ -310,6 +326,7 @@ document.addEventListener('dragleave', e => { const z = e.target.closest?.('.pho
 document.addEventListener('drop', e => { const z = e.target.closest?.('.photo-drop'); if (!z) return; e.preventDefault(); z.classList.remove('over'); const f = e.dataTransfer?.files?.[0], kind = z.closest('.photo-box')?.dataset.kind; if (f && kind) pickPhoto(kind, f); });
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, d = new FormData(f);
+  if (f.id === 'moodSheetForm') return saveMoodSheet();
   if (f.classList.contains('mood-form')) return f.note.blur();
   if (f.id === 'answerStart') { const nick = d.get('name').trim(), rel = d.get('rel'); if (!nick) { f.name.focus(); return toast(t('rlNeedNick')); } if (!Object.hasOwn(RELS, rel || '')) return toast(t('rlNeedRel')); quiz = newQuiz(true); quiz.name = nick; quiz.rel = rel; paint(); return scrollTo(0, 0); }
   if (f.id === 'placeForm') { const on = !!d.get('on'); setSky({ p: d.get('place'), on, job: !!d.get('job') }); if (route === 'start') { toast(t('placeSaved')); return flow.placed(); } dialog.close(); toast(t('placeSaved')); paint(); if (on && !C.member()) auth(false); return; }
@@ -320,6 +337,7 @@ document.addEventListener('submit', e => {
   if (f.id === 'dreamForm') { const x = d.get('text').trim(); if (x) dream(x); }
 });
 addEventListener('hashchange', render);
+dialog.addEventListener('close', () => { if (!dialog.classList.contains('sheet')) return; dialog.classList.remove('sheet'); if (route === 'records') repaint(); });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.installEvent = e; const b = $('#installButton'); if (b) b.hidden = false; });
 let shown = S.today(); setInterval(() => { if (S.today() !== shown && !active?.running && !busy) { shown = S.today(); if (route === 'home' || V.RITUALS.includes(route)) render(); } }, 30000);
 
