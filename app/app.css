@@ -1420,3 +1420,32 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
   .masthead .menu-toggle span{width:16px!important;height:1.8px!important;border-radius:2px!important}
   .masthead:has(.mob-auth-btn) .menu-toggle{display:none!important}
 }
+
+/* PR #31: Balanced mobile logo size (no hamburger gap) + sleek boutique hero CTA pill */
+@media(max-width:680px){
+  .masthead .wordmark{font-size:20.5px!important;gap:6px!important}
+  .masthead .wordmark .wm-seal{width:28px!important;height:28px!important;flex:0 0 28px!important}
+}
+.hero-float-btn{
+  background:rgba(20,25,83,.94)!important;
+  color:#fff!important;
+  border:1.5px solid rgba(255,255,255,.35)!important;
+  border-radius:99px!important;
+  padding:11px 26px!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  letter-spacing:-.01em!important;
+  box-shadow:0 10px 26px rgba(20,25,83,.28),0 2px 6px rgba(20,25,83,.16)!important;
+  backdrop-filter:blur(8px)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+  animation:none!important;
+  transition:transform .16s ease,background .16s ease,box-shadow .16s ease!important;
+}
+.hero-float-btn:hover{
+  background:#1c236e!important;
+  transform:translateX(-50%) translateY(-1px)!important;
+}
+.hero-float-btn:active{
+  transform:translateX(-50%) translateY(1px)!important;
+  box-shadow:0 4px 12px rgba(20,25,83,.22)!important;
+}
