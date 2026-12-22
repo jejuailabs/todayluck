@@ -108,14 +108,14 @@
   <link rel="preload" as="image" href="daily-play/assets/printer.webp" fetchpriority="high">
   <link rel="preload" as="image" href="daily-play/assets/tarot.webp">
   <link rel="preload" as="image" href="daily-play/assets/cookie.webp">
-  <link rel="stylesheet" href="daily-play/app.css?v=27">
-  <link rel="stylesheet" href="app/app.css?v=27">
+  <link rel="stylesheet" href="daily-play/app.css?v=28">
+  <link rel="stylesheet" href="app/app.css?v=28">
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
-  <script type="module" src="app/main.js?v=27"></script>
+  <script type="module" src="app/main.js?v=28"></script>
 </head>
 <body>
   <header class="masthead">
-    <a class="wordmark" href="#home">TODAYLUCK</a>
+    <a class="wordmark" href="#home" onclick="location.hash='#home';window.scrollTo({top:0,behavior:'smooth'});"><img class="wm-seal" src="daily-play/assets/charm/tl-seal.webp" alt="" width="28" height="28"><span>TODAYLUCK</span></a>
     <nav class="main-nav"><a href="#home" data-nav="home" data-t="navHome"></a><a href="#me" data-nav="me" data-t="navMe"></a><a href="#friends" data-nav="friends" data-t="navFriends"></a><a href="#records" data-nav="records" data-t="navRecords"></a></nav>
     <label class="lang-pick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.6 4 5.600 4 9s-1 6.400-4 9c-3-2.600-4-5.600-4-9s1-6.400 4-9z"/></svg><b id="langNow" aria-hidden="true"></b><select id="langTop" data-label="language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option></select></label>
     <div class="auth-box" id="authBox"></div>
@@ -134,7 +134,7 @@
   <nav class="mobile-nav">
     <a href="#home" data-nav="home"><span class="nav-symbol" aria-hidden="true">⌂</span><span data-t="navHome"></span></a><a href="#me" data-nav="me"><span class="nav-symbol" aria-hidden="true">◎</span><span data-t="navMe"></span></a><a href="#friends" data-nav="friends"><span class="nav-symbol" aria-hidden="true">♧</span><span data-t="navFriends"></span></a><a href="#records" data-nav="records"><span class="nav-symbol" aria-hidden="true">▱</span><span data-t="navRecords"></span></a>
   </nav>
-  <dialog class="modal" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="modal-head"><span class="wordmark">TODAYLUCK</span><button type="button" class="icon-button" data-action="close" data-label="close">×</button></div><div id="dialogBody"></div></dialog>
+  <dialog class="modal" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="modal-head"><span class="wordmark"><img class="wm-seal" src="daily-play/assets/charm/tl-seal.webp" alt="" width="24" height="24"><span>TODAYLUCK</span></span><button type="button" class="icon-button" data-action="close" data-label="close">×</button></div><div id="dialogBody"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>
