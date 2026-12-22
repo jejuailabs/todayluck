@@ -76,7 +76,7 @@ function setSky(patch) { const s = { ...K.mySky(), ...patch }; s.n ??= Math.floo
 function paint() {
   V.setDrafts(draft());
   const [a, b] = route.split('/');
-  if (V.RITUALS.includes(route)) { app.innerHTML = V.ritualPage(route); startScene(route); }
+  if (V.RITUALS.includes(route)) { app.innerHTML = V.ritualPage(route); if (route === 'numbers') bindLottoLab(); startScene(route); }
   else if (a === 'mypage') app.innerHTML = V.myPage(arch); else if (a === 'spread') paintSpread(+b); else if (a === 'me') app.innerHTML = V.me(); else if (a === 'friends') app.innerHTML = V.friends(S.state.invite ? M.inviteLink(S.state.invite) : ''); else if (a === 'records') app.innerHTML = V.records(view);
   else if (a === 'charm' && !b) { app.innerHTML = H.shelf(); H.bindAI?.(app, { toast, onLogin: () => auth(false) }); } else if (a === 'charm' || a === 'gift') { desk?.dispose(); desk = H.desk(app, b, { gift: a === 'gift', own: b === 'own' ? ownDraft : '', calm: calm(), onSeal: (x, y) => burst(x, y, { n: 22, colors: ['#d93a30', '#f3b33d', '#c8ff2e', '#243ed3'] }) }); }
   else if (a === 'quest') { quest?.dispose(); quest = Q.play(app, { calm: calm(), back: () => go('today'), cheer: (x, e) => { const r = x.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, { n: 26, glyph: ['🌿', '✨', '🍞', '💎', '💧'][e], up: true }); } }); }

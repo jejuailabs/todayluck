@@ -38,7 +38,7 @@ export function lottoLabHtml() {
   return `<section class="card lotto-lab" id="lottoLab" aria-label="통계·조합 번호 연구실">
     <div class="ll-head">
       <div><small class="ll-kicker">LOTTO LAB · 통계 조합</small><h2>과학적 접근 옵션으로 뽑기</h2></div>
-      <a class="ll-history" href="https://dhlottery.co.kr/gameResult.do?method=byWin" target="_blank" rel="noopener">역대 당첨기록 ↗</a>
+      <a class="ll-history" href="https://www.dhlottery.co.kr/lt645/result" target="_blank" rel="noopener">역대 당첨기록 ↗</a>
     </div>
     <p class="ll-note">로또는 매 회차 <b>독립 시행</b>이라 어떤 기법도 실제 당첨 확률 자체를 높이지는 않아요. 다만 흔한 패턴 쏠림(중복 당첨 시 배분 감소)을 줄이는 통계 필터로 재미있게 조합해 볼 수 있어요.</p>
     <div class="ll-modes">${MODES.map(([id, label, desc], i) => `<button type="button" class="ll-mode${i === 0 ? ' on' : ''}" data-ll-mode="${id}" title="${desc}"><b>${label}</b><small>${desc}</small></button>`).join('')}</div>
