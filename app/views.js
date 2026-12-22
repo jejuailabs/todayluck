@@ -55,6 +55,17 @@ const card = (title, body, cls = '') => `<section class="card ${cls}"><h3>${titl
 const peers = () => (cloud.answers || []).map(a => scoreQuiz(a.a));
 export function peerView() { const list = peers(); if (!list.length) return null; const axes = averageAxes(list); return { n: list.length, axes, type: typeFromAxes(axes, state.profile.type) }; }
 const shownToday = () => { const d = state.days[today()]; return isDone('draw') ? d.mode : ''; };
+// ---------------------------------------------------------------- guest sign-up nudge (non-members only)
+/** The plays that show the free sign-up card under the result. Signed-in members never see it. */
+export const NUDGE_KINDS = ['draw', 'tarot', 'cookie'];
+const NUDGE_KEY = 'todayluck-nudge-closed';
+const nudgeClosed = kind => { try { return !!JSON.parse(sessionStorage.getItem(NUDGE_KEY) || '{}')[kind]; } catch { return false; } };
+/** Keep the card closed on this page for the rest of the session. */
+export function closeNudge(kind) { try { sessionStorage.setItem(NUDGE_KEY, JSON.stringify({ ...JSON.parse(sessionStorage.getItem(NUDGE_KEY) || '{}'), [kind]: 1 })); } catch { /* storage off */ } }
+function guestNudge(kind) {
+  const key = 'nudge' + kind[0].toUpperCase() + kind.slice(1);
+  return `<section class="guest-nudge" data-kind="${kind}" aria-label="${esc(t('nudgeBadge'))}">\n    <span class="nudge-badge"><i aria-hidden="true">✦</i> ${t('nudgeBadge')}</span>\n    <p class="nudge-copy">${t(key)}</p>\n    ${btn(`${t('nudgeCta')} ${arrow}`, 'signup', 'primary-button nudge-cta')}\n    <button type="button" class="nudge-close" data-action="nudge-close" data-kind="${kind}">${t('nudgeClose')}</button>\n  </section>`;
+}
 const loginButton = () => btn(`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.200a5.300 5.300 0 0 1-2.300 3.500v2.900h3.700c2.200-2 3.400-5 3.400-8.500z"/><path fill="#34A853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .700-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3A11.500 11.500 0 0 0 12 23.500z"/><path fill="#FBBC05" d="M5.600 14.200a6.900 6.900 0 0 1 0-4.400v-3H1.800a11.500 11.500 0 0 0 0 10.400z"/><path fill="#EA4335" d="M12 5.100c1.700 0 3.200.6 4.400 1.700l3.300-3.300A11.500 11.500 0 0 0 1.800 6.800l3.800 3C6.500 7.100 9 5.100 12 5.100z"/></svg> ${t('loginGoogle')}`, 'login', 'google-button');
 
 // ---------------------------------------------------------------- home
@@ -232,8 +243,10 @@ export function result(kind, d) {
   if (kind === 'cookie') main = `<div class="result-kicker">${t('cookieTag')}</div><h2>${s.cookie}</h2>`;
   if (kind === 'tarot') main = `<div class="result-card">${img(`tarot/${String(d.tarot).padStart(2, '0')}-s`, L.tarot[d.tarot][0])}<div><div class="result-kicker">${ROMAN[d.tarot]}</div><h2>${L.tarot[d.tarot][0]}</h2><p class="chip">${L.tarot[d.tarot][1]}</p><p class="result-desc strong">${L.tarot[d.tarot][2]}</p></div></div>${longCard(d.tarot)}<div class="more-cards"><a class="secondary-button small-button" href="#spread/2">${t('spread2')} ›</a><a class="secondary-button small-button" href="#spread/3">${t('spread3')} ›</a></div>`;
   if (kind === 'numbers') main = `<div class="result-kicker">${t('numbersShort')}</div><div class="number-row">${d.numbers.map(n => `<span class="number-ball">${String(n).padStart(2, '0')}</span>`).join('')}</div><p class="result-desc">${t('numbersNote')}</p>`;
-  const el = RITUAL_ELEMENT[kind], n = RITUALS.filter(k => isDone(k)).length;
-  return `${main}<p class="gain"><i class="dot" style="background:${ELEMENT_COLOR[el]}"></i><b>${L.elements[el]} +1</b> ${n === 5 ? t('full') : t('orbs', { n })}</p><div class="button-row">${btn(t('shareFriend'), 'share', 'primary-button small-button')}<button class="secondary-button small-button" data-action="image">${t('imageBtn')}</button></div><div class="button-row"><button class="secondary-button small-button" data-action="video">${t('videoBtn')}</button><a class="secondary-button small-button" href="#${kind === 'draw' ? 'friends' : 'records'}">${kind === 'draw' ? t('toFriends') : t('toRecords')} ›</a></div><p class="export-status" id="exportStatus" role="status"></p>${member() || !cloud.on ? '' : `<div class="save-hint"><p>${t('loginWhy')}</p>${loginButton()}</div>`}<button class="text-link" data-action="replay">${t('replay')}</button>`;
+  const el = RITUAL_ELEMENT[kind], n = RITUALS.filter(k => isDone(k)).length, guest = !member() && cloud.on;
+  const nudge = guest && NUDGE_KINDS.includes(kind) && !nudgeClosed(kind) ? guestNudge(kind) : '';
+  const hint = guest && !NUDGE_KINDS.includes(kind) ? `<div class="save-hint"><p>${t('loginWhy')}</p>${loginButton()}</div>` : '';
+  return `${main}${nudge}<p class="gain"><i class="dot" style="background:${ELEMENT_COLOR[el]}"></i><b>${L.elements[el]} +1</b> ${n === 5 ? t('full') : t('orbs', { n })}</p><div class="button-row">${btn(t('shareFriend'), 'share', 'primary-button small-button')}<button class="secondary-button small-button" data-action="image">${t('imageBtn')}</button></div><div class="button-row"><button class="secondary-button small-button" data-action="video">${t('videoBtn')}</button><a class="secondary-button small-button" href="#${kind === 'draw' ? 'friends' : 'records'}">${kind === 'draw' ? t('toFriends') : t('toRecords')} ›</a></div><p class="export-status" id="exportStatus" role="status"></p>${hint}<button class="text-link" data-action="replay">${t('replay')}</button>`;
 }
 
 // ---------------------------------------------------------------- me
