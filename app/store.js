@@ -1,7 +1,7 @@
 // Everything the person made lives here first; the cloud module copies it up when they are signed in.
 import { TYPES, axesFromType, legacyType, localDate, code, daily, streak, deviceZone } from './engine.js';
 const KEY = 'todayluck-v8', OLD = 'todayluck-daily-play-v7';
-const fresh = () => ({ v: 8, uid: '', at: 0, profile: { name: '', birth: '', time: '', zone: deviceZone(), type: '', sub: '', axes: [0, 0, 0, 0], seed: code(10) }, days: {}, dreams: [], tests: {}, palm: {}, face: {}, badges: {}, given: {}, invite: '', dirty: { main: false, days: {} } });
+const fresh = () => ({ v: 8, uid: '', at: 0, profile: { name: '', birth: '', time: '', zone: deviceZone(), type: '', sub: '', axes: [0, 0, 0, 0], seed: code(10) }, days: {}, dreams: [], tests: {}, palm: {}, face: {}, love: null, badges: {}, given: {}, invite: '', dirty: { main: false, days: {} } });
 export const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const listeners = new Set();
 export let state = load();
@@ -47,6 +47,8 @@ export function mark(kind, data) {
 }
 /** Save the latest AI palm or face reading beside the hand-picked guide answers; the photo itself is never kept. */
 export function setPhotoReading(kind, reading) { state[kind] = { ...state[kind], reading }; touch(); }
+/** The measured love temperature & style (20 questions). Kept as one small object with its own timestamp. */
+export function setLove(result) { state.love = result; touch(); }
 /** Keep today's reading stable once the first play has fixed it. */
 export function setDay(date, patch) { const day = state.days[date] ||= { done: {} }; Object.assign(day, patch, { u: Date.now() }); touch(date); return badges(); }
 /** Add or update one dream or spread of a day. */
@@ -78,5 +80,6 @@ export function mergeMain(remote) {
   if (!/^[AO][HC]$/.test(p.sub || '')) p.sub = [state.profile.sub, remote.profile?.sub].find(x => /^[AO][HC]$/.test(x || '')) || ''; // 64-type detail traits: keep the one that exists
   if (remote.profile?.seed) p.seed = remote.profile.seed; // the account keeps one seed so every device agrees
   moveDreams(state, remote.dreams);
-  Object.assign(state, { profile: p, tests: pick(state.tests, remote.tests || {}), palm: pick(state.palm, remote.palm || {}), face: pick(state.face, remote.face || {}), badges: { ...remote.badges, ...state.badges }, given: { ...remote.given, ...state.given }, invite: remote.invite || state.invite, at: Math.max(state.at || 0, remote.at || 0) });
+  const rl = remote.love || null, sl = state.love || null, love = !sl ? rl : !rl ? sl : ((rl.at || 0) > (sl.at || 0) ? rl : sl);
+  Object.assign(state, { profile: p, tests: pick(state.tests, remote.tests || {}), palm: pick(state.palm, remote.palm || {}), face: pick(state.face, remote.face || {}), love: love || null, badges: { ...remote.badges, ...state.badges }, given: { ...remote.given, ...state.given }, invite: remote.invite || state.invite, at: Math.max(state.at || 0, remote.at || 0) });
 }

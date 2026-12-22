@@ -439,23 +439,23 @@ export default {
         ["Going further", "Share the result or continue to the 64-type rarity ladder. Retaking updates the result."],
       ]
     ),
-    test: p(
-      "Short Quizzes — Love temperature, recharge style, among friends | TODAYLUCK",
-      "Three mini psychology quizzes from TODAYLUCK: how you are in love, how you recharge and who you are among friends. Each result gives a one-line summary and a short reading.",
-      ["short psychology test","love temperature test","recharge style test","among friends test","mini quiz","fun test"],
-      "What short quizzes are there?",
-      "TODAYLUCK’s short quizzes come in three: how you are in love (“My Love Temperature”), how your energy recharges (“My Recharge Style”) and who you are among friends (“Me Among Friends”). Each has three questions with two choices; pick one and the result with the more picks plus its explanation appears right away.",
+    love: p(
+      'My Love Temperature — 20-Question Love Style Card & Match / Clash Notes | TODAYLUCK',
+      'Twenty questions measure four axes (expression pace, closeness, conflict style, spark point) and give you your love temperature (°C), one of 8 love style cards, and the love scholar’s perfect-match and opposite notes.',
+      ['love temperature test', 'love style card', 'love psychology test', 'perfect match', 'opposite match', 'love scholar', 'free personality quiz'],
+      'What is My Love Temperature?',
+      'My Love Temperature is a 20-question test that measures four axes — expression pace, closeness, conflict style and spark point — and shows a temperature between 34.0°C and 41.5°C plus one of eight love styles (Direct Flame, Cozy Ondol, Deep Dawn, Flutter Breeze, Push-Pull Master, Sweet-Salty Tsundere, Steady Safe Base, Thrill Collector). Save the result as a 1080×1920 style card image or share it by link, and see the love scholar’s two perfect matches and two opposites to watch.',
       [
-        ["How long does it take?", "Three questions per quiz — about a minute. You see the result immediately and can try again."],
-        ["Which quizzes are there?", "“My Love Temperature” (straight-shooting fireworks, glowing floor heater, deep dawn, ticklish spring breeze), “My Recharge Style” (chat, blanket, solar, tidying) and “Me Among Friends” (manager-captain, mood engine, heart blanket, idea fireworks)."],
-        ["Can I share the result?", "Yes. Use the share button on the result screen to send your result to a friend; the link opens that quiz directly."],
-        ["How is the result decided?", "The option picked more often across the three questions wins. Since each of the three questions has two choices, there is no tie."],
-        ["How is it different from the 48-question check?", "The short quizzes look lightly at how you are in a situation in three questions; the 48/120-question check is the full personality check for your usual 16 type and detail traits. Start with a short quiz if you want something light."],
-        ["Do I get a different result next time?", "Yes, depending on what you choose. The last result you got is kept on this device."],
+        ['How many questions and how long?', '20 questions, about 2 minutes. Pick the option closest to you on each one.'],
+        ['How is the result calculated?', 'Your four axis scores are averaged into a love temperature (°C), and the high/low pattern of the axes picks one of eight styles. You also see 4-axis bars, keywords, and any saved MBTI result.'],
+        ['Can I save or share the style card?', 'Yes. Save it as a 1080×1920 image or share a link from the result screen, and tap any perfect-match or opposite type to see its card.'],
+        ['Can I take it without an MBTI result?', 'Yes. The test is free and needs no login. If you already have an MBTI (64-type) result, it links to your card automatically.'],
       ],
       [
-        ["Three mini quizzes", "My Love Temperature (how you are in love), My Recharge Style (how your energy fills up) and Me Among Friends (your role in a group)."],
-        ["Three questions, one minute", "Two choices per question, three questions per quiz. The more-picked option becomes the result; share it or try again from the result screen."],
+        ['20 questions · 4 axes', 'Expression pace, closeness, conflict style and spark point — five questions each. Pick the option closest to the real you.'],
+        ['A temperature and 8 styles', 'Your four axis scores (0–100) are averaged into a love temperature from 34.0°C to 41.5°C, and their high/low pattern picks one of Direct Flame, Cozy Ondol, Deep Dawn, Flutter Breeze, Push-Pull Master, Sweet-Salty Tsundere, Steady Safe Base and Thrill Collector.'],
+        ['The love scholar’s notes', 'Each result brings two perfect matches drawn like magnets and two opposites that run on parallel lines when you fight — with witty notes and real-world advice. Tap any style card to see more.'],
+        ['Save and share the card', 'Save your 1080×1920 style card as an image or share a link. If you have an MBTI / 64-type result saved, it links to your card automatically.'],
       ]
     ),
     type: p(

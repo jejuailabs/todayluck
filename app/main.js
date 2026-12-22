@@ -14,6 +14,7 @@ import * as R from './rarity.js';
 import * as SEO from './seo.js';
 import * as RT from './routine.js';
 import * as SH from './shop.js';
+import * as LV from './love.js';
 import * as RP from './report.js';
 import { startSpread, drawCards } from './spread.js';
 import { preparePhoto } from './photo.js';
@@ -22,7 +23,7 @@ import { RELS, TYPES, TYPE_IDS, QUIZ, RITUAL_ELEMENT, ELEMENTS, scoreQuiz, score
 
 const $ = s => document.querySelector(s), app = $('#app'), dialog = $('#dialog'), body = $('#dialogBody');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-let route = '', scene = null, active = null, busy = false, quiz = null, test = null, inv, invCode = '', view = null, rep = {}, fromAuth = false, pendingInvite = null, topic = 0, spread = null, arch = null, rarity = null, shop = null;
+let route = '', scene = null, active = null, busy = false, quiz = null, inv, invCode = '', view = null, rep = {}, fromAuth = false, pendingInvite = null, topic = 0, spread = null, arch = null, rarity = null, shop = null;
 
 // ---------------------------------------------------------------- small helpers
 function toast(text) { const n = $('#toast'); n.hidden = false; n.textContent = text; clearTimeout(toast.id); toast.id = setTimeout(() => { n.hidden = true; }, 3200); }
@@ -58,12 +59,12 @@ function burst(x0, y0, sparks) {
   for (let i = 0; i < sparks.n; i++) { const s = document.createElement('span'), a = sparks.up ? -Math.PI / 2 + (Math.random() - .5) * 1.5 : Math.random() * Math.PI * 2, far = 46 + Math.random() * 70, dx = Math.cos(a) * far, dy = Math.sin(a) * far; s.className = 'spark'; s.setAttribute('aria-hidden', 'true'); if (sparks.glyph) s.textContent = sparks.glyph; else { s.style.background = sparks.colors[i % sparks.colors.length]; s.classList.add('dot-spark'); } Object.assign(s.style, { left: `${x0}px`, top: `${y0}px` }); document.body.append(s);
     s.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1) rotate(${(Math.random() - .5) * 80}deg)`, opacity: 1, offset: .55 }, { transform: `translate(calc(-50% + ${dx * 1.15}px),calc(-50% + ${dy + 34}px)) scale(.7)`, opacity: 0 }], { duration: 760 + Math.random() * 380, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'forwards' }).onfinish = () => s.remove(); }
 }
-function repaint() { if (route === 'start') return flow?.refresh(); const y = scrollY, f = document.activeElement?.name; if (V.RITUALS.includes(route) || /^((charm|gift|table)(\/|$)|quest$)/.test(route) || (quiz && !quiz.done) || route.startsWith('i/') || route.startsWith('test/') || (spread && !spread.done)) return; if (f && app.contains(document.activeElement)) return; paint(); scrollTo({ top: y, behavior: 'instant' }); }
+function repaint() { if (route === 'start') return flow?.refresh(); const y = scrollY, f = document.activeElement?.name; if (V.RITUALS.includes(route) || /^((charm|gift|table)(\/|$)|quest$)/.test(route) || (quiz && !quiz.done) || route.startsWith('i/') || route.startsWith('love') || (spread && !spread.done)) return; if (f && app.contains(document.activeElement)) return; paint(); scrollTo({ top: y, behavior: 'instant' }); }
 
 // ---------------------------------------------------------------- routing
-function parse() { let r = decodeURIComponent(location.hash.slice(1)) || 'home'; if (r === 'profile') r = 'me'; if (r.startsWith('shop?')) return 'shop'; const [a, b] = r.split('/');
-  if (V.RITUALS.includes(r) || ['home', 'me', 'friends', 'records', 'quiz', 'mypage', 'sky', 'start', 'charm', 'shop', 'table', 'quest', 'rarity'].includes(r)) return r; if (a === 'table' && B.tableOk(b)) return r; if (a === 'charm' && H.charmOk(b) && (b !== 'own' || ownText())) return r; if (a === 'gift' && b !== 'own' && H.charmOk(b)) return r; if (a === 'meet' && W.meetOk(b)) return r; if (a === 'report' && V.REPORTS[b]) return r; if (a === 'spread' && ['2', '3'].includes(b)) return r; if (a === 'quiz' && ['daily', 'core', 'deep', 'result'].includes(b)) return b === 'result' && !S.state.tests.check ? 'quiz' : b === 'deep' && !S.state.tests.check ? 'quiz/core' : r; if (a === 'type' && TYPES[b]) return r; if (a === 'test' && Object.hasOwn(L.tests, b)) return r; if (a === 'i' && /^[a-z2-9]{12}$/.test(b || '')) return r; return 'home'; }
-let skyTab = 'map', map = null, flow = null, desk = null, table = null, quest = null, ownDraft = '';
+function parse() { let r = decodeURIComponent(location.hash.slice(1)) || 'home'; if (r === 'profile') r = 'me'; if (r.startsWith('shop?')) return 'shop'; const [a, b, c] = r.split('/');
+  if (V.RITUALS.includes(r) || ['home', 'me', 'friends', 'records', 'quiz', 'mypage', 'sky', 'start', 'charm', 'shop', 'table', 'quest', 'rarity', 'love', 'love/result'].includes(r)) return r; if (a === 'love' && b === 'type' && Object.hasOwn(L.love.types, c)) return r; if (a === 'love') return 'love'; if (a === 'test') return b === 'love' ? 'love' : 'me'; if (a === 'table' && B.tableOk(b)) return r; if (a === 'charm' && H.charmOk(b) && (b !== 'own' || ownText())) return r; if (a === 'gift' && b !== 'own' && H.charmOk(b)) return r; if (a === 'meet' && W.meetOk(b)) return r; if (a === 'report' && V.REPORTS[b]) return r; if (a === 'spread' && ['2', '3'].includes(b)) return r; if (a === 'quiz' && ['daily', 'core', 'deep', 'result'].includes(b)) return b === 'result' && !S.state.tests.check ? 'quiz' : b === 'deep' && !S.state.tests.check ? 'quiz/core' : r; if (a === 'type' && TYPES[b]) return r; if (a === 'i' && /^[a-z2-9]{12}$/.test(b || '')) return r; return 'home'; }
+let skyTab = 'map', map = null, flow = null, desk = null, table = null, quest = null, ownDraft = '', love = null;
 const photos = { palm: null, face: null }; // this visit's picked photo per report: { status, data, preview, name, width, height, error, reason, reading }
 const ownText = () => ownDraft || S.entries(S.today(), 'charms').find(x => x.id === 'own')?.text;
 function paintSky() { map?.dispose(); map = null; app.innerHTML = K.page(skyTab); const box = $('.sky-map'); if (box) K.startMap(box, l => open(l.length === 1 ? K.personBox(l[0]) : K.listBox(l))).then(m => { if (m && box.isConnected) map = m; else m?.dispose(); }).catch(() => toast(t('skyFail'))); }
@@ -80,28 +81,28 @@ function paint() {
   else if (a === 'quest') { quest?.dispose(); quest = Q.play(app, { calm: calm(), back: () => go('today'), cheer: (x, e) => { const r = x.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, { n: 26, glyph: ['🌿', '✨', '🍞', '💎', '💧'][e], up: true }); } }); }
   else if (a === 'table' && !b) { app.innerHTML = B.startPage(); B.sweep().catch(() => {}); }
   else if (a === 'table') { table?.dispose(); table = B.sit(app, b, { link: M.tableLink, say: toast, calm: calm(), gone: () => { dialog.close(); go('table'); }, confirm: () => open(V.confirmBox(t('tbCloseAsk'), t('tbClose'), 'table-close')), made: x => showMade(x, `TODAYLUCK_table_${S.today()}.png`, t('tbEndTitle')) }); }
-  else if (a === 'sky') paintSky(); else if (a === 'rarity') { rarity?.dispose(); rarity = R.play(app, { toast, share: (text, url) => share(text, url), onType: code => { if (route === 'rarity') SEO.apply('rarity', code || undefined); } }); } else if (a === 'shop') { shop?.dispose(); shop = SH.play(app, { toast, share: (text, url) => share(text, url), open, close: () => dialog.close() }); } else if (a === 'start') { flow?.dispose(); flow = W.startFlow(app, { signIn: V.loginButton, onStep: x => x && toast(t(x)) }); }
+  else if (a === 'sky') paintSky(); else if (a === 'love') { love?.dispose(); love = LV.play(app, route, { toast, share, made: (blob, name, title) => showMade(blob, name, title), go }); } else if (a === 'rarity') { rarity?.dispose(); rarity = R.play(app, { toast, share: (text, url) => share(text, url), onType: code => { if (route === 'rarity') SEO.apply('rarity', code || undefined); } }); } else if (a === 'shop') { shop?.dispose(); shop = SH.play(app, { toast, share: (text, url) => share(text, url), open, close: () => dialog.close() }); } else if (a === 'start') { flow?.dispose(); flow = W.startFlow(app, { signIn: V.loginButton, onStep: x => x && toast(t(x)) }); }
   else if (a === 'meet') { if (W.todayEl() < 0) sessionStorage.setItem('todayluck-meet', b); else sessionStorage.removeItem('todayluck-meet'); app.innerHTML = W.meetPage(b); }
-  else if (a === 'type') app.innerHTML = V.typePage(b); else if (a === 'test') app.innerHTML = V.testPage(b, test); else if (a === 'report') { rep.photo = photos[b] || null; app.innerHTML = V.report(b, rep); }
+  else if (a === 'type') app.innerHTML = V.typePage(b); else if (a === 'report') { rep.photo = photos[b] || null; app.innerHTML = V.report(b, rep); }
   else if (a === 'quiz') app.innerHTML = !b ? V.checkPage() : b === 'result' ? V.checkResult() : quiz.done ? V.dailyDone() : V.quizPage(quiz); else if (a === 'i') app.innerHTML = quiz?.invite ? V.quizPage(quiz, inv) : V.invitePage(inv); else app.innerHTML = V.home();
   if (/^report\/(saju|year|palm|face)$/.test(route)) RT.noteVisit(route.split('/')[1]);
   SEO.apply(route, route === 'rarity' ? R.currentType() : undefined);
 }
 function render() {
-  scene?.dispose(); scene = null; active = null; map?.dispose(); map = null; flow?.dispose(); flow = null; desk?.dispose(); desk = null; table?.dispose(); table = null; quest?.dispose(); quest = null; spread?.it?.dispose(); spread = null; rarity?.dispose(); rarity = null; shop?.dispose(); shop = null; busy = false; if (dialog.open) dialog.close(); { const was = route; route = parse(); if (route === 'rarity') R.enter(); if (V.RITUALS.includes(route) || route === 'quiz/daily') fromSky = was === 'sky' || (fromSky && was === route); else fromSky = false; if (route === 'start' && was !== 'start') W.resetFlow(again); again = false; } const [a, b] = route.split('/'), nav = ['me', 'quiz', 'type', 'test', 'report', 'rarity'].includes(a) ? 'me' : a === 'i' ? 'friends' : ['friends', 'records', 'mypage'].includes(a) ? a : 'home';
+  scene?.dispose(); scene = null; active = null; map?.dispose(); map = null; flow?.dispose(); flow = null; desk?.dispose(); desk = null; table?.dispose(); table = null; quest?.dispose(); quest = null; spread?.it?.dispose(); spread = null; rarity?.dispose(); rarity = null; shop?.dispose(); shop = null; love?.dispose(); love = null; busy = false; if (dialog.open) dialog.close(); { const was = route; route = parse(); const raw = decodeURIComponent(location.hash.slice(1)) || 'home'; if ((raw.startsWith('test/') || raw.startsWith('love/')) && raw !== route) history.replaceState(history.state, '', `#${route}`); if (route === 'rarity') R.enter(); if (route.startsWith('love')) LV.enter(route); if (V.RITUALS.includes(route) || route === 'quiz/daily') fromSky = was === 'sky' || (fromSky && was === route); else fromSky = false; if (route === 'start' && was !== 'start') W.resetFlow(again); again = false; } const [a, b] = route.split('/'), nav = ['me', 'quiz', 'type', 'report', 'rarity', 'love'].includes(a) ? 'me' : a === 'i' ? 'friends' : ['friends', 'records', 'mypage'].includes(a) ? a : 'home';
   document.querySelectorAll('[data-nav]').forEach(x => x.dataset.nav === nav ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
-  quiz = a === 'quiz' && b && b !== 'result' ? newCheck(b) : null; if (a === 'test') test = { a: [], done: S.state.tests[b] }; if (a === 'records') view = { month: S.today().slice(0, 7), day: S.today() }; if (a === 'report') rep = b === 'saju' && S.dayOf(S.today())?.saju ? { aiText: S.dayOf(S.today()).saju } : {}; if (a === 'mypage') arch = { tab: 'all', n: 10, open: new Set() };
+  quiz = a === 'quiz' && b && b !== 'result' ? newCheck(b) : null; if (a === 'records') view = { month: S.today().slice(0, 7), day: S.today() }; if (a === 'report') rep = b === 'saju' && S.dayOf(S.today())?.saju ? { aiText: S.dayOf(S.today()).saju } : {}; if (a === 'mypage') arch = { tab: 'all', n: 10, open: new Set() };
   if (a === 'i') { invCode = b; inv = undefined; C.readInvite(b).then(x => { inv = x; }).catch(() => { inv = null; toast(t('cloudOff')); }).finally(() => { if (route === `i/${b}`) paint(); }); }
   if (['friends', 'mypage'].includes(a) && C.member()) C.loadFriends().then(celebrate).catch(() => toast(t('cloudOff')));
   header(); paint(); scrollTo({ top: 0, behavior: 'instant' }); if (['home', 'sky'].includes(a)) loadSky();
-  const name = V.RITUALS.includes(route) ? t(route + 'Short') : { me: t('meTitle'), rarity: t('rarityTitle'), mypage: t('myPage'), spread: a === 'spread' && t(`spread${b}Title`), friends: t('friendsTitle'), records: t('recordsTitle'), sky: t('skyTitle'), start: t('flTitle'), charm: t('cmTitle'), shop: t('shTitle'), table: t('tbTitle'), quest: t('caQuest'), gift: t('cmGot'), meet: t('mtTitle'), quiz: t('quizTitle'), type: typeFull(b), report: V.REPORTS[b] && t(V.REPORTS[b]), test: L.tests[b]?.title }[a] || t('brandLine');
+  const name = V.RITUALS.includes(route) ? t(route + 'Short') : { me: t('meTitle'), love: t('loveTitle'), rarity: t('rarityTitle'), mypage: t('myPage'), spread: a === 'spread' && t(`spread${b}Title`), friends: t('friendsTitle'), records: t('recordsTitle'), sky: t('skyTitle'), start: t('flTitle'), charm: t('cmTitle'), shop: t('shTitle'), table: t('tbTitle'), quest: t('caQuest'), gift: t('cmGot'), meet: t('mtTitle'), quiz: t('quizTitle'), type: typeFull(b), report: V.REPORTS[b] && t(V.REPORTS[b]) }[a] || t('brandLine');
   if (!SEO.apply(route, route === 'rarity' ? R.currentType() : undefined)) document.title = `TODAYLUCK — ${name}`;
 }
 function header() { const n = $('#authBox'), html = V.authBox(); if (header.last !== html) n.innerHTML = header.last = html; if (route === 'mypage') n.querySelector('a')?.setAttribute('aria-current', 'page'); else n.querySelector('a')?.removeAttribute('aria-current'); }
 /** Change the language in place. A check being answered keeps its answers. */
 async function switchLang(next) {
   await setLang(next); const u = new URL(location.href); if (u.searchParams.has('l')) { u.searchParams.delete('l'); history.replaceState(history.state, '', u); }
-  shell(); if (quiz || route === 'rarity' || route.startsWith('test/') || route.startsWith('i/')) { header(); paint(); } else render();
+  shell(); if (quiz || route === 'rarity' || route.startsWith('love') || route.startsWith('i/')) { header(); paint(); } else render();
 }
 function shell() {
   $('#langTop').value = lang; $('#langNow').textContent = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' }[lang]; $('#langNow').dataset.short = lang.toUpperCase();
@@ -198,7 +199,6 @@ async function answer(v) {
   if (!q.invite) return finishCheck(q); const axes = scoreQuiz(q.a);
   q.lock = true; try { await C.sendAnswer(inv.code, q.a, q.name, q.rel); quiz = null; app.innerHTML = V.answerDone(inv, typeFromAxes(axes)); scrollTo(0, 0); } catch (e) { console.warn(e.code || e.message); q.lock = false; toast(t('cloudOff')); }
 }
-function testAnswer(i) { const id = route.split('/')[1], x = L.tests[id]; test.a.push(i); if (test.a.length === x.q.length) { const n = [0, 0, 0, 0]; test.a.forEach(k => n[k]++); const m = Math.max(...n); test.done = test.a.findLast(k => n[k] === m); S.state.tests[id] = test.done; S.touch(); } paint(); $('.statement')?.focus({ preventScroll: true }); }
 function dream(text, extra) {
   const low = text.toLowerCase(), hits = extra ?? L.dreams.map(([, keys], i) => keys.split(lang === 'en' ? ',' : ' ').some(k => k.trim() && (lang === 'en' ? new RegExp(`\\b${k.trim()}`).test(low) : low.includes(k.trim()))) ? i : -1).filter(i => i >= 0);
   rep = { ...rep, text, hits, none: !hits.length && !!text, aiText: '', id: (extra && rep.id) || Date.now() }; if (text) S.keep(S.today(), 'dreams', { id: rep.id, text: text.slice(0, 400), hits }); paint();
@@ -270,7 +270,6 @@ const actions = {
   'nudge-close': b => { V.closeNudge(b.dataset.kind); const box = b.closest('.guest-nudge'); if (!box) return; if (calm()) { box.remove(); return; } const s = getComputedStyle(box), h = box.offsetHeight; box.style.overflow = 'hidden'; box.animate([{ height: `${h}px`, opacity: 1, marginTop: s.marginTop, marginBottom: s.marginBottom, paddingTop: s.paddingTop, paddingBottom: s.paddingBottom }, { height: '0px', opacity: 0, marginTop: '0px', marginBottom: '0px', paddingTop: '0px', paddingBottom: '0px' }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).onfinish = () => box.remove(); },
   share: () => active?.done && share(M.shareText(active.kind, active.d), M.typeLink(active.kind === 'draw' || active.kind === 'frequency' ? active.d.mode : '', active.kind)),
   'share-type': () => { const id = S.state.profile.type; share(t('shareType', { x: `${coded(id, S.state.profile.axes)} · ${id} ${typeName(id)}` }), M.typeLink(id, 'quiz')); },
-  'share-test': () => { const id = route.split('/')[1], x = L.tests[id]; share(`${x.title}: ${x.r[test.done][0]}`, `${M.SITE}/?l=${lang}#test/${id}`); },
   'check-redo': b => { const mode = b.dataset.mode; if (mode === 'daily') { quiz = { ...newCheck('daily'), done: false }; paint(); return scrollTo(0, 0); } setDraft(mode, ''); go('quiz/' + mode); },
   'hero-pick': b => { V.setHero(b.dataset.v); repaint(); },
   'share-day': () => { const x = S.dayOf(S.today()).self; share(`${t('dayResult')} ${coded(x.type, x.axes)} · ${x.type} ${typeName(x.type)}`, M.typeLink(x.type, 'quiz')); },
@@ -283,7 +282,7 @@ const actions = {
   }, 'place-clear': () => { setSky({ p: '', on: false, job: false }); dialog.close(); paint(); }, 'sign-how': () => open(K.signBox()),
   'map-in': () => map?.in(), 'map-out': () => map?.out(), 'map-near': () => map?.near(), 'map-all': () => map?.all(),
   'ask-question': () => { const q = V.question(S.reading()); share(t('qShare', { q: q.q, a: q.a[0], b: q.a[1] }), M.typeLink('', 'home')); },
-  'test-again': () => { test = { a: [] }; paint(); }, 'quiz-back': () => { if (quiz?.i) { quiz.i--; paint(); } }, befriend,
+  'quiz-back': () => { if (quiz?.i) { quiz.i--; paint(); } }, befriend,
   logout: async () => { try { await C.signOut(); } catch { return toast(t('offline')); } go('home'); },
   answer: b => { const x = C.cloud.answers?.find(a => a.id === b.dataset.id); if (x) open(V.answerBox(x)); },
   'invite-new': () => open(V.confirmBox(t('inviteNewAsk'), t('inviteNew'), 'invite-renew')), 'invite-renew': () => { dialog.close(); invite(true); },
@@ -307,7 +306,7 @@ document.addEventListener('click', e => {
   if (e.target === dialog) return dialog.close(); const b = e.target.closest('button'); if (!b) { if (e.target.closest('.menu-grid a')) dialog.close(); return; } const d = b.dataset;
   if (d.care) return Q.act(d.care, b, { made: x => showMade(x, `TODAYLUCK_word_${S.today()}.png`, t('caKept')) }); if (d.quest) return quest?.act(d.quest);
   if (d.tb === 'make') { b.disabled = true; return B.make().then(c => go(`table/${c}`)).catch(x => { console.warn('table', x.code || x.message); b.disabled = false; toast(t('cloudOff')); }); } if (d.tb) return table?.act(d.tb, b);
-  if (d.action) return actions[d.action]?.(b); if (d.route) return go(d.route); if (d.band) return band(d.band); if (d.pick) return pickSignal(d.pick); if (d.answer) return answer(+d.answer); if (d.test) return testAnswer(+d.test);
+  if (d.action) return actions[d.action]?.(b); if (d.route) return go(d.route); if (d.band) return band(d.band); if (d.pick) return pickSignal(d.pick); if (d.answer) return answer(+d.answer);
   if (d.topic) { topic = +d.topic; const y = scrollY; paint(); return scrollTo({ top: y, behavior: 'instant' }); } if (d.tab) { Object.assign(arch, { tab: d.tab, n: 10 }); arch.open.clear(); return repaint(); }
   if (d.mood) { const f = b.closest('.mood-form'), date = f.dataset.date; celebrate(S.setDay(date, { mood: +d.mood })); if (date === S.today()) { f.note.placeholder = V.moodHint(+d.mood); Q.refresh(); } return reply(b, V.moodReply(date), { n: 3 + +d.mood * 2, glyph: V.MOOD[d.mood - 1], up: +d.mood > 2 }); }
   if (d.sheetMood) { const f = b.closest('#moodSheetForm'); f?.querySelectorAll('[data-sheet-mood]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); return; }
