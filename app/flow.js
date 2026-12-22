@@ -3,7 +3,7 @@
 import { t, L, lang, typeName } from './i18n.js';
 import { state, today, reading, isDone, setProfile, DATE } from './store.js';
 import { ELEMENTS, ELEMENT_COLOR, STEMS, BRANCHES, TYPES, pillars, stemElement, elementCounts, sunSign, animalOf, relation, letters } from './engine.js';
-import { luckImg, elementImg } from './views.js';
+import { luckImg, elementImg, esc } from './views.js';
 import { JOBS, ANIMAL, STARS, nobles, workStars, workOf, workWeek, feeder, fed, ELEMENT_DIR, ELEMENT_TIME } from './work.js';
 import { mySky, placeFields, nearest, whereText } from './sky.js';
 import { member } from './cloud.js';
