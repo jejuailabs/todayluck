@@ -18,6 +18,7 @@ import { lottoLabHtml } from './lotto-lab.js';
 import { dreamArchiveHtml } from './dream-archive.js';
 import { charmFunnelForResult, charmFunnelForDream } from './charm-funnel.js';
 import { loveHomeCard, loveIndexCard } from './love.js';
+import { drawDetail } from './draw-detail.js';
 
 export const A = 'daily-play/assets/';
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -239,13 +240,54 @@ function archive(v) {
 }
 export const fallbackImage = kind => img(ASSET[kind], t(kind + 'Short'), 'class="scene-fallback"');
 const stars = n => `<span class="stars" role="img" aria-label="${n}/5">${'●'.repeat(n)}<i>${'●'.repeat(5 - n)}</i></span>`;
-export function whyCard(d) {
-  const row = (k, v, x, pic = '') => `<li>${pic}<b>${k} · ${v}</b><span>${x}</span></li>`, R = L.rel[d.rel];
-  return `<details class="why"><summary>${t('why')}</summary><ul>${d.hasBirth ? row(t('animal'), L.animals[d.animal], L.links[d.link], luckImg('animal', d.animal)) : ''}${row(t('whyMoon'), `${L.moon[d.moon.index]} · ${L.signs[d.moon.sign]}`, L.moonEl[d.moon.sign % 4])}${row(t('tarot'), L.tarot[d.tarot][0], L.tarot[d.tarot][2])}</ul>${axisBars([...(d.type ? [{ axes: state.profile.axes?.some(Boolean) ? state.profile.axes : axesFromType(d.type), color: '#a9adbd', label: t('usual') }] : []), { axes: d.axes, color: '#f45f53', label: t('today') }])}${d.hasBirth ? '' : `<p class="muted">${t('noBirth')}</p>${btn(t('addBirth'), 'begin', 'secondary-button small-button')}`}</details>`;
+/** The #draw result as one daily receipt: summary → luck points → animal → star sign → tarot & five energies. */
+function drawMain(d) {
+  const s = sceneData(d), R = L.rel[d.rel], x = drawDetail(d), Lk = x.luck, An = x.animal, Sg = x.sign, Tr = x.tarot;
+  const summary = `<section class="draw-sec draw-summary" aria-label="${esc(t('todayMe'))}">
+    <div class="result-vibe">${vibeImg(d.mode)}<div><div class="result-kicker">${s.displayDate} · ${t('todayMe')}</div><p class="type-display">${d.mode}</p><h3>${typeName(d.mode)}</h3><p class="code-chip">${coded(d.mode)}</p>${d.sub ? subChip(d.mode, d.sub) : ''}</div></div>
+    <p class="result-desc strong">${d.type ? (d.type === d.mode ? t('drawSame', { b: typeName(d.mode) }) : t('drawResult', { a: typeName(d.type), b: typeName(d.mode) })) : t('drawResultNoBase', { b: typeName(d.mode) })}</p>
+    <div class="draw-brief"><small>${t('drawBriefLabel')}</small><p>${esc(x.brief)}</p></div>
+    <h2>${s.theme}</h2><p class="result-desc">${R.d[d.variant]}</p>
+    <div class="todo"><small>${t('doThis')}</small><strong>${R.a[d.variant]}</strong></div>
+    <div class="result-data four">${['love', 'work', 'money', 'body'].map(k => `<div><small>${t(k)}</small>${stars(d.stars[k])}</div>`).join('')}</div>
+    <div class="draw-axis"><small class="draw-sub-label">${t('drawAxisLabel')}</small>${axisBars([...(d.type ? [{ axes: state.profile.axes?.some(Boolean) ? state.profile.axes : axesFromType(d.type), color: '#a9adbd', label: t('usual') }] : []), { axes: d.axes, color: '#f45f53', label: t('today') }])}</div>
+    ${x.born ? '' : `<div class="draw-birth-note"><p>${t('drawNoBirth')}</p>${btn(t('addBirth'), 'begin', 'secondary-button small-button')}</div>`}
+  </section>`;
+  const luck = `<section class="draw-sec draw-luck" aria-label="${esc(t('drawLuckTitle'))}">
+    <header class="draw-sec-head"><span class="draw-num">01</span><h3>${t('drawLuckTitle')}</h3></header>
+    <p class="draw-luck-basis">${esc(Lk.basis)}</p>
+    <div class="draw-chips">
+      <div class="draw-chip"><small>${t('drawLuckColor')}</small><span class="draw-chip-val"><i class="draw-swatch" style="--sw:${Lk.swatch}" aria-hidden="true"></i><b>${esc(Lk.color)}</b></span></div>
+      <div class="draw-chip"><small>${t('drawLuckDir')}</small><span class="draw-chip-val"><b>${esc(Lk.dir)}</b></span></div>
+      <div class="draw-chip"><small>${t('drawLuckNum')}</small><span class="draw-chip-val draw-nums">${Lk.numbers.map(n => `<b>${String(n).padStart(2, '0')}</b>`).join('')}</span></div>
+      <div class="draw-chip"><small>${t('drawLuckTime')}</small><span class="draw-chip-val"><b>${esc(Lk.time)}</b></span></div>
+      <div class="draw-chip wide"><small>${t('drawLuckItem')}</small><span class="draw-chip-val"><b>${esc(Lk.item)}</b></span></div>
+    </div>
+  </section>`;
+  const animal = `<section class="draw-sec draw-animal" aria-label="${esc(t('drawAnimalTitle'))}">
+    <header class="draw-sec-head"><span class="draw-num">02</span><h3>${t('drawAnimalTitle')}</h3></header>
+    <div class="draw-art-head"><span class="draw-art-img">${luckImg('animal', An.idx)}</span><div class="draw-art-meta"><strong class="draw-art-name">${esc(An.name)}</strong><span class="draw-badge draw-badge-${An.link}">${esc(An.badge)}</span>${An.sub ? `<p class="draw-art-sub">${esc(An.sub)}</p>` : ''}</div></div>
+    <p class="draw-read">${esc(An.overall)}</p>
+    <dl class="draw-tips"><div><dt>${t('drawAnimalPeople')}</dt><dd>${esc(An.people)}</dd></div><div><dt>${t('drawCare')}</dt><dd>${esc(An.care)}</dd></div></dl>
+    <p class="draw-key"><small>${t('drawKeyword')}</small><b>#${esc(An.keyword)}</b></p>
+  </section>`;
+  const sign = `<section class="draw-sec draw-sign" aria-label="${esc(t('drawSignTitle'))}">
+    <header class="draw-sec-head"><span class="draw-num">03</span><h3>${t('drawSignTitle')}</h3></header>
+    <div class="draw-art-head"><span class="draw-art-img">${luckImg('sign', Sg.idx)}</span><div class="draw-art-meta"><strong class="draw-art-name">${esc(Sg.name)}</strong><span class="draw-moon-chip">${esc(Sg.moonPhase)} · ${esc(Sg.moonSign)}</span>${Sg.sub ? `<p class="draw-art-sub">${esc(Sg.sub)}</p>` : ''}</div></div>
+    <p class="draw-read">${esc(Sg.flow)}</p>
+    <dl class="draw-tips"><div><dt>${t('drawSignFocus')}</dt><dd>${esc(Sg.focus)}</dd></div><div><dt>${t('drawCare')}</dt><dd>${esc(Sg.care)}</dd></div></dl>
+  </section>`;
+  const tarot = `<section class="draw-sec draw-tarot" aria-label="${esc(t('drawTarotTitle'))}">
+    <header class="draw-sec-head"><span class="draw-num">04</span><h3>${t('drawTarotTitle')}</h3></header>
+    <div class="draw-tarot-row">${img(`tarot/${String(d.tarot).padStart(2, '0')}-s`, Tr.name)}<div class="draw-tarot-meta"><small class="result-kicker">${ROMAN[d.tarot]}</small><strong class="draw-art-name">${esc(Tr.name)}</strong><span class="chip">${esc(Tr.keyword)}</span><p class="draw-read">${esc(Tr.advice)}</p></div></div>
+    ${Tr.extra ? `<p class="draw-read">${esc(Tr.extra)}</p>` : ''}
+    <div class="draw-energy"><h4 class="draw-sub-label">${t('fiveEnergy')}</h4>${energyBars(d.energy)}<p class="draw-read draw-energy-line">${Tr.energyTop} ${Tr.energyLack} <b>${Tr.lackTip}</b></p></div>
+  </section>`;
+  return `<div class="draw-bundle">${summary}${luck}${animal}${sign}${tarot}</div>`;
 }
 export function result(kind, d) {
   const s = sceneData(d), R = L.rel[d.rel]; let main = '';
-  if (kind === 'draw') main = `<div class="result-vibe">${vibeImg(d.mode)}<div><div class="result-kicker">${s.displayDate} · ${t('todayMe')}</div><p class="type-display">${d.mode}</p><h3>${typeName(d.mode)}</h3><p class="code-chip">${coded(d.mode)}</p>${d.sub ? subChip(d.mode, d.sub) : ''}</div></div><p class="result-desc strong">${d.type ? (d.type === d.mode ? t('drawSame', { b: typeName(d.mode) }) : t('drawResult', { a: typeName(d.type), b: typeName(d.mode) })) : t('drawResultNoBase', { b: typeName(d.mode) })}</p><h2>${s.theme}</h2><p class="result-desc">${R.d[d.variant]}</p><div class="todo"><small>${t('doThis')}</small><strong>${R.a[d.variant]}</strong></div><div class="result-data four">${['love', 'work', 'money', 'body'].map(k => `<div><small>${t(k)}</small>${stars(d.stars[k])}</div>`).join('')}</div>${whyCard(d)}`;
+  if (kind === 'draw') main = drawMain(d);
   if (kind === 'frequency') main = `<div class="result-kicker">${t('signalN', { n: 5 })}</div><h2>${s.theme}</h2>${signalLines(d)}${axisBars([...(d.type ? [{ axes: state.profile.axes, color: '#a9adbd', label: t('usual') }] : []), { axes: d.axes, color: '#f45f53', label: t('today') }], 'big')}<p class="muted">${t('freqNote')}</p><h3 class="mini">${t('fiveEnergy')}</h3>${energyBars(d.energy)}<p class="result-desc">${t('energyTop', { x: L.elements[ELEMENTS[d.top]] })} ${t('energyLack', { x: L.elements[ELEMENTS[d.lack]] })} <b>${L.elementTip[ELEMENTS[d.lack]]}</b></p>`;
   if (kind === 'cookie') main = `<div class="result-kicker">${t('cookieTag')}</div><h2>${s.cookie}</h2>`;
   if (kind === 'tarot') main = `<div class="result-card">${img(`tarot/${String(d.tarot).padStart(2, '0')}-s`, L.tarot[d.tarot][0])}<div><div class="result-kicker">${ROMAN[d.tarot]}</div><h2>${L.tarot[d.tarot][0]}</h2><p class="chip">${L.tarot[d.tarot][1]}</p><p class="result-desc strong">${L.tarot[d.tarot][2]}</p></div></div>${longCard(d.tarot)}<div class="more-cards"><a class="secondary-button small-button" href="#spread/2">${t('spread2')} ›</a><a class="secondary-button small-button" href="#spread/3">${t('spread3')} ›</a></div>`;

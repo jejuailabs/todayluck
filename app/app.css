@@ -1470,3 +1470,63 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 .hero-clean .hero-float-btn:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #141953,0 6px 12px #14195322!important}
 .hero-clean .hero-switch-min{margin-top:6px!important;position:relative!important;z-index:2!important}
 @media(prefers-reduced-motion:reduce){.hero-clean .hero-float-btn{animation:none!important}}
+
+/* draw: one daily receipt — summary, luck points, animal, star sign, tarot & energies */
+.draw-bundle{display:grid;gap:0;min-width:0}
+.draw-sec{margin-top:22px;padding-top:16px;border-top:2px solid #141953;min-width:0}
+.draw-sec.draw-summary{margin-top:0;padding-top:0;border-top:0}
+.draw-sec-head{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+.draw-sec-head h3{font-size:20px;font-weight:950;letter-spacing:-.05em;line-height:1.25;margin:0}
+.draw-num{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 7px;border-radius:6px;background:#141953;color:#c8f832;font:900 12px/1 Arial,sans-serif;letter-spacing:.04em}
+.draw-sub-label{display:block;font-size:12px;font-weight:900;color:#5b5f86;letter-spacing:-.01em;margin:0 0 8px}
+.draw-brief{background:#f3f9dd;border-left:4px solid #c8f832;border-radius:0 12px 12px 0;padding:11px 14px;margin:12px 0}
+.draw-brief small{display:block;font-size:12px;font-weight:900;color:#587010;margin-bottom:3px}
+.draw-brief p{font-size:14.5px;line-height:1.6;font-weight:750;color:#141953;margin:0}
+.draw-axis{margin:12px 0 8px}
+.draw-axis .axis-bars{margin:0}
+.draw-birth-note{border:1px dashed #14195366;border-radius:12px;padding:12px 14px;margin:12px 0 4px;background:#f6f6fb}
+.draw-birth-note p{font-size:13.5px;line-height:1.55;color:#3d3f55;margin:0 0 9px}
+.draw-sec.draw-luck{background:#141953;color:#fff;border-top:0;border-radius:18px;padding:16px 15px 15px;margin-top:20px}
+.draw-luck .draw-sec-head{margin-bottom:4px}
+.draw-luck .draw-sec-head h3{color:#fff}
+.draw-luck .draw-num{background:#c8f832;color:#141953}
+.draw-luck-basis{font-size:12.5px;line-height:1.5;color:#c9cdfa;margin:0 0 11px!important}
+.draw-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.draw-chip{background:#ffffff0f;border:1px solid #ffffff24;border-radius:12px;padding:9px 11px;min-width:0}
+.draw-chip.wide{grid-column:1/-1}
+.draw-chip>small{display:block;font-size:11px;font-weight:800;color:#c8f832;letter-spacing:-.01em;margin-bottom:3px}
+.draw-chip-val{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#fff}
+.draw-chip-val b{font-size:15px;font-weight:900;color:#fff;line-height:1.3}
+.draw-swatch{display:inline-block;width:15px;height:15px;border-radius:50%;background:var(--sw);border:1.5px solid #fff;flex:none}
+.draw-nums{gap:5px}
+.draw-nums b{display:inline-grid;place-items:center;min-width:32px;height:28px;padding:0 6px;border-radius:8px;background:#c8f832;color:#141953;font:900 14px/1 Arial,sans-serif}
+.draw-art-head{display:flex;align-items:center;gap:13px;margin:0 0 11px}
+.draw-art-img{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:14px;background:#f1f1ec;overflow:hidden}
+.draw-art-img img{width:100%;height:100%;object-fit:cover}
+.draw-art-meta{min-width:0}
+.draw-art-name{display:inline-block;font-size:18px;font-weight:950;letter-spacing:-.04em;line-height:1.25;margin-right:7px;color:#141953}
+.draw-badge{display:inline-block;vertical-align:middle;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:900;line-height:1.4;background:#eceaf6;color:#141953}
+.draw-badge-pair,.draw-badge-triad{background:#c8f832;color:#141953}
+.draw-badge-clash{background:#f45f53;color:#fff}
+.draw-moon-chip{display:inline-block;vertical-align:middle;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:850;line-height:1.4;background:#141953;color:#fff}
+.draw-art-sub{font-size:12.5px;line-height:1.5;color:#5d5f73;margin:4px 0 0!important}
+.draw-read{font-size:15px;line-height:1.72;color:#2b2c3a;margin:0 0 11px!important;word-break:keep-all}
+.draw-tips{margin:0 0 11px;display:grid;gap:9px}
+.draw-tips>div{border-top:1px dashed #c9c9d3;padding-top:9px}
+.draw-tips dt{font-size:12px;font-weight:900;color:#5b5f86;margin-bottom:3px}
+.draw-tips dd{margin:0;font-size:14px;line-height:1.65;color:#2b2c3a;word-break:keep-all}
+.draw-key{display:flex;align-items:center;gap:8px;margin:0!important;padding:9px 12px;border-radius:11px;background:#f3f9dd}
+.draw-key small{font-size:11.5px;font-weight:900;color:#587010}
+.draw-key b{font-size:14.5px;font-weight:900;color:#141953}
+.draw-tarot-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
+.draw-tarot-row>img{width:62px;border-radius:8px;box-shadow:0 5px 14px #14195333}
+.draw-tarot-meta{min-width:0}
+.draw-tarot-meta .result-kicker{display:block}
+.draw-tarot-meta .chip{margin:3px 0 4px}
+.draw-tarot-meta .draw-read{margin:4px 0 0!important;font-size:14px}
+.draw-energy{margin-top:14px}
+.draw-energy .energy{margin:2px 0 0}
+.draw-energy-line{margin:10px 0 0!important;font-size:14px}
+.draw-energy-line b{color:#141953}
+@media(max-width:380px){.draw-chips{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){.draw-summary .result-vibe{max-width:680px}.draw-summary>h2,.draw-summary>.result-desc,.draw-summary>.todo,.draw-summary>.result-data,.draw-brief,.draw-axis,.draw-read,.draw-tips,.draw-key,.draw-art-head,.draw-tarot-row,.draw-luck-basis,.draw-luck .draw-chips{max-width:860px}}

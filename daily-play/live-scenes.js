@@ -181,12 +181,14 @@ async function makeMachine(stage, data) {
     const want = clamp((lift - 1.12) / .42, 0, 1); if (want !== marked) { marked = want; mark.value = smooth(want); if (want === 1) { zoom.v -= .30; stage.tick(22); } }
   }
   function trip() { if (mode !== 'idle') return; mode = 'feed'; t = 0; held = false; stage.tick([12, 30, 34]); stage.shake(.010, 17, 8); dropS.to = 1; stage.onStart(); }
-  const FEED = [[.16, .20, .55], [.44, .13, .55], [.65, .13, .55], [.86, .13, .55], [1.07, .13, .55], [1.30, .42, 1.75]]; // clunks, then the cutter spits the rest out
+  // Clunks, then the cutter spits the rest out — drawn over ~4s so the three loading lines have room.
+  const FEED = [[.37, .46, .55], [1.01, .30, .55], [1.50, .30, .55], [1.98, .30, .55], [2.46, .30, .55], [2.99, .97, 1.75]];
+  const LIFT_AT = 4.39, LEVER_BACK = .97;
   function feedAt(time) { let f = 0; for (const [s, d, l] of FEED) { const q = clamp((time - s) / d, 0, 1); f += l * (1 - (1 - q) * (1 - q)); } return f; }
   resetPaper(); drawSim();
   const REST = .40, RANGE = 2.2;
   const model = {
-    eye, target, fov: 34, fit: 1.0, zoom: () => .90 * zoom.x, duration: 4.6, touchLock: p => stage.pick(p, [hit]) !== null,
+    eye, target, fov: 34, fit: 1.0, zoom: () => .90 * zoom.x, duration: 6.6, touchLock: p => stage.pick(p, [hit]) !== null,
     get done() { return mode === 'lift' && lift > 1.75; }, get moving() { return true; },
     down(p) { if (mode !== 'idle' || !stage.pick(p, [hit])) return false; held = true; model.y0 = p.py - pull * p.h * .30; return true; },
     drag(p) { if (!held) return; const raw = clamp((p.py - model.y0) / (p.h * .30), 0, 1.15); pull = raw; angle.to = raw < .8 ? raw * .93 - .10 * Math.sin(raw / .8 * Math.PI) : raw; if (raw > .86) { bound = 1; trip(); angle.to = 1; angle.v += 5; pull = 0; } },
@@ -195,11 +197,11 @@ async function makeMachine(stage, data) {
     start() { if (mode === 'idle' && !auto) auto = { t: 0 }; },
     step(dt) {
       if (auto) { auto.t += dt; const q = auto.t / .46; angle.to = q < .3 ? -.05 * Math.sin(q / .3 * Math.PI) : Math.pow((q - .3) / .7, 1.7); if (q >= 1) { auto = null; angle.to = 1; angle.v = 5; trip(); } }
-      const stiff = held || auto ? 9 : 4.2; angle.f = stiff; angle.z = held || auto ? .9 : mode === 'feed' && t < .42 ? .5 : .24;
-      if (mode === 'feed' && t > .42) angle.to = 0;
+      const stiff = held || auto ? 9 : 4.2; angle.f = stiff; angle.z = held || auto ? .9 : mode === 'feed' && t < LEVER_BACK ? .5 : .24;
+      if (mode === 'feed' && t > LEVER_BACK) angle.to = 0;
       for (let i = 0; i < 4; i++) { angle.step(dt / 4); if (angle.x > 1.03) { angle.x = 1.03; angle.v *= -.32; } if (angle.x < -.05) { angle.x = -.05; angle.v *= -.35; } dropS.step(dt / 4); }
       lever.rotation.x = REST + RANGE * angle.x; plate.uniforms.drop.value = pitch * dropS.x;
-      if (mode === 'feed') { t += dt; const before = fed; fedWas = fed; fed = Math.min(L + .02, feedAt(t) * L / 4.5); if (before === 0 && fed > 0) stage.tick(6); for (const [s] of FEED) if (t >= s && t - dt < s) stage.shake(.0028, 24, 16); simulate(dt); drawSim(); if (t > 2.15) beginLift(); }
+      if (mode === 'feed') { t += dt; const before = fed; fedWas = fed; fed = Math.min(L + .02, feedAt(t) * L / 4.5); if (before === 0 && fed > 0) stage.tick(6); for (const [s] of FEED) if (t >= s && t - dt < s) stage.shake(.0028, 24, 16); simulate(dt); drawSim(); if (t > LIFT_AT) beginLift(); }
       else if (mode === 'lift') drawLift(dt);
       zoom.to = mode === 'lift' ? .96 : 1; zoom.step(dt); if (mode !== 'lift' && !held && !auto && mode === 'idle') sway.v = 0;
     },
