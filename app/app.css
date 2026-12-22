@@ -1317,3 +1317,18 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 .da-tip b{font-size:15px;font-weight:900}
 .da-tip p{margin:0;font-size:12.5px;line-height:1.5;color:#d6dbf7}
 .da-tip a{justify-self:start;margin-top:4px;background:var(--lime);color:#141953;text-decoration:none;font-size:12.5px;font-weight:950;padding:6px 12px;border-radius:99px}
+
+/* PR #25: Contextual charm funnel card */
+.cf-card{margin:18px 0 6px;background:#fff;border:1.5px solid #141953;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px;box-sizing:border-box}
+.cf-media{flex:0 0 62px;width:62px;height:62px;border-radius:14px;background:#f4f3ec;border:1px solid #e2e1da;display:grid;place-items:center;overflow:hidden}
+.cf-media img{width:52px;height:52px;object-fit:contain}
+.cf-body{flex:1 1 auto;min-width:0;display:grid;gap:4px}
+.cf-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cf-kicker{font:900 10.5px/1.2 Arial,var(--font);letter-spacing:.08em;color:#525870}
+.cf-price{font-size:11px;font-weight:900;background:#c8f832;color:#141953;padding:2px 8px;border-radius:99px}
+.cf-title{margin:0;font-size:15.5px;font-weight:950;color:#141953;letter-spacing:-.03em}
+.cf-desc{margin:0;font-size:12.5px;line-height:1.45;color:#4a4e5e}
+.cf-actions{margin-top:4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cf-cta{background:#141953;color:#fff;text-decoration:none;font-size:12.5px;font-weight:900;padding:7px 13px;border-radius:99px}
+.cf-badge{font-size:11px;font-weight:800;color:#6e7180}
+@media(max-width:480px){.cf-card{align-items:flex-start}.cf-media{flex:0 0 50px;width:50px;height:50px}.cf-media img{width:42px;height:42px}}
