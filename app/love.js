@@ -193,7 +193,7 @@ function introPage() {
     <h1 class="subpage-title">${t('loveTitle')}</h1>
     <p class="subpage-lead">${esc(t('loveLead'))}</p>
     <div class="card love-intro-hero">
-      <div class="love-intro-art" aria-hidden="true"><span class="love-intro-heart">♥</span><span class="love-intro-temp">38.4<small>°C</small></span><span class="love-intro-spark">✦</span></div>
+      <div class="love-intro-art flat-tl" aria-hidden="true"><span class="love-intro-kicker">MY LOVE TEMP</span><span class="love-intro-temp">??.?<small>°C</small></span></div>
       <div class="love-intro-copy">
         <p class="love-intro-kicker">${esc(t('loveHomeKicker'))}</p>
         <ul class="love-axis-chips">${L.love.axes.map(ax => `<li><b>${esc(ax.name)}</b><span>${esc(ax.low)} <i aria-hidden="true">↔</i> ${esc(ax.high)}</span></li>`).join('')}</ul>
@@ -333,7 +333,7 @@ export function loveHomeCard() {
   return `<a class="card love-home-card" href="#love">
     <span class="love-home-glow" aria-hidden="true"></span>
     <span class="love-home-copy"><small class="love-home-kicker">${esc(t('loveHomeKicker'))}</small><b>${esc(t('loveTitle'))}</b><span class="love-home-desc">${esc(t('loveHomeDesc'))}</span><em class="love-home-cta">${esc(t('loveHomeCta'))} ${arrow}</em></span>
-    <span class="love-home-art" aria-hidden="true"><i class="love-home-heart">♥</i><b class="love-home-temp">38.4<small>°C</small></b><span class="love-home-pill">${esc(t('loveCardKicker'))}</span></span>
+    <span class="love-home-art flat-tl" aria-hidden="true"><b class="love-home-temp">??.?<small>°C</small></b><span class="love-home-pill">측정 전</span></span>
   </a>`;
 }
 /** The love index badge on #me and #quiz/result: before measuring → CTA, after → temperature · style. */
