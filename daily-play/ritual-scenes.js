@@ -247,44 +247,61 @@ function makeTarot(root,data,invalidate) {
   };
 }
 
-function ballMaterial(color,num) {
-  return physical('white',{color,roughness:.22,clearcoat:.94,clearcoatRoughness:.12});
+function lottoBallColor(n){return n<=10?'#f6be00':n<=20?'#2fa7e6':n<=30?'#f05a5a':n<=40?'#8ec42b':'#8f97ab';}
+function ballMaterial(color) {
+  return physical('white',{color,roughness:.16,metalness:.06,clearcoat:1.0,clearcoatRoughness:.06,reflectivity:.9});
 }
 function numberedBall(parent,num,color,r=.36) {
-  const group=new THREE.Group();parent.add(group);sphere(group,r,ballMaterial(color,num));
-  const map=canvasMap(256,256,(ctx,w,h)=>{ctx.fillStyle='#fdfcf8';ctx.beginPath();ctx.arc(w/2,h/2,w*.48,0,Math.PI*2);ctx.fill();ctx.fillStyle='#181818';ctx.font='900 140px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(num).padStart(2,'0'),w/2,h/2+2);});
-  const face=object(group,new THREE.CircleGeometry(r*.655,40),new THREE.MeshBasicMaterial({map:map.texture,toneMapped:false}),0,0,r+.014);face.castShadow=false;return group;
+  const group=new THREE.Group();parent.add(group);
+  sphere(group,r,ballMaterial(color));
+  const map=canvasMap(256,256,(ctx,w,h)=>{ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(w/2,h/2,w*.47,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#14195322';ctx.lineWidth=10;ctx.stroke();ctx.fillStyle='#141953';ctx.font='900 132px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(num).padStart(2,'0'),w/2,h/2+4);});
+  const front=object(group,new THREE.CircleGeometry(r*.63,40),new THREE.MeshBasicMaterial({map:map.texture,toneMapped:false}),0,0,r+.012);front.castShadow=false;
+  const back=object(group,new THREE.CircleGeometry(r*.63,40),new THREE.MeshBasicMaterial({map:map.texture,toneMapped:false}),0,0,-(r+.012));back.rotation.y=Math.PI;back.castShadow=false;
+  return group;
 }
 function makeNumbers(root,data,onProgress) {
-  const silver=physical('silver'),white=physical('white',{color:'#e3e6ed',roughness:.30}),glass=physical('glass',{opacity:.18,roughness:.065});
-  const center=new THREE.Vector3(0,.70,.0),radius=1.82;
-  cylinder(root,1.43,1.94,1.10,white,0,-1.71,0,80);cylinder(root,1.94,1.97,.16,silver,0,-2.35,0,80);
-  cylinder(root,1.48,1.53,.14,silver,0,-1.10,0,72);
-  const shell=object(root,new THREE.SphereGeometry(radius,72,44),glass,...center.toArray());shell.renderOrder=6;shell.castShadow=false;
-  const fresnel=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.FrontSide,vertexShader:'varying vec3 n; varying vec3 v; void main(){vec4 p=modelViewMatrix*vec4(position,1.0);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n; varying vec3 v; void main(){float f=pow(1.0-abs(dot(normalize(n),normalize(v))),3.0);gl_FragColor=vec4(vec3(0.66,0.75,0.89),0.018+0.32*f);}'});
-  const outline=object(root,new THREE.SphereGeometry(radius+.008,72,44),fresnel,...center.toArray());outline.renderOrder=8;outline.castShadow=false;
-  cylinder(root,.57,.75,.14,silver,0,2.54,0,56);sphere(root,.20,silver,0,2.76,0);
-  const band=ring(root,1.81,.033,physical('silver',{transparent:true,opacity:.32,depthWrite:false}),0,.70,0);band.rotation.x=Math.PI/2;band.renderOrder=5;
-  const axis=cylinder(root,.045,.045,3.49,silver,0,.68,.01,20);axis.castShadow=false;
-  // The clear outlet is modeled as a real curved tube and mouth.
+  const brass=physical('silver',{color:'#c9a456',metalness:.88,roughness:.22,clearcoat:.5});
+  const cream=physical('white',{color:'#f4f0e6',roughness:.24,clearcoat:.55,clearcoatRoughness:.16});
+  const navy=physical('white',{color:'#141953',roughness:.28,clearcoat:.65});
+  const glass=physical('glass',{opacity:.20,roughness:.04,clearcoat:1.0});
+  const center=new THREE.Vector3(0,.72,0),radius=1.86;
+  // Sculpted cream ceramic & brass base
+  cylinder(root,1.42,1.98,1.10,cream,0,-1.71,0,80);
+  cylinder(root,1.98,2.04,.16,brass,0,-2.34,0,80);
+  cylinder(root,1.46,1.56,.16,brass,0,-1.10,0,72);
+  ring(root,1.72,.045,navy,0,-1.68,0).rotation.x=Math.PI/2;
+  // Crystal clear globe with richer glass rim + brass crown & axis
+  const shell=object(root,new THREE.SphereGeometry(radius,72,48),glass,...center.toArray());shell.renderOrder=6;shell.castShadow=false;
+  const fresnel=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.FrontSide,vertexShader:'varying vec3 n; varying vec3 v; void main(){vec4 p=modelViewMatrix*vec4(position,1.0);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n; varying vec3 v; void main(){float f=pow(1.0-abs(dot(normalize(n),normalize(v))),2.6);gl_FragColor=vec4(vec3(0.82,0.88,0.98),0.025+0.42*f);}'});
+  const outline=object(root,new THREE.SphereGeometry(radius+.01,72,48),fresnel,...center.toArray());outline.renderOrder=8;outline.castShadow=false;
+  cylinder(root,.56,.78,.16,brass,0,2.56,0,56);sphere(root,.23,brass,0,2.80,0);
+  const band=ring(root,1.85,.045,brass,0,.72,0);band.rotation.x=Math.PI/2;band.renderOrder=5;
+  const axis=cylinder(root,.05,.05,3.56,brass,0,.70,.01,20);axis.castShadow=false;
+  // Sculpted mixer paddle arms inside the drum
+  const paddle=new THREE.Group();paddle.position.copy(center);root.add(paddle);
+  for(let k=0;k<4;k++){const arm=cylinder(paddle,.032,.032,1.65,brass,0,-.82,0,12);arm.rotation.z=k*Math.PI/2+Math.PI/4;arm.position.set(Math.cos(k*Math.PI/2)*.42,-.65,Math.sin(k*Math.PI/2)*.42);}
+  // Curved clear chute + brass mouth ring
   const chutePoints=[new THREE.Vector3(.54,-1.20,1.08),new THREE.Vector3(.97,-1.55,1.49),new THREE.Vector3(1.46,-1.92,1.99),new THREE.Vector3(1.87,-2.16,2.30)];
-  const path=new THREE.CatmullRomCurve3(chutePoints);const chute=object(root,new THREE.TubeGeometry(path,40,.41,32,false),physical('glass',{opacity:.22}),0,0,0);chute.renderOrder=7;chute.castShadow=false;
-  const mouth=ring(root,.40,.045,silver,1.87,-2.16,2.30);mouth.rotation.y=.75;mouth.rotation.x=-.24;
-  const knob=action(new THREE.Group(),'primary');knob.position.set(1.54,-1.52,.74);root.add(knob);box(knob,.76,.13,.13,silver,.38,0,0,.05);box(knob,.13,.58,.13,silver,.75,-.24,.01,.05);sphere(knob,.185,silver,.75,-.52,.01);
-  const colors=['#284cf0','#d7f121','#f86b4b','#4165ed','#defa4c','#f06950'];
-  const resultBalls=data.numbers.map((num,i)=>numberedBall(root,num,colors[i],.39));
-  const fillers=Array.from({length:6},(_,i)=>numberedBall(root,((i*13+6)%45)+1,colors[i%colors.length],.34));
+  const path=new THREE.CatmullRomCurve3(chutePoints);const chute=object(root,new THREE.TubeGeometry(path,44,.42,32,false),physical('glass',{opacity:.26}),0,0,0);chute.renderOrder=7;chute.castShadow=false;
+  const mouth=ring(root,.42,.05,brass,1.87,-2.16,2.30);mouth.rotation.y=.75;mouth.rotation.x=-.24;
+  // Sculpted brass crank handle
+  const knob=action(new THREE.Group(),'primary');knob.position.set(1.56,-1.52,.74);root.add(knob);box(knob,.82,.15,.15,brass,.40,0,0,.06);box(knob,.14,.62,.14,brass,.78,-.26,.01,.06);sphere(knob,.21,navy,.78,-.56,.01);
+  // Real Lotto 6/45 colored balls: 6 winning + 14 lively swirling filler balls
+  const resultBalls=data.numbers.map(num=>numberedBall(root,num,lottoBallColor(num),.39));
+  const fillerNums=[3,7,11,14,18,22,25,29,31,34,38,41,43,45];
+  const fillers=fillerNums.map(n=>numberedBall(root,n,lottoBallColor(n),.32));
   const all=[...resultBalls,...fillers];
-  const tray=box(root,5.46,.19,.89,white,0,-2.33,2.67,.16);tray.visible=false;
-  const restingPositions=[[-.88,-.20,.45],[-.13,-.47,.55],[.61,-.36,.54],[1.02,.16,.21],[-.79,.48,.46],[.05,.36,.72],[.63,.49,-.15],[-.42,-.16,-.44],[.43,-.25,-.38],[-1.06,.25,-.12],[.02,.86,.07],[.83,.76,-.12]];
-  function resting(ball,i){ball.position.set(...restingPositions[i]);ball.rotation.set(0,0,Math.sin(i*2.8)*.13);}
+  const tray=box(root,5.56,.22,.96,navy,0,-2.34,2.67,.18);tray.visible=false;
+  const restingPositions=all.map((_,i)=>{const layer=Math.floor(i/6),idx=i%6,ang=idx*1.05+layer*.55,rr=layer===0?1.08:layer===1?.86:.52;return [Math.cos(ang)*rr,-.42+layer*.56,Math.sin(ang)*rr*.78];});
+  function resting(ball,i){ball.position.set(...restingPositions[i]);ball.rotation.set(0,Math.sin(i*1.7)*.4,Math.cos(i*2.1)*.18);}
   all.forEach(resting);let progress=-1;
-  function spin(ball,i,t){const a=i*2.399+t*8.7;const b=i*.91+t*6.1;const r=1.25+.15*Math.sin(b);ball.position.set(Math.cos(a)*r,center.y+Math.sin(b)*1.12,Math.sin(a)*r*.79);ball.rotation.z=t*7+i;ball.rotation.y=Math.sin(a)*.65;}
-  return {bounds:[7.1,6.7],target:[0,-.10,.48],floor:-2.46,direction:[.19,.24,1],duration:4.6,revealZoom:1.07,
-    animate(p,seconds){knob.rotation.x=seconds*8;const t=seconds;tray.visible=p>.20;fillers.forEach((ball,i)=>{spin(ball,i+6,t);if(p>.93)ball.position.lerp(new THREE.Vector3((i%5-2)*.55,-.51+Math.floor(i/5)*.5,.12+Math.sin(i)*.37),part(p,.93,1));});
-      resultBalls.forEach((ball,i)=>{const start=.18+i*.108,end=start+.105;if(p<start)spin(ball,i,t);else{const q=part(p,start,end);const exit=new THREE.Vector3(.54,-1.20,1.08);const final=new THREE.Vector3((i-2.5)*.79,-1.96,2.67);if(q<.60)ball.position.copy(new THREE.Vector3(Math.sin(i*2.2)*.6,-.05,.30)).lerp(path.getPoint(q/.60),q/.60);else ball.position.copy(path.getPoint(1)).lerp(final,(q-.60)/.40);ball.rotation.set(0,(1-q)*2,(1-q)*Math.PI*2);}});
+  function spin(ball,i,t){const a=i*2.399+t*9.2;const b=i*.89+t*6.4;const r=1.18+.22*Math.sin(b);ball.position.set(Math.cos(a)*r,center.y+Math.sin(b)*1.16,Math.sin(a)*r*.79);ball.rotation.x=t*5.4+i;ball.rotation.z=t*7.2+i;ball.rotation.y=Math.sin(a)*.8;}
+  return {bounds:[7.2,6.8],target:[0,-.08,.48],floor:-2.46,direction:[.19,.24,1],duration:4.6,revealZoom:1.07,
+    animate(p,seconds){knob.rotation.x=seconds*8.5;paddle.rotation.y=seconds*6.2;const t=seconds;tray.visible=p>.20;
+      fillers.forEach((ball,i)=>{spin(ball,i+6,t);if(p>.93)ball.position.lerp(new THREE.Vector3(...restingPositions[i+6]),part(p,.93,1));});
+      resultBalls.forEach((ball,i)=>{const start=.18+i*.108,end=start+.105;if(p<start)spin(ball,i,t);else{const q=part(p,start,end);const final=new THREE.Vector3((i-2.5)*.80,-1.94,2.67);if(q<.60)ball.position.copy(new THREE.Vector3(Math.sin(i*2.2)*.6,-.05,.30)).lerp(path.getPoint(q/.60),q/.60);else ball.position.copy(path.getPoint(1)).lerp(final,(q-.60)/.40);ball.rotation.set(0,(1-q)*1.6,(1-q)*Math.PI*2);}});
       const count=resultBalls.filter((_,i)=>p>=.18+i*.108+.105).length;if(count!==progress){progress=count;onProgress?.(count);}},
-    reset(){all.forEach(resting);tray.visible=false;progress=-1;knob.rotation.set(0,0,0);onProgress?.(0);}
+    reset(){all.forEach(resting);tray.visible=false;paddle.rotation.set(0,0,0);progress=-1;knob.rotation.set(0,0,0);onProgress?.(0);}
   };
 }
 
