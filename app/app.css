@@ -1237,3 +1237,28 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 .fr-ready-bar{height:10px;border-radius:99px;background:#e4e7f2;overflow:hidden}
 .fr-ready-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c8f832,#243ed3);transition:width .4s}
 .fr-ready-note{margin:0;font-size:12.5px;color:#4f5368}
+
+/* PR #18: Lotto Lab statistical combinations + new illustration */
+.lotto-lab{margin:20px 0;display:grid;gap:12px;background:linear-gradient(155deg,#ffffff 0%,#f7f9ff 100%);border:1.5px solid #dfe3f2}
+.ll-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ll-kicker{display:block;font:900 11px/1.2 Arial,var(--font);letter-spacing:.1em;color:#243ed3;margin-bottom:4px}
+.ll-head h2{margin:0;font-size:20px;font-weight:950;letter-spacing:-.04em;color:#141953}
+.ll-history{font-size:12.5px;font-weight:850;color:#243ed3;text-decoration:none;white-space:nowrap;padding:6px 10px;border-radius:99px;border:1px solid #cfd6f2;background:#fff}
+.ll-note{margin:0;font-size:12.5px;line-height:1.5;color:#525668;background:#f4f5f0;padding:10px 12px;border-radius:12px}
+.ll-modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px}
+.ll-mode{border:1.5px solid #dcdcd5;background:#fff;border-radius:12px;padding:9px 8px;text-align:left;cursor:pointer;display:grid;gap:2px}
+.ll-mode b{font-size:13px;color:#141953}
+.ll-mode small{font-size:11px;color:#626575;line-height:1.3}
+.ll-mode.on{background:#eef3ff;border-color:#243ed3}
+.ll-out{min-height:66px;border-radius:14px;background:#fafaf6;border:1px dashed #d3d2ca;display:grid;place-items:center;padding:12px;gap:6px}
+.ll-empty{font-size:13px;color:#787a85}
+.ll-balls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ll-ball{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:900 17px/1 Arial,sans-serif;color:#111;box-shadow:inset 0 -3px 0 #0002}
+.ll-ball.b1{background:#fbc400}
+.ll-ball.b2{background:#69c8f2;color:#0b2435}
+.ll-ball.b3{background:#ff7272;color:#fff}
+.ll-ball.b4{background:#b0d840}
+.ll-ball.b5{background:#d0d3dc}
+.ll-meta{margin:0;font-size:12.5px;color:#4a4d5c}
+.ll-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ll-actions .primary-button,.ll-actions .secondary-button{margin:0;flex:1;min-width:160px;justify-content:center;text-align:center}

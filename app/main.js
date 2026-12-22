@@ -16,6 +16,7 @@ import * as RT from './routine.js';
 import * as SH from './shop.js';
 import * as LV from './love.js';
 import * as RP from './report.js';
+import { bindLottoLab } from './lotto-lab.js';
 import { startSpread, drawCards } from './spread.js';
 import { preparePhoto } from './photo.js';
 import { allowed } from './plans.js';
