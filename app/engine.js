@@ -9,7 +9,7 @@ export const ELEMENTS = ['wood', 'fire', 'earth', 'metal', 'water'];
 export const ELEMENT_COLOR = { wood: '#4fae5b', fire: '#f45f53', earth: '#e3b23c', metal: '#a9adbd', water: '#243ed3' };
 export const RITUAL_ELEMENT = { draw: 'fire', cookie: 'earth', tarot: 'water', frequency: 'metal', numbers: 'wood' };
 export const STEMS = [...'甲乙丙丁戊己庚辛壬癸'], BRANCHES = [...'子丑寅卯辰巳午未申酉戌亥'];
-const BRANCH_EL = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4];
+export const BRANCH_EL = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4]; // element index of each branch (子丑寅…亥)
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mod = (a, n) => ((a % n) + n) % n, rad = Math.PI / 180;
 export function hash(text) { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return h >>> 0; }

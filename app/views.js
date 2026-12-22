@@ -2,14 +2,15 @@
 import { t, L, lang, LANGS, fmtDate, typeName, typeFull, named, coded } from './i18n.js';
 import { entries, keptDays, state, today, reading, isDone, playedDays, metTypes, streakNow } from './store.js';
 import { cloud, member } from './cloud.js';
-import { allowed } from './plans.js';
+import { allowed, REPORT_SKU } from './plans.js';
 import { homeCard } from './sky.js';
 import { card as careCard, log as careLog } from './care.js';
 import { homeCard as tableCard, logTables } from './table.js';
 import { homeCard as charmCard, logCharms } from './charm.js';
 import { guideCard, startBanner, myCards, workReport } from './flow.js';
 import { JOBS } from './work.js';
-import { RELS, TYPES, TYPE_IDS, TYPE_COLOR, AXES, ELEMENTS, ELEMENT_COLOR, RITUAL_ELEMENT, ROMAN, scoreCheck, letters, nuance, STEMS, BRANCHES, scoreQuiz, averageAxes, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, yearFlow, chemistry, moonPhase, addDays } from './engine.js';
+import { RELS, TYPES, TYPE_IDS, TYPE_COLOR, AXES, ELEMENTS, ELEMENT_COLOR, RITUAL_ELEMENT, ROMAN, scoreCheck, letters, nuance, STEMS, BRANCHES, scoreQuiz, averageAxes, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, yearFlow, chemistry, moonPhase, addDays, rng, BRANCH_EL } from './engine.js';
+import { reportFacts, entitled, fullState, reportOrder } from './report.js';
 import { rarityInfo, TIERS } from './types64.js';
 import { card as routineCard } from './routine.js';
 
@@ -31,8 +32,8 @@ function rarityEntry() {
 }
 export const RITUALS = ['draw', 'frequency', 'cookie', 'tarot', 'numbers'];
 const ASSET = { draw: 'printer', frequency: 'radio', cookie: 'cookie', tarot: 'tarot', numbers: 'numbers' };
-export const REPORTS = { saju: 'sajuTitle', job: 'jobTitle', compat: 'compatTitle', year: 'yearTitle', palm: 'palmTitle', face: 'faceTitle', dream: 'dreamTitle' };
-const THUMB = { saju: 'report-saju', job: 'printer', compat: 'friends', year: 'report-tojeong', palm: 'report-palm', face: 'report-face', dream: 'envelope' };
+export const REPORTS = { saju: 'sajuTitle', job: 'jobTitle', compat: 'compatTitle', year: 'yearTitle', palm: 'palmTitle', face: 'faceTitle', dream: 'dreamTitle', full: 'frTitle' };
+const THUMB = { saju: 'report-saju', job: 'printer', compat: 'friends', year: 'report-tojeong', palm: 'report-palm', face: 'report-face', dream: 'envelope', full: 'report-saju' };
 
 // ---------------------------------------------------------------- shared pieces
 export const cookieText = d => L.cookies[d.cookie % L.cookies.length];
@@ -191,6 +192,7 @@ export function me() {
   return `<section class="subpage"><h1 class="subpage-title">${t('meTitle')}</h1><p class="subpage-lead">${t('meLead')}</p>
     ${p.type ? typeCard(p.type, `<div class="button-row">${btn(t('shareFriend'), 'share-type', 'primary-button small-button')}<button class="secondary-button small-button" data-route="${state.tests.check ? 'quiz/result' : 'quiz'}">${state.tests.check ? t('seeAgain') : t('quizAgain')}</button></div>`, p.axes) : `<div class="start-card">${identity()}<div class="button-row"><button class="primary-button" data-route="quiz">${t('quizCta')} ${arrow}</button><button class="secondary-button" data-action="profile">${t('profileTitle')}</button></div></div>`}
     ${rarityEntry()}
+    ${fullReportCard()}
     <section class="report-section"><h2>${t('checkTitle')}</h2><p class="muted">${t('checkLead')}</p>${checkCards()}</section>
     <div class="home-cards">${layers.length ? card(`${t('byMe')} · ${t('byFriends')} · ${t('todayMe')}`, axisBars(layers, 'big') + (peer ? '' : `<p class="muted">${t('answersNone')}</p><button class="secondary-button small-button" data-route="friends">${t('inviteCta')}</button>`)) : ''}
     ${card(t('testsTitle'), `<div class="list">${Object.entries(L.tests).map(([id, x]) => `<button type="button" data-route="test/${id}"><span>${x.title}</span><b>${state.tests[id] !== undefined ? x.r[state.tests[id]][0] : t('start')} ›</b></button>`).join('')}</div>`)}</div>
@@ -207,12 +209,13 @@ export { loginButton };
 export const authForm = join => `<h2 id="dialogTitle">${t(join ? 'signUpTitle' : 'logInTitle')}</h2><p>${t(join ? 'signUpLead' : 'logInLead')}</p>${join ? `<ul class="perks">${t('perks').map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${loginButton()}${join ? `<p class="fine-print">${t('signUpNote')} ${btn(t('privacy'), 'privacy', 'text-link')}</p>` : ''}<p class="auth-switch">${t(join ? 'haveAccount' : 'noAccount')} ${btn(t(join ? 'logIn' : 'signUp'), join ? 'signin' : 'signup', 'text-link')}</p>`;
 export function myPage(arch) {
   const p = state.profile, el = p.birth ? ELEMENTS[stemElement(pillars(p.birth, p.time, p.zone).day[0])] : '', made = cloud.user?.metadata?.creationTime, settings = `<section class="report-section"><h2>${t('settings')}</h2>${account(el)}</section>`;
-  if (!known()) return `<section class="subpage"><h1 class="subpage-title">${t('myPage')}</h1><div class="card my-guest"><h2>${t('myPageGuest')}</h2><ul class="perks">${t('perks').map(x => `<li>${x}</li>`).join('')}</ul><div class="button-row">${btn(t('signUp'), 'signup', 'primary-button')}${btn(t('logIn'), 'signin', 'secondary-button')}</div></div><div class="routine-slot" data-where="mypage">${routineCard()}</div>${keptDays('all').length ? archive(arch) : ''}${settings}</section>`;
+  if (!known()) return `<section class="subpage"><h1 class="subpage-title">${t('myPage')}</h1><div class="card my-guest"><h2>${t('myPageGuest')}</h2><ul class="perks">${t('perks').map(x => `<li>${x}</li>`).join('')}</ul><div class="button-row">${btn(t('signUp'), 'signup', 'primary-button')}${btn(t('logIn'), 'signin', 'secondary-button')}</div></div>${fullReportCard()}<div class="routine-slot" data-where="mypage">${routineCard()}</div>${keptDays('all').length ? archive(arch) : ''}${settings}</section>`;
   const stats = [[playedDays().length, 'statDays', 'records'], [streakNow(), 'statStreak', 'records'], [`${Object.keys(metTypes()).length}/16`, 'statTypes', 'me'], [`${Object.keys(state.badges).length}/${Object.keys(L.badges).length}`, 'statBadges', 'records'], [cloud.friends?.length ?? '–', 'statFriends', 'friends']];
   return `<section class="subpage"><h1 class="subpage-title">${t('myPage')}</h1>
     ${p.birth ? '' : `<div class="card my-welcome"><p><b>${t('newMember')}</b></p>${btn(`${t('fillProfile')} ${arrow}`, 'begin', 'primary-button small-button')}</div>`}
     <div class="card my-head">${avatar()}<div><h2>${who(myName())}</h2><p class="muted">${[cloud.user?.email, made && t('joinedOn', { date: fmtDate(new Date(made).toISOString().slice(0, 10), { year: 'numeric', month: 'long', day: 'numeric' }) })].filter(Boolean).map(esc).join('<br>')}</p></div>${p.type ? `<a class="my-type" href="#me"><strong>${p.type}</strong><span>${named(p.type)}</span></a>` : `<button class="secondary-button small-button" data-route="quiz">${t('quizCta')}</button>`}</div>
     <div class="my-stats">${stats.map(([n, k, r]) => `<a href="#${r}"><strong>${n}</strong><span>${t(k)}</span></a>`).join('')}</div>
+    ${fullReportCard()}
     <div class="routine-slot" data-where="mypage">${routineCard()}</div>
     <section class="report-section"><div class="row-head"><h2>${t('flCards')}</h2>${btn(t('flFix'), 'begin-again', 'text-link')}</div>${myCards()}</section>
     <div class="home-cards">${card(t('todayMe'), `${orbs(today())}${shownToday() ? `<div class="peer-head">${vibeImg(shownToday(), true)}<div><strong>${shownToday()}</strong><b>${named(shownToday())}</b></div></div>` : `<button class="primary-button small-button" data-route="draw">${t('drawBtn')} ${arrow}</button>`}`)}${card(t('insight'), insight())}</div>
@@ -314,6 +317,114 @@ function insight() {
 }
 
 // ---------------------------------------------------------------- reports
+/** One month of the twelve-month flow: the short line stays, and “더 보기” opens the full reading. */
+function yearMonthCard(p, y, m, now, curMonth) {
+  const D = L.yearDetail, rel = m.rel, v = m.variant, el = stemElement(m.pillar[0]), brEl = BRANCH_EL[m.pillar[1]];
+  const pillar = `${STEMS[m.pillar[0]]}${BRANCHES[m.pillar[1]]}`, lucky = String(1 + Math.floor(rng(`${p.birth}/${y}/${m.month}/lucky`)() * 45)).padStart(2, '0');
+  const flow = [D.season[m.month - 1], ...D.core[rel][v], D.link[m.link]].join(' '), dom = D.domains[rel][v];
+  return `<div class="month-card${y === now && m.month === curMonth ? ' now' : ''}" data-month="${m.month}">
+    <div class="month-head"><b>${t('monthN', { n: m.month })}</b><small>${pillar}</small></div>
+    <p>${L.year[rel][v]}</p>
+    <button type="button" class="month-more" data-action="year-more" data-month="${m.month}" aria-expanded="false" aria-controls="yearDetail-${m.month}" aria-label="${t('yearMoreAria', { n: m.month })}">${t('yearMore')} <span aria-hidden="true">▾</span></button>
+    <div class="month-detail" id="yearDetail-${m.month}" hidden>
+      <h4>${t('ydFlow')}</h4><p class="yd-flow">${flow}</p>
+      <h4>${t('ydGuide')}</h4>
+      <dl class="yd-domains"><div><dt>${t('ydWork')}</dt><dd>${dom[0]}</dd></div><div><dt>${t('ydLove')}</dt><dd>${dom[1]}</dd></div><div><dt>${t('ydMoney')}</dt><dd>${dom[2]}</dd></div><div><dt>${t('ydHealth')}</dt><dd>${dom[3]}</dd></div></dl>
+      <h4>${t('ydDo')}</h4><ol class="yd-actions">${D.actions[rel][v].map(a => `<li>${a}</li>`).join('')}</ol>
+      <h4>${t('ydCare')}</h4><p class="yd-care">${D.caution[rel][v]}</p>
+      <h4>${t('ydLucky')}</h4>
+      <div class="yd-lucky"><span><small>${t('ydKeyword')}</small><b>${D.keyword[rel][v]}</b></span><span><small>${t('ydColor')}</small><b><i class="yd-swatch" style="background:${ELEMENT_COLOR[ELEMENTS[el]]}" aria-hidden="true"></i>${L.flow.colors[el]}</b></span><span><small>${t('ydNumber')}</small><b class="yd-num">${lucky}</b></span></div>
+      <p class="yd-meta">${t('ydPillar', { pillar, god: D.gods[rel] })} · ${t('ydEl', { a: L.elements[ELEMENTS[el]], b: L.elements[ELEMENTS[brEl]] })} · ${t('ydColorLead', { el: L.elements[ELEMENTS[el]] })}</p>
+    </div>
+  </div>`;
+}
+
+// ---------------------------------------------------------------- the composite AI report (#report/full)
+const frPrice = () => t('frPrice', { price: REPORT_SKU.price.toLocaleString('en-US') });
+/** Card on #me and #mypage that opens the composite AI report. */
+export function fullReportCard() {
+  const ent = entitled();
+  return `<section class="card fr-entry"><p class="eyebrow">${t('frKicker')}</p><h2>${t('frTitle')}</h2><p>${t('fullLead')}</p>
+    <div class="fr-entry-row"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><b>${frPrice()}</b></div>
+    <a class="primary-button small-button" href="#report/full">${t('frEntryCta')} ${arrow}</a></section>`;
+}
+const frChip = (href, text, cls = 'miss') => `<a class="fr-chip ${cls}" href="#${href}">${text} ›</a>`;
+const frChapterTitle = key => t(['frCh1', 'frCh2', 'frCh3', 'frCh4', 'frCh5'][['core', 'year', 'signs', 'pattern', 'plan'].indexOf(key)] || 'frCh1');
+function frResultView(data) {
+  const r = data?.report;
+  if (!r) return `<section class="fr-result"><div class="card"><p class="ai-text">${esc(data?.text || '').replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p></div></section>`;
+  return `<section class="fr-result">
+    <div class="card fr-result-head"><p class="result-kicker">${t('frResultKicker', { date: fmtDate(today(), { year: 'numeric', month: 'long', day: 'numeric' }) })}</p>${r.title ? `<h2>${esc(r.title)}</h2>` : ''}${r.summary ? `<p class="fr-summary">${esc(r.summary)}</p>` : ''}</div>
+    ${r.sections.map(x => `<article class="card fr-section"><h3>${esc(x.heading || frChapterTitle(x.key))}</h3><p>${esc(x.body).replace(/\n+/g, '<br>')}</p></article>`).join('')}
+    ${r.actions?.length ? `<div class="card fr-actions"><h3>${t('frActionsTitle')}</h3><ol>${r.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ol></div>` : ''}
+    ${r.closing ? `<p class="fr-closing">${esc(r.closing)}</p>` : ''}
+    <p class="fine-print">${t('aiNote')}</p></section>`;
+}
+function fullReportBody() {
+  const f = reportFacts(), ent = entitled(), rs = fullState, price = frPrice();
+  const miss = (href, label) => frChip(href, label ?? `${t('frMissing')} · ${t('frGoMeasure')}`);
+  const row = (title, state, line, chips, need) => `<li class="fr-source ${state}"><div class="fr-source-head"><b>${title}</b><span class="fr-chips">${chips}</span></div>${line ? `<p>${line}</p>` : ''}${need ? `<p class="fr-need">${need}</p>` : ''}</li>`;
+  // --- what goes in: real saves only; anything missing leads straight to where it is measured
+  const countsText = f.has.saju ? f.saju.counts.map((n, i) => `${L.elements[ELEMENTS[i]]} ${n}`).join(' ') : '';
+  const sajuLine = f.has.saju ? `${t('dayMaster')} ${STEMS[f.saju.pillars.day[0]]} · ${L.elements[ELEMENTS[f.saju.el]]} · ${t('frCounts', { x: countsText })}` : '';
+  const yearLine = f.has.year ? `${t('monthN', { n: f.flow.cur.month })} · ${L.year[f.flow.cur.rel][f.flow.cur.variant]}` : '';
+  const typeLine = f.rar ? `${f.rar.code} · ${L.rarity.combos[f.sub][0]} · ${t('rankOf64', { n: f.rar.rank })}` : f.has.type ? `${f.type} · ${L.types[f.type][0]}` : '';
+  const photoLine = [f.has.palm ? t('frPalmLine', { title: esc(f.palm.title || t('palmTitle')) }) : '', f.has.face ? t('frFaceLine', { title: esc(f.face.title || t('faceTitle')) }) : ''].filter(Boolean).join(' · ');
+  const rc = f.recent, recentLine = f.has.recent ? t(rc.moodDays ? 'frRecentSummary' : 'frRecentNoMood', { days: rc.records, tarot: rc.tarot, avg: rc.moodAvg }) : '';
+  const sources = [
+    row(t('frSourceSaju'), f.has.saju ? 'ok' : 'miss', sajuLine, f.has.saju ? frChip('report/saju', t('frSee'), 'ok') : miss('start'), f.has.saju ? '' : t('frNeed_saju')),
+    row(t('frSourceYear'), f.has.year ? 'ok' : 'miss', yearLine, f.has.year ? frChip('report/year', t('frSee'), 'ok') : miss('start'), f.has.year ? '' : t('frNeed_year')),
+    row(t('frSourceType'), f.rar ? 'ok' : f.has.type ? 'part' : 'miss', typeLine, f.rar ? frChip('rarity', t('frSee'), 'ok') : f.has.type ? miss('rarity') : miss('quiz'), f.has.type && !f.rar ? `${t('frNeed_sub')}` : f.has.type ? '' : t('frNeed_type')),
+    row(t('frSourcePhoto'), f.has.photo ? (f.has.palm && f.has.face ? 'ok' : 'part') : 'miss', photoLine,
+      f.has.photo ? `${f.has.palm && f.has.face ? frChip('report/palm', t('frSee'), 'ok') : ''}${f.has.palm ? '' : miss('report/palm', `${t('palmTitle')} ›`)}${f.has.face ? '' : miss('report/face', `${t('faceTitle')} ›`)}` : `${miss('report/palm', `${t('palmTitle')} ›`)}${miss('report/face', `${t('faceTitle')} ›`)}`,
+      f.has.photo ? '' : t('frNeed_photo')),
+    row(t('frSourceRecent'), f.has.recent ? 'ok' : 'miss', recentLine, f.has.recent ? frChip('tarot', t('frSee'), 'ok') : miss('tarot'), f.has.recent ? '' : t('frNeed_recent')),
+  ].join('');
+  // --- chapter 1 free sample, built from the real data on this device
+  const hasSample = f.has.saju || f.has.type, sample = [];
+  if (!hasSample) sample.push(t('frSampleNoData'));
+  else {
+    if (f.has.saju) { const top = f.saju.counts.indexOf(Math.max(...f.saju.counts)), lack = f.saju.counts.indexOf(Math.min(...f.saju.counts));
+      sample.push(t('frSampleSaju', { el: L.elements[ELEMENTS[f.saju.el]], stem: L.flow.stems[f.saju.pillars.day[0]][0], top: L.elements[ELEMENTS[top]], lack: L.elements[ELEMENTS[lack]], tip: L.elementTip[ELEMENTS[lack]] })); }
+    else sample.push(t('frSampleNoSaju'));
+    if (f.rar) sample.push(t('frSampleType', { code: f.rar.code, combo: L.rarity.combos[f.sub][0], rank: f.rar.rank, line: L.types[f.type][1] }));
+    else if (f.has.type) sample.push(t('frSampleType16', { type: f.type, name: L.types[f.type][0] }));
+    else sample.push(t('frSampleNoType'));
+  }
+  // --- table of contents
+  const done = rs.status === 'done' && rs.data, have = new Set(done ? (rs.data.report?.sections || []).map(x => x.key) : []);
+  const chapters = [
+    ['core', 'frCh1', 'frCh1Desc', hasSample, 'start'], ['year', 'frCh2', 'frCh2Desc', f.has.year, 'start'], ['signs', 'frCh3', 'frCh3Desc', f.has.photo, 'report/palm'], ['pattern', 'frCh4', 'frCh4Desc', f.has.recent, 'tarot'], ['plan', 'frCh5', 'frCh5Desc', true, '']];
+  const toc = chapters.map(([key, title, desc, ready, href], i) => `<li class="fr-toc-row ${done && have.has(key) ? 'open' : ready ? '' : 'empty'}"><span class="fr-toc-n">${i + 1}</span><div><b>${t(title)}</b><p>${t(desc)}</p></div>${done ? (have.has(key) ? '<em class="fr-toc-state open">✓</em>' : ready ? '<em class="fr-toc-state">·</em>' : `<a class="fr-chip miss" href="#${href}">${t('frGoMeasure')} ›</a>`) : ready ? '<em class="fr-toc-state">🔒</em>' : `<a class="fr-chip miss" href="#${href}">${t('frGoMeasure')} ›</a>`}</li>`).join('');
+  // --- call to action: unlocked account, beta purchase sheet, or a nudge to measure first
+  let cta = '';
+  if (ent) {
+    if (done) cta = `<div class="button-row">${btn(t('frReasonTried'), 'ai-full', 'secondary-button small-button', rs.status === 'loading' ? 'disabled' : '')}</div>`;
+    else cta = btn(rs.status === 'loading' ? t('frCtaWait') : `${t('frCtaAi')}`, 'ai-full', 'primary-button', rs.status === 'loading' ? 'disabled aria-busy="true"' : '');
+  } else if (hasSample || f.has.photo || f.has.recent) {
+    cta = btn(t('frCtaBuy', { price }), 'report-buy', 'primary-button') + `<p class="fine-print">${t('frBuyBetaNote')}</p>` + (reportOrder() ? `<p class="muted fr-order-hint">✓ ${t('frOrderHint')}</p>` : '');
+  } else cta = `<p class="muted">${t('frEmpty')}</p>`;
+  const err = rs.error === 'pass' ? t('frIssueLocked') : t('frIssueFail');
+  return `<div class="fr-page">
+    <div class="fr-bar"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><b class="fr-price">${price}</b></div>
+    <section class="report-section fr-sources"><h2>${t('frSourcesTitle')}</h2><p class="muted">${t('frSourcesLead')}</p><ul class="fr-source-list">${sources}</ul></section>
+    ${done ? frResultView(rs.data) : `<section class="report-section"><h2>${t('frPreviewLabel')}</h2><div class="card fr-sample">${sample.map(x => `<p>${x}</p>`).join('')}</div></section>`}
+    <section class="report-section"><h2>${t('frToc')}</h2><ol class="fr-toc">${toc}</ol>${done ? '' : `<p class="muted fr-locked-note">${t('frLockedNote')}</p>`}</section>
+    <div class="fr-cta">${cta}${rs.status === 'loading' ? `<p class="fr-status" role="status">${t('frCtaWait')}</p>` : ''}${rs.status === 'error' ? `<p class="photo-error" role="alert">${esc(err)}</p>` : ''}${!member() && cloud.on ? `<div class="save-hint"><p>${t('frNeedLogin')}</p>${loginButton()}</div>` : ''}</div>
+  </div>`;
+}
+/** The beta payment sheet: what the report holds, the price, the payment-opening notice and the local reservation. */
+export function reportBox() {
+  const price = frPrice();
+  return `<h2 id="dialogTitle">${t('frSheetTitle')}</h2>
+  <div class="fr-sheet">
+    <p class="muted fr-sheet-lead">${t('frSheetLead')}</p>
+    <div class="shop-summary"><div class="shop-summary-head"><span class="shop-badge">${t('frBadgeBeta')}</span><b>${t('frTitle')}</b><strong class="shop-price-big">${price}</strong></div><ul class="perks">${t('frSheetIncluded').map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="shop-prep" role="note"><b>${t('frSheetPrep')}</b><p>${t('frSheetPrepDesc')}</p></div>
+    <div class="button-row shop-actions">${btn(t('frSheetReserve'), 'report-reserve', 'primary-button small-button')}${btn(t('close'), 'close', 'secondary-button small-button')}</div>
+  </div>`;
+}
+
 const needBirth = () => `<p>${t('sajuNeed')}</p>${btn(t('addBirth'), 'begin')}`;
 const typeSelect = (name, v) => `<select name="${name}">${['', ...TYPE_IDS].map(k => `<option value="${k}" ${k === v ? 'selected' : ''}>${k ? typeFull(k) : t('unset')}</option>`).join('')}</select>`;
 // ---------------------------------------------------------------- palm & face photo readings
@@ -367,9 +478,10 @@ export function report(id, s) {
   if (id === 'saju') { if (!p.birth) body = needBirth(); else { const x = pillars(p.birth, p.time, p.zone), el = stemElement(x.day[0]), counts = elementCounts(x), sum = counts.reduce((a, b) => a + b, 0);
     body = `<div class="pillars">${['hour', 'day', 'month', 'year'].map((k, i) => `<div class="${k === 'day' ? 'me' : ''}"><small>${t('pillarNames')[i]}</small>${x[k] ? `<b>${STEMS[x[k][0]]}</b><b>${BRANCHES[x[k][1]]}</b>` : `<b class="q">?</b><span>${t('unknownTime')}</span>`}</div>`).join('')}</div><p><b>${t('dayMaster')} ${STEMS[x.day[0]]}</b> · ${L.elements[ELEMENTS[el]]}</p><h3 class="mini">${t('myElements')}</h3>${energyBars(counts.map(n => Math.round(n / sum * 100)))}<p>${t('natalTop', { x: L.elements[ELEMENTS[counts.indexOf(Math.max(...counts))]] })} ${t('natalLack', { x: L.elements[ELEMENTS[counts.indexOf(Math.min(...counts))]] })} <b>${L.elementTip[ELEMENTS[counts.indexOf(Math.min(...counts))]]}</b></p><p class="fine-print">${t('sajuBasis')}</p>`; } }
   if (id === 'job') body = workReport();
-  if (id === 'year') { const now = +today().slice(0, 4), y = s.year || now; body = !p.birth ? needBirth() : `<label class="field">${t('year')}<select id="yearSelect">${[now - 1, now, now + 1].map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></label><div class="months">${yearFlow(p, y).map(m => `<div class="${y === now && m.month === +today().slice(5, 7) ? 'now' : ''}"><b>${t('monthN', { n: m.month })}</b><small>${STEMS[m.pillar[0]]}${BRANCHES[m.pillar[1]]}</small><p>${L.year[m.rel][m.variant]}</p></div>`).join('')}</div><p class="fine-print">${t('sajuBasis')}</p>`; }
+  if (id === 'year') { const now = +today().slice(0, 4), y = s.year || now; body = !p.birth ? needBirth() : `<label class="field">${t('year')}<select id="yearSelect">${[now - 1, now, now + 1].map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></label><div class="months">${yearFlow(p, y).map(m => yearMonthCard(p, y, m, now, +today().slice(5, 7))).join('')}</div><p class="fine-print">${t('sajuBasis')}</p>`; }
   if (id === 'compat') body = `<form id="compatForm"><div class="form-grid"><label>${t('me')}${typeSelect('mine', p.type)}</label><label>${t('theirType')}${typeSelect('other', s.other || '')}</label><label>${t('theirBirth')}<input type="date" name="birth" min="1900-01-01" max="${today()}" value="${esc(s.birth || '')}"></label></div><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('compatNote')}</p><div id="compatResult">${s.html || ''}</div>`;
   if (id === 'palm' || id === 'face') body = photoReport(id, s);
+  if (id === 'full') body = fullReportBody();
   if (id === 'dream') { const hit = s.hits || []; body = `<form id="dreamForm"><label class="field">${t('dreamLead')}<textarea name="text" maxlength="400" placeholder="${t('dreamPh')}">${esc(s.text || '')}</textarea></label><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('dreamKeep')}</p><h3 class="mini">${t('dreamPick')}</h3><div class="tags">${L.dreams.map(([n], i) => `<button type="button" data-dream="${i}" aria-pressed="${hit.includes(i)}">${n}</button>`).join('')}</div>${hit.map(i => `<div class="dream-hit"><b>${L.dreams[i][0]}</b><p>${L.dreams[i][2]}</p></div>`).join('')}${s.none ? `<p>${t('dreamNone')}</p>` : ''}${s.text ? `<p class="saved-line">✓ ${t('dreamSaved')} <a class="text-link" href="#mypage">${t('toArchive')} ›</a></p>` : ''}`; }
   const ai = s.ai !== false && member() && window.aiReady && (id === 'dream' ? s.text : id === 'saju' && p.birth);
   return `<article class="report-page"><nav class="breadcrumb"><a href="#me">${t('navMe')}</a><span>›</span><span>${t(REPORTS[id])}</span></nav><h1 class="subpage-title">${t(REPORTS[id])}</h1><p class="subpage-lead">${id === 'dream' ? '' : t(id + 'Lead')}</p><div class="report-content">${body}${ai ? `<div class="ai-box">${s.aiText ? `<p class="ai-text">${esc(s.aiText).replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p>` : btn(`✦ ${t('aiRead')}`, 'ai', 'primary-button', `data-kind="${id}"`)}</div>` : ''}</div><p class="fine-print">${t('funNote')}</p></article>`;
