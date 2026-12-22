@@ -305,7 +305,7 @@ export function me() {
 const known = () => member() || (!!state.uid && !cloud.settled); // signed in, or still checking a device that was
 const myName = () => state.profile.name || cloud.user?.displayName || '';
 const avatar = () => { const id = state.profile.type; return `<span class="avatar" ${id ? `style="background:${TYPE_COLOR[id]}"` : ''} aria-hidden="true">${id ? `<img src="${A}vibe/${id}-s.webp" alt="">` : esc((myName().trim()[0] || '☺').toUpperCase())}</span>`; };
-export const authBox = () => known() ? `<a class="my-chip" href="#mypage" aria-label="${t('myPage')}">${avatar()}<b>${t('myPage')}</b></a>` : cloud.on ? `${btn(t('logIn'), 'signin', 'auth-link')}${btn(t('signUp'), 'signup', 'auth-join')}` : '';
+export const authBox = () => known() ? `<a class="my-chip" href="#mypage" aria-label="${t('myPage')}">${avatar()}<b>${t('myPage')}</b></a>` : cloud.on ? `${btn(t('logIn'), 'signin', 'auth-link desk-only')}${btn(t('signUp'), 'signup', 'auth-join desk-only')}${btn('로그인 / 가입', 'signin', 'auth-join mob-auth-btn')}` : '';
 export { loginButton };
 export const authForm = join => `<h2 id="dialogTitle">${t(join ? 'signUpTitle' : 'logInTitle')}</h2><p>${t(join ? 'signUpLead' : 'logInLead')}</p>${join ? `<ul class="perks">${t('perks').map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${loginButton()}${join ? `<p class="fine-print">${t('signUpNote')} ${btn(t('privacy'), 'privacy', 'text-link')}</p>` : ''}<p class="auth-switch">${t(join ? 'haveAccount' : 'noAccount')} ${btn(t(join ? 'logIn' : 'signUp'), join ? 'signin' : 'signup', 'text-link')}</p>`;
 export function myPage(arch) {

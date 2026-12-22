@@ -1380,3 +1380,16 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
   .tc-traits{grid-template-columns:1fr}
   .tc-matches{grid-template-columns:1fr}
 }
+
+/* PR #28: Cleaner mobile header spacing + single 로그인 / 가입 button + mood legend fit */
+.mob-auth-btn{display:none!important}
+@media(max-width:680px){
+  .top-bar{gap:6px!important;padding:10px 12px!important}
+  .brand{gap:6px!important;font-size:17px!important;letter-spacing:-.04em!important;flex:0 1 auto!important;min-width:0!important}
+  .brand .brand-seal,.brand img{width:26px!important;height:26px!important}
+  .desk-only{display:none!important}
+  .mob-auth-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:12px!important;font-weight:900!important;padding:7px 11px!important;border-radius:99px!important;white-space:nowrap!important;line-height:1!important}
+  .lang-pick{margin-left:auto!important}
+  .mc-legend{gap:4px!important;flex-wrap:wrap!important;justify-content:center!important}
+  .mc-leg{font-size:11px!important;padding:3px 7px!important}
+}
