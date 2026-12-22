@@ -1421,46 +1421,52 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
   .masthead:has(.mob-auth-btn) .menu-toggle{display:none!important}
 }
 
-/* PR #31: Balanced mobile logo size (no hamburger gap) + sleek boutique hero CTA pill */
+/* PR #31 (kept): Balanced mobile logo size (no hamburger gap) */
 @media(max-width:680px){
   .masthead .wordmark{font-size:20.5px!important;gap:6px!important}
   .masthead .wordmark .wm-seal{width:28px!important;height:28px!important;flex:0 0 28px!important}
 }
-.hero-float-btn{
-  background:rgba(20,25,83,.94)!important;
-  color:#fff!important;
-  border:1.5px solid rgba(255,255,255,.35)!important;
-  border-radius:99px!important;
-  padding:11px 26px!important;
-  font-size:15px!important;
-  font-weight:900!important;
-  letter-spacing:-.01em!important;
-  box-shadow:0 10px 26px rgba(20,25,83,.28),0 2px 6px rgba(20,25,83,.16)!important;
-  backdrop-filter:blur(8px)!important;
-  -webkit-backdrop-filter:blur(8px)!important;
-  animation:none!important;
-  transition:transform .16s ease,background .16s ease,box-shadow .16s ease!important;
-}
-.hero-float-btn:hover{
-  background:#1c236e!important;
-  transform:translateX(-50%) translateY(-1px)!important;
-}
-.hero-float-btn:active{
-  transform:translateX(-50%) translateY(1px)!important;
-  box-shadow:0 4px 12px rgba(20,25,83,.22)!important;
-}
 
-/* PR #32: Place .hero-float-btn cleanly centered BELOW the hero artwork — zero awkward corner overlap */
-.hero-clean .hero-play-media{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important}
+/* PR #33: Restore original lime .hero-float-btn feel + fix .hero-play-media aspect-ratio overlap */
+.hero-clean{gap:10px!important}
+.hero-clean .hero-play-media{
+  aspect-ratio:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+  padding:6px 6px 8px!important;
+  overflow:visible!important;
+}
+.hero-clean .hero-play-img{
+  width:100%!important;
+  max-width:260px!important;
+  flex:0 0 auto!important;
+}
 .hero-clean .hero-float-btn,
 .hero-clean .hero-float-btn.on-machine{
   position:static!important;
   left:auto!important;
   bottom:auto!important;
   transform:none!important;
-  margin:4px auto 2px!important;
+  margin:0 auto!important;
   min-width:148px!important;
   justify-content:center!important;
+  background:var(--lime)!important;
+  color:#141953!important;
+  border:2px solid #141953!important;
+  border-radius:99px!important;
+  padding:11px 24px!important;
+  font-size:16px!important;
+  font-weight:950!important;
+  letter-spacing:-.02em!important;
+  box-shadow:0 6px 0 #141953,0 12px 24px #1419532e!important;
+  animation:heroPulse 2.4s ease-in-out infinite!important;
 }
-.hero-clean .hero-float-btn:hover{transform:translateY(-1px)!important}
-.hero-clean .hero-float-btn:active{transform:translateY(1px)!important}
+.hero-clean .hero-float-btn:hover{filter:brightness(1.03)!important;transform:none!important}
+.hero-clean .hero-float-btn:active{transform:translateY(3px)!important;box-shadow:0 2px 0 #141953,0 6px 12px #14195322!important}
+.hero-clean .hero-switch-min{margin-top:6px!important;position:relative!important;z-index:2!important}
+@media(prefers-reduced-motion:reduce){.hero-clean .hero-float-btn{animation:none!important}}
