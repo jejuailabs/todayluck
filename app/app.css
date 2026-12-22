@@ -1279,3 +1279,17 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 .el-orb-img{display:inline-block;width:34px;height:34px;border-radius:10px;object-fit:contain;background:#f7f6f1;border:1px solid #e2dfd5;padding:2px;vertical-align:middle}
 .el-orb-img.big{width:54px;height:54px;border-radius:15px}
 .el-orb-img.tiny{width:22px;height:22px;border-radius:6px;padding:1px}
+
+/* PR #22: Header T·L round seal logo + fix PC routine-bar wrapping/overflow */
+.wordmark{display:inline-flex!important;align-items:center!important;gap:7px!important;text-decoration:none!important}
+.wm-seal{width:28px;height:28px;border-radius:50%;object-fit:contain;flex-shrink:0;display:block}
+.modal-head .wm-seal{width:22px;height:22px}
+.routine-bar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 16px!important;overflow:hidden!important}
+.routine-bar .rb-head{flex:1 1 100%!important;width:100%!important;min-width:0!important}
+.routine-bar .rb-items{flex:0 1 auto!important;min-width:0!important;flex-wrap:wrap!important}
+.routine-bar .rb-meta,.routine-bar .rb-actions,.routine-bar .rb-side{flex:0 0 auto!important;margin-left:auto!important;display:flex!important;align-items:center!important;gap:8px!important}
+@media(min-width:860px){
+  .routine-bar{display:grid!important;grid-template-columns:minmax(220px,1fr) auto auto!important;align-items:center!important;gap:10px 20px!important}
+  .routine-bar .rb-head{width:100%!important}
+  .routine-bar .rb-items{justify-content:flex-start!important}
+}
