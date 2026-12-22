@@ -1,6 +1,16 @@
 // The charm workshop: [name, what it does, how to use it, small print]
 export default {
-  ui: { cmTitle: '부적 공방', cmLead: '오늘 무엇을 막고, 무엇을 부를까요? 고르면 바로 한 장 써드려요.', cmPick: '오늘의 추천', cmMake: '도장 쾅!', cmMaking: '기운을 모으는 중', cmDone: '부적이 완성됐어요', cmPower: '효능', cmUse: '사용법', cmSmall: '주의', cmToday: '오늘의 효험', cmFor: '{x} 전용', cmAnyone: '누구나 사용', cmSave: '배경화면으로 저장', cmGift: '친구에게 선물', cmAgain: '다른 부적', cmOwn: '나만의 부적', cmOwnLead: '막고 싶거나 부르고 싶은 것을 적어주세요.', cmOwnHint: '예: 늦잠 방지', cmOwnGo: '이걸로 만들기', cmOwnNeed: '부적 이름을 적어주세요.', cmGot: '친구가 부적을 보냈어요', cmOpen: '봉투 열기', cmBack: '나도 하나 만들기', cmShare: '너에게 부적을 보내. {x}!', cmOgDesc: '봉투를 열어 오늘의 부적을 받아보세요.', cmHome: '칼퇴 기원부부터 읽씹 방지부까지. 오늘 필요한 걸로 한 장.', cmGo: '부적 만들러 가기', cmMine: '오늘 만든 부적', cmTill: '유효기간: 오늘 자정까지', cmNote: '재미로 만드는 부적이에요. 효험은 믿는 만큼, 웃은 만큼.', cmKinds: ['일·공부', '사람', '마음', '돈·행운'] },
+  ui: { cmTitle: '부적 공방', cmLead: '오늘 무엇을 막고, 무엇을 부를까요? 고르면 바로 한 장 써드려요.', cmPick: '오늘의 추천', cmMake: '도장 쾅!', cmMaking: '기운을 모으는 중', cmDone: '부적이 완성됐어요', cmPower: '효능', cmUse: '사용법', cmSmall: '주의', cmToday: '오늘의 효험', cmFor: '{x} 전용', cmAnyone: '누구나 사용', cmSave: '배경화면으로 저장', cmGift: '친구에게 선물', cmAgain: '다른 부적', cmOwn: '나만의 부적', cmOwnLead: '막고 싶거나 부르고 싶은 것을 적어주세요.', cmOwnHint: '예: 늦잠 방지', cmOwnGo: '이걸로 만들기', cmOwnNeed: '부적 이름을 적어주세요.', cmGot: '친구가 부적을 보냈어요', cmOpen: '봉투 열기', cmBack: '나도 하나 만들기', cmShare: '너에게 부적을 보내. {x}!', cmOgDesc: '봉투를 열어 오늘의 부적을 받아보세요.', cmHome: '칼퇴 기원부부터 읽씹 방지부까지. 오늘 필요한 걸로 한 장.', cmGo: '부적 만들러 가기', cmMine: '오늘 만든 부적', cmTill: '유효기간: 오늘 자정까지', cmNote: '재미로 만드는 부적이에요. 효험은 믿는 만큼, 웃은 만큼.', cmKinds: ['일·공부', '사람', '마음', '돈·행운'],
+    cmEngrave: '이름 각인 (선택)', cmEngravePh: '예: 민지', cmForName: '{x} 전용', cmFrom: 'from {x}', aiEngraveHint: '이름을 넣으면 그 사람만을 위한 부적이 돼요.',
+    aiBadge: 'NEW · AI', aiTitle: 'AI 맞춤 부적 만들기', aiLead: '주제와 바라는 소원을 적으면 우리 부적 그림체로 세상에 하나뿐인 부적을 그려드려요. 이름을 각인하고 투데이럭 낙인을 찍어요.',
+    aiTopic: '주제', aiTopics: ['합격·시험', '재물·돈', '연애·인연', '건강·컨디션', '직장·커리어', '인간관계', '자유 주제'],
+    aiWish: '바라는 소원 (최대 100자)', aiWishPh: '예: 이번 시험 꼭 합격하게 해주세요', aiOwner: '부적 주인 이름', aiOwnerPh: '예: 민지', aiFrom: '보내는 분 이름 (선택)', aiFromPh: '예: 영수',
+    aiPalette: '종이 색', aiPalettes: ['노랑', '분홍', '하늘', '민트', '보라', '크림'], aiMake: 'AI 부적 만들기', aiMaking: 'AI가 부적 그림을 그리는 중…',
+    aiDone: 'AI 맞춤 부적이 완성됐어요', aiAgain: '다시 만들기', aiCheckout: '1,000원으로 이 부적 받기', aiCheckoutSoon: '베타 프리뷰 · 결제가 열리면 이 부적을 그대로 받을 수 있어요.',
+    aiPreviewTag: '프리뷰 · 샘플 그림', aiLiveTag: 'AI 그림 생성', aiPreviewNote: '지금은 베타 프리뷰예요. AI 그림 생성 키가 연결되기 전까지 주제에 맞는 기존 부적 그림으로 이름 각인·TL 낙인까지 완성된 모습을 먼저 보여드려요.',
+    aiBetaNote: '재미로 만드는 부적이에요. 이름은 이 기기에서만 부적 그림에 입혀요.', aiNeedWish: '바라는 소원을 적어주세요.', aiNeedOwner: '부적 주인 이름을 적어주세요.', aiNeedWishLen: '소원은 100자까지 적을 수 있어요.',
+    aiFail: 'AI 부적을 만들지 못했어요. 잠시 후 다시 시도해 주세요.', aiLimit: '오늘의 AI 부적 생성 횟수를 모두 썼어요. 내일 다시 만나요.', aiLoginNeed: 'AI 부적 그림 생성을 쓰려면 로그인이 필요해요.',
+    aiTopicTitles: ['합격 기원부', '재물 부름부', '인연 부름부', '건강 지킴부', '승승장구부', '화목 인연부', '내 뜻대로부'], shAiLinkLead: '주제와 소원을 적으면 우리 그림체로 AI 맞춤 부적을 그려드려요. 이름 각인 · TL 낙인까지.' },
   boost: ['나무 기운이 보태져 시작이 가벼워요.', '불 기운이 보태져 발동이 두 배로 빨라요.', '흙 기운이 보태져 쉽게 안 떨어져요.', '쇠 기운이 보태져 딱 잘라 막아줘요.', '물 기운이 보태져 스르륵 스며들어요.'],
   own: ['바라는 대로 되게 해요.', '마음속으로 이름을 세 번 불러요.', '웃으면 효험이 조금 더 세져요.'],
   items: {

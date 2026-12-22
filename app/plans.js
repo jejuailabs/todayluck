@@ -1,6 +1,7 @@
 // What is free and what needs a pass. To start charging, set paid: true here. The AI endpoint checks the same list.
 // A pass is the document passes/{uid} = { until: <milliseconds> }, written only by the future payment server: firestore.rules lets nobody else write it.
-// Digital fashion charms (shop): 500-won daily charm, 1,000-won personalised + gift package. No payment provider is connected yet,
+// Digital fashion charms (shop): 500-won daily charm, 1,000-won personalised + gift package (also the SKU behind the AI
+// custom charm's engraving · gift · TL seal output). No payment provider is connected yet,
 // so paid stays false and the shop runs as a preview; connect TossPayments / PortOne / KakaoPay through startCharmCheckout in shop.js.
 export const CHARM_SKUS = {
   charm500: { id: 'charm500', price: 500, currency: 'KRW', kind: 'daily', digital: true, paid: false },

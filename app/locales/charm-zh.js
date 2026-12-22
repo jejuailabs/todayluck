@@ -1,6 +1,16 @@
 // The charm workshop: [name, what it does, how to use it, small print]
 export default {
-  ui: { cmTitle: '灵符工坊', cmLead: '今天想挡住什么，又想招来什么？选一个，马上为你写一张。', cmPick: '今日推荐', cmMake: '盖章！', cmMaking: '正在聚气', cmDone: '灵符完成了', cmPower: '功效', cmUse: '用法', cmSmall: '注意', cmToday: '今日灵验度', cmFor: '属{x}专用', cmAnyone: '人人可用', cmSave: '存为壁纸', cmGift: '送给朋友', cmAgain: '换一张', cmOwn: '专属灵符', cmOwnLead: '写下想挡住或想招来的事。', cmOwnHint: '例：防赖床', cmOwnGo: '就做这张', cmOwnNeed: '请给灵符起个名字。', cmGot: '朋友送来一张灵符', cmOpen: '打开信封', cmBack: '我也做一张', cmShare: '送你一张灵符：{x}！', cmOgDesc: '打开信封，收下今天的灵符。', cmHome: '从准时下班到拒绝已读不回，今天需要哪张就做哪张。', cmGo: '去做灵符', cmMine: '今天做的灵符', cmTill: '有效期：今天24点前', cmNote: '灵符只为好玩。信多少、笑多少，就灵多少。', cmKinds: ['工作·学习', '人际', '心情', '财运·好运'] },
+  ui: { cmTitle: '灵符工坊', cmLead: '今天想挡住什么，又想招来什么？选一个，马上为你写一张。', cmPick: '今日推荐', cmMake: '盖章！', cmMaking: '正在聚气', cmDone: '灵符完成了', cmPower: '功效', cmUse: '用法', cmSmall: '注意', cmToday: '今日灵验度', cmFor: '属{x}专用', cmAnyone: '人人可用', cmSave: '存为壁纸', cmGift: '送给朋友', cmAgain: '换一张', cmOwn: '专属灵符', cmOwnLead: '写下想挡住或想招来的事。', cmOwnHint: '例：防赖床', cmOwnGo: '就做这张', cmOwnNeed: '请给灵符起个名字。', cmGot: '朋友送来一张灵符', cmOpen: '打开信封', cmBack: '我也做一张', cmShare: '送你一张灵符：{x}！', cmOgDesc: '打开信封，收下今天的灵符。', cmHome: '从准时下班到拒绝已读不回，今天需要哪张就做哪张。', cmGo: '去做灵符', cmMine: '今天做的灵符', cmTill: '有效期：今天24点前', cmNote: '灵符只为好玩。信多少、笑多少，就灵多少。', cmKinds: ['工作·学习', '人际', '心情', '财运·好运'],
+    cmEngrave: '姓名刻印（选填）', cmEngravePh: '例：小敏', cmForName: '{x}专用', cmFrom: '来自 {x}', aiEngraveHint: '写上名字，就成了只属于那个人的护身符。',
+    aiBadge: 'NEW · AI', aiTitle: 'AI定制护身符', aiLead: '写下主题和心愿，我们就会用护身符画风画一枚独一无二的护身符，刻上名字并盖上TODAYLUCK印章。',
+    aiTopic: '主题', aiTopics: ['考试·上岸', '财运·金钱', '恋爱·良缘', '健康·状态', '职场·事业', '人际关系', '自由主题'],
+    aiWish: '心愿（最多100字）', aiWishPh: '例：希望这次考试一定能通过', aiOwner: '护身符主人姓名', aiOwnerPh: '例：小敏', aiFrom: '赠送人姓名（选填）', aiFromPh: '例：勇洙',
+    aiPalette: '纸张颜色', aiPalettes: ['黄色', '粉色', '天蓝', '薄荷', '紫色', '奶油'], aiMake: '制作AI护身符', aiMaking: 'AI正在绘制护身符…',
+    aiDone: 'AI定制护身符完成了', aiAgain: '再做一个', aiCheckout: '以1,000韩元领取这枚护身符', aiCheckoutSoon: '测试预览 — 支付开放后就能直接领取这枚护身符。',
+    aiPreviewTag: '预览 · 示例图', aiLiveTag: 'AI插图', aiPreviewNote: '现在是测试预览。在接入AI绘图密钥之前，先用主题最匹配的现有护身符图，把姓名刻印和TL印章一起做好给您看。',
+    aiBetaNote: '护身符只为好玩。名字只在本设备上叠加到护身符图片里。', aiNeedWish: '请写下您的心愿。', aiNeedOwner: '请写下护身符主人的姓名。', aiNeedWishLen: '心愿最多可写100字。',
+    aiFail: '没能生成AI护身符，请稍后再试。', aiLimit: '今天的AI护身符生成次数已用完，明天再见。', aiLoginNeed: '生成AI护身符插图需要先登录。',
+    aiTopicTitles: ['金榜题名符', '招财进宝符', '良缘天成符', '健康平安符', '步步高升符', '和睦人缘符', '心想事成符'], shAiLinkLead: '写下主题和心愿，我们用护身符画风为您画一枚AI定制护身符。姓名刻印 · TL印章。' },
   boost: ['加了木气，开头更轻松。', '加了火气，见效快一倍。', '加了土气，不容易掉。', '加了金气，干脆利落地挡住。', '加了水气，悄悄渗进去。'],
   own: ['让事情如你所愿。', '在心里默念三遍它的名字。', '笑一笑，会更灵一点。'],
   items: {

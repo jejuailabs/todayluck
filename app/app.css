@@ -415,3 +415,59 @@
 .shop-checkout-lead{font-size:13px;margin:0!important}
 .shop-preview-actions{display:flex;justify-content:center;margin:10px 0 6px}
 .shop-preview-actions .secondary-button{width:auto;margin:0;flex:none}
+
+/* ---- AI custom charm, name engraving and TL seal */
+.charm-ai{border:1.5px solid #141953;border-radius:22px;padding:22px;background:linear-gradient(160deg,#fff8e1,#fff 46%,#f3f4ff);margin:0 0 20px}
+.charm-ai-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.charm-ai-head img{width:64px;height:64px;flex:none;filter:drop-shadow(0 4px 10px #d93a3033)}
+.charm-ai-head>div{min-width:0}
+.charm-ai-head h2{font-size:24px;font-weight:950;letter-spacing:-.04em;line-height:1.2;margin:3px 0 4px;margin-top:3px}
+.charm-ai-head p{margin:0!important;font-size:14px;line-height:1.55;color:#444}
+.charm-ai-badge{display:inline-block;background:#141953;color:#c8ff2e;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:900;letter-spacing:.04em}
+.charm-ai-form{display:grid;gap:14px}
+.charm-ai-form fieldset{border:0;padding:0;margin:0;min-width:0}
+.charm-ai-form legend{font-weight:850;font-size:14px;margin-bottom:8px;padding:0}
+.charm-ai-topics>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.charm-ai-topics label{position:relative;cursor:pointer;min-width:0}
+.charm-ai-topics input,.charm-ai-palettes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.charm-ai-topics span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1.5px solid #d9d9d2;border-radius:12px;background:#fff;padding:8px 4px;min-height:62px;font-size:12px;font-weight:800;line-height:1.25;text-align:center;word-break:keep-all}
+.charm-ai-topics i{font-style:normal;font-size:19px;line-height:1}
+.charm-ai-topics input:checked+span{border-color:#141953;background:#c8ff2e;box-shadow:0 0 0 2px #14195322}
+.charm-ai-topics input:focus-visible+span,.charm-ai-palettes input:focus-visible+span{outline:3px solid #243ed3;outline-offset:2px}
+.charm-ai-form .field textarea{min-height:72px;resize:vertical;padding-right:54px}
+.charm-ai-count{position:absolute;right:12px;bottom:9px;font-size:11px;font-weight:800;color:#6b6d7c;pointer-events:none;background:#fafaf9;padding:1px 4px;border-radius:6px}
+.charm-ai-form .field{position:relative}
+.charm-ai-palettes>div{display:flex;flex-wrap:wrap;gap:8px}
+.charm-ai-palettes label{position:relative;cursor:pointer}
+.charm-ai-palettes span{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d9d9d2;border-radius:99px;background:#fff;padding:5px 12px 5px 6px;font-size:13px;font-weight:800}
+.charm-ai-palettes span i{width:22px;height:22px;border-radius:50%;background:var(--p);border:2px solid #d93a30aa;display:block}
+.charm-ai-palettes input:checked+span{border-color:#141953;box-shadow:0 0 0 2px #14195322}
+.charm-ai-form .primary-button{margin-top:2px;margin-bottom:0}
+.charm-ai-form .fine-print{margin:0!important;text-align:left}
+.charm-ai-status{min-height:1.4em;font-weight:800;color:#a3231b;margin:10px 0 0!important}
+.charm-ai-result{border-top:1px dashed #d8d8d3;margin-top:14px;padding-top:14px}
+.charm-ai-done-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.charm-ai-done-head h3{margin:0;font-size:17px;font-weight:950}
+.charm-ai-tag{font-size:11px;font-weight:850;border-radius:99px;padding:3px 9px;background:#f0f0ec;color:#555}
+.charm-ai-tag.preview{background:#fff3cf;color:#8a5a00}
+.charm-ai-tag.live{background:#141953;color:#c8ff2e}
+.charm-ai-canvas-wrap{display:flex;justify-content:center}
+.charm-ai-canvas{width:100%;max-width:300px;height:auto;border-radius:18px;box-shadow:0 14px 34px #14195330;display:block}
+.charm-ai-note{font-size:13px;line-height:1.55;color:#555;margin:12px 0 0!important}
+.charm-ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.charm-ai-actions .primary-button,.charm-ai-actions .secondary-button{width:auto;margin:0;flex:1 1 auto;min-width:0}
+.charm-ai-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;background:linear-gradient(120deg,#fff8e1,#f5f6ff);margin:0 0 18px}
+.charm-ai-link:hover{border-color:#141953}
+.charm-ai-link img{width:46px;height:46px;flex:none}
+.charm-ai-link>span{display:grid;gap:1px;min-width:0;flex:1}
+.charm-ai-link small{font-size:11px;font-weight:900;color:#243ed3}
+.charm-ai-link b{font-size:16px;font-weight:950}
+.charm-ai-link>span>span{font-size:13px;color:#555;font-weight:650;line-height:1.45}
+.charm-ai-link em{font-style:normal;font-weight:900;color:#243ed3;font-size:22px}
+.charm-engrave{display:flex;gap:5px;margin:0 0 14px;padding:0}
+.charm-engrave small{font-size:12px;color:#5b5f86;font-weight:650;line-height:1.4}
+.charm-engrave input{max-width:280px;padding:9px 11px;font-size:15px}
+.shop-form label.req{color:#a3231b}
+.shop-form label.req b{color:#d93a30}
+@media(max-width:680px){.charm-ai{padding:16px;border-radius:18px}.charm-ai-topics>div{grid-template-columns:repeat(4,minmax(0,1fr))}.charm-ai-head{align-items:flex-start;gap:10px}.charm-ai-head img{width:46px;height:46px}.charm-ai-head h2{font-size:21px}}
+@media(max-width:360px){.charm-ai-topics>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
