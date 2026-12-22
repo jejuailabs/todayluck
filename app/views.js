@@ -20,6 +20,8 @@ const img = (src, alt = '', extra = '') => `<img src="${A}${src}.webp" alt="${es
 /** The picture of a birth animal (0 = rat) or a star sign (0 = Aries). */
 export const luckImg = (kind, i, small = true, extra = '') => img(`${kind}/${String(i).padStart(2, '0')}${small ? '-s' : ''}`, '', extra);
 export const vibeImg = (id, small, extra = '') => img(`vibe/${id}${small ? '-s' : ''}`, typeFull(id), extra);
+/** The five element sprites (wood, fire, earth, metal, water) as painted art. */
+export const elementImg = (el, small = false) => `<img class="el-art" src="${A}element/${ELEMENTS[el]}${small ? '-s' : ''}.webp" alt="" aria-hidden="true">`;
 const who = n => esc(n || t('someone'));
 const subOk = s => /^[AO][HC]$/.test(s || '');
 /** A line under the type's code when its 64-type detail traits are set: 'INFJ-A-C · 조용한 승부사 · 64유형 중 7위'. */
@@ -62,6 +64,8 @@ function identity() {
   return `<div class="identity-preview">${col(p.type ? 'me' : 'quiz', t('byMe'), p.type, 'portrait-me', t('byMe'))}${col('friends', t('byFriends'), peer?.type, 'portrait-friend', t('byFriends'))}${col('draw', t('todayMe'), td, 'envelope', t('todayMe'), 'class="envelope"')}</div>`;
 }
 export const MOOD = ['😣', '😶', '🙂', '😄', '🤩'];
+/** The colour each real mood step paints on the calendar: rough → great. */
+export const MOOD_COLOR = { 1: '#ef4444', 2: '#f97316', 3: '#eab308', 4: '#22c55e', 5: '#c8f832' };
 export const moodHint = m => m ? t('moodNotes')[m - 1] : t('notePh');
 export function moodCard(date = today()) { const d = state.days[date] || {}; return `<form class="mood-form" data-date="${date}"><div class="moods" role="group" aria-label="${t('moodQ')}">${t('moods').map((m, i) => `<button type="button" data-mood="${i + 1}" aria-pressed="${d.mood === i + 1}"><i aria-hidden="true">${MOOD[i]}</i>${m}</button>`).join('')}</div><div class="reply-box" aria-live="polite">${moodReply(date)}</div><label class="field"><span class="sr">${t('note')}</span><input name="note" maxlength="120" value="${esc(d.note)}" placeholder="${moodHint(date === today() && d.mood)}" autocomplete="off"></label></form>`; }
 /** What the app says back once a mood is picked: a line for it, the change since yesterday, the last seven days. */
@@ -71,6 +75,27 @@ export function moodReply(date) {
   return `<div class="reply mood-${m}"><p class="reply-line">${L.react.mood[m - 1][Math.floor(Date.parse(date) / 864e5) % 3]}</p>${was ? `<p class="reply-sub">${t(m > was ? 'moodUp' : m < was ? 'moodDown' : 'moodEven')}</p>` : ''}
     <div class="mood-week" role="img" aria-label="${t('moodWeek')}: ${week.map(d => state.days[d]?.mood ? t('moods')[state.days[d].mood - 1] : '-').join(', ')}">${week.map(d => { const x = state.days[d]?.mood; return `<span class="${d === date ? 'now' : ''}"><i style="bottom:${x ? (x - 1) * 8 : 0}px">${x ? MOOD[x - 1] : '<u></u>'}</i><b>${t('weekday')[new Date(d + 'T12:00:00Z').getUTCDay()]}</b></span>`; }).join('')}</div>
     ${m < 3 && todo.length ? `<p class="reply-links">${todo.map(k => `<a href="#${k}">${t(k === 'cookie' ? 'moodCookie' : 'moodTarot')} ›</a>`).join('')}</p>` : ''}</div>`;
+}
+/** The small bottom-sheet modal for one date: that day's fortune, the real mood and the reason in one line. */
+export function moodSheet(date) {
+  const x = state.days[date] || {}, d = reading(date), mood = x.mood ? +x.mood : 0, note = x.note || '', draw = x.done?.draw && x.mode ? x.mode : '', tarot = x.done?.tarot && L.tarot[x.tarot] ? x.tarot : null, q = x.q && L.questions[+x.q.slice(1).split(':')[0]];
+  const recorded = draw || tarot !== null || q || mood || note || x.done?.cookie || x.done?.numbers || x.done?.frequency || x.self;
+  const dow = t('weekday')[new Date(date + 'T12:00:00Z').getUTCDay()];
+  return `<h2 id="dialogTitle">${fmtDate(date, { year: 'numeric', month: 'long', day: 'numeric' })} (${dow})</h2>
+    <form id="moodSheetForm" class="mood-sheet" data-date="${date}">
+      <section class="ms-section"><h3 class="mini">${t('moodSheetFortune')}</h3>
+        <p class="ms-line"><small>${t('moodSheetLine')}</small><b>${L.rel[d.rel].t[d.variant]}</b></p>
+        ${draw ? `<div class="ms-item">${vibeImg(draw, true)}<p><b>${draw}</b> ${named(draw)}</p></div>` : ''}
+        ${tarot !== null ? `<div class="ms-item">${img(`tarot/${String(x.tarot).padStart(2, '0')}-s`, L.tarot[x.tarot][0])}<p><b>${L.tarot[x.tarot][0]}</b> · ${L.tarot[x.tarot][1]}</p></div>` : ''}
+        ${q ? `<p class="ms-q">${t('dailyQ')} · ${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>` : ''}
+        ${recorded ? '' : `<p class="muted ms-empty">${t('dayEmpty')}</p>`}
+      </section>
+      <section class="ms-section"><h3 class="mini">${t('moodSheetMood')}</h3>
+        <div class="mood-chips" role="group" aria-label="${t('moodQ')}">${t('moods').map((m, i) => `<button type="button" data-sheet-mood="${i + 1}" aria-pressed="${mood === i + 1}" style="--mood:${MOOD_COLOR[i + 1]}"><i aria-hidden="true">${MOOD[i]}</i><span>${m}</span></button>`).join('')}</div>
+      </section>
+      <label class="field ms-why"><span>${t('moodWhy')}</span><input name="why" maxlength="120" value="${esc(note)}" placeholder="${t('moodWhyPh')}" autocomplete="off" enterkeyhint="done"></label>
+      <button class="primary-button" type="submit">${t('save')}</button>
+    </form>`;
 }
 function questionCard() {
   const d = reading(), q = question(d), mine = state.days[d.date]?.q;
@@ -301,13 +326,18 @@ export const answerDone = (inv, type) => `<section class="subpage"><p class="res
 // ---------------------------------------------------------------- records
 export function records(view) {
   const [y, m] = view.month.split('-').map(Number), first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), len = new Date(Date.UTC(y, m, 0)).getUTCDate(), td = today(); let cells = '<i></i>'.repeat(first);
-  for (let i = 1; i <= len; i++) { const d = `${view.month}-${String(i).padStart(2, '0')}`, x = state.days[d], mode = x?.done?.draw ? x.mode : ''; cells += `<button type="button" data-day="${d}" class="${d === td ? 'now' : ''}" aria-pressed="${d === view.day}" ${d > td ? 'disabled' : ''}>${mode ? vibeImg(mode, true, 'loading="lazy"') : ''}<span>${i}</span>${x ? `<em>${RITUALS.map(k => x.done?.[k] ? `<i style="background:${ELEMENT_COLOR[RITUAL_ELEMENT[k]]}"></i>` : '').join('')}</em>` : ''}</button>`; }
+  for (let i = 1; i <= len; i++) {
+    const d = `${view.month}-${String(i).padStart(2, '0')}`, x = state.days[d], mode = x?.done?.draw ? x.mode : '', mood = x?.mood ? +x.mood : 0, memo = !!(x?.note || '').trim();
+    const cls = [d === td ? 'now' : '', mood ? 'has-mood' : '', memo ? 'has-memo' : ''].filter(Boolean).join(' ');
+    const label = `${fmtDate(d, { month: 'long', day: 'numeric', weekday: 'short' })}${mood ? ` · ${t('moods')[mood - 1]}` : ''}${memo ? ` · ${x.note}` : ''}`;
+    cells += `<button type="button" data-day="${d}" class="${cls}" ${mood ? `style="--mood:${MOOD_COLOR[mood]}"` : ''} aria-pressed="${d === view.day}" aria-label="${esc(label)}" ${d > td ? 'disabled' : ''}>${mode ? vibeImg(mode, true, 'loading="lazy"') : ''}<span>${i}</span>${mood ? '<i class="mood-dot" aria-hidden="true"></i>' : ''}${memo ? '<i class="memo-dot" aria-hidden="true"></i>' : ''}${x ? `<em>${RITUALS.map(k => x.done?.[k] ? `<i style="background:${ELEMENT_COLOR[RITUAL_ELEMENT[k]]}"></i>` : '').join('')}</em>` : ''}</button>`;
+  }
   const days = playedDays(), week = Array.from({ length: 7 }, (_, i) => addDays(td, i - 6));
-  return `<section class="subpage"><h1 class="subpage-title">${t('recordsTitle')}</h1><p class="subpage-lead">${t('recordsLead')} ${t('daysPlayed', { n: days.length })} · ${t('streakN', { n: streakNow() })}</p><div class="records-layout"><section class="calendar card"><header>${btn('‹', 'month-prev', 'icon-button', `aria-label="${t('calPrev')}"`)}<h2>${fmtDate(view.month + '-01', { year: 'numeric', month: 'long' })}</h2>${btn('›', 'month-next', 'icon-button', `aria-label="${t('calNext')}" ${view.month >= td.slice(0, 7) ? 'disabled' : ''}`)}</header><div class="cal-week">${t('weekday').map(w => `<span>${w}</span>`).join('')}</div><div class="cal">${cells}</div></section><section class="card">${dayDetail(view.day)}</section></div>
+  return `<section class="subpage"><h1 class="subpage-title">${t('recordsTitle')}</h1><p class="subpage-lead">${t('recordsLead')} ${t('daysPlayed', { n: days.length })} · ${t('streakN', { n: streakNow() })}</p><div class="records-layout"><section class="calendar card"><header>${btn('‹', 'month-prev', 'icon-button', `aria-label="${t('calPrev')}"`)}<h2>${fmtDate(view.month + '-01', { year: 'numeric', month: 'long' })}</h2>${btn('›', 'month-next', 'icon-button', `aria-label="${t('calNext')}" ${view.month >= td.slice(0, 7) ? 'disabled' : ''}`)}</header><ul class="mood-legend" aria-label="${t('moodLegend')}">${[1, 2, 3, 4, 5].map(n => `<li style="--mood:${MOOD_COLOR[n]}"><i aria-hidden="true"></i>${t('moodShort')[n - 1]}</li>`).join('')}</ul><div class="cal-week">${t('weekday').map(w => `<span>${w}</span>`).join('')}</div><div class="cal">${cells}</div></section><section class="card">${dayDetail(view.day)}</section></div>
     <div class="home-cards">${card(t('weekEnergy'), `<div class="week">${week.map(d => { const e = state.days[d]?.energy; return `<div><div class="stack" ${e ? `role="img" aria-label="${ELEMENTS.map((k, i) => `${L.elements[k]} ${e[i]}`).join(', ')}"` : ''}>${e ? ELEMENTS.map((k, i) => `<i style="flex:${e[i]};background:${ELEMENT_COLOR[k]}"></i>`).join('') : ''}</div><span>${t('weekday')[new Date(d + 'T12:00:00Z').getUTCDay()]}</span></div>`; }).join('')}</div><p class="legend">${ELEMENTS.map(k => `<span><i style="background:${ELEMENT_COLOR[k]}"></i>${L.elements[k]}</span>`).join('')}</p>`)}${card(t('insight'), insight())}</div>
     <section class="report-section"><h2>${t('badges')}</h2><div class="badges">${Object.entries(L.badges).map(([id, [n, x]]) => `<div class="${state.badges[id] ? 'on' : ''}"><i aria-hidden="true">${{ first: '✦', full: '✺', s3: '3', s7: '7', s30: '30', vibes8: '8', vibes16: '16', mood7: '♥', peer3: '◎', friend3: '∞' }[id]}</i><b>${n}</b><span>${x}</span></div>`).join('')}</div></section></section>`;
 }
-function dayDetail(d) { const x = state.days[d], q = x?.q && L.questions[+x.q.slice(1).split(':')[0]]; return `<h2 class="day-title">${fmtDate(d)}</h2>${x ? `${x.done?.draw && x.mode ? `<div class="peer-head">${vibeImg(x.mode, true)}<div><strong>${x.mode}</strong><b>${named(x.mode)}</b></div></div>` : ''}${orbs(d)}${x.done?.tarot ? `<p>${t('tarot')} · ${L.tarot[x.tarot][0]}</p>` : ''}${q ? `<p>${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>` : ''}` : `<p class="muted">${t('dayEmpty')}</p>`}<h3 class="mini">${t('moodQ')}</h3>${moodCard(d)}`; }
+function dayDetail(d) { const x = state.days[d], q = x?.q && L.questions[+x.q.slice(1).split(':')[0]]; return `<h2 class="day-title">${fmtDate(d)}</h2>${x ? `${x.done?.draw && x.mode ? `<div class="peer-head">${vibeImg(x.mode, true)}<div><strong>${x.mode}</strong><b>${named(x.mode)}</b></div></div>` : ''}${orbs(d)}${x.done?.tarot ? `<p>${t('tarot')} · ${L.tarot[x.tarot][0]}</p>` : ''}${q ? `<p>${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>` : ''}` : `<p class="muted">${t('dayEmpty')}</p>`}<div class="row-head"><h3 class="mini">${t('moodQ')}</h3><button type="button" class="text-link" data-day="${d}">${t('moodOpen')}</button></div>${moodCard(d)}`; }
 function insight() {
   const all = Object.values(state.days), moods = all.filter(x => x.mood), met = Object.entries(metTypes()).sort((a, b) => b[1] - a[1])[0], lines = []; if (met) lines.push(t('insightMode', { x: typeFull(met[0]) }));
   if (moods.length) lines.push(t('insightAvg', { n: (moods.slice(-14).reduce((s, x) => s + x.mood, 0) / Math.min(14, moods.length)).toFixed(1) }));
@@ -475,8 +505,16 @@ function photoReport(id, s) {
 }
 export function report(id, s) {
   const p = state.profile; let body = '';
-  if (id === 'saju') { if (!p.birth) body = needBirth(); else { const x = pillars(p.birth, p.time, p.zone), el = stemElement(x.day[0]), counts = elementCounts(x), sum = counts.reduce((a, b) => a + b, 0);
-    body = `<div class="pillars">${['hour', 'day', 'month', 'year'].map((k, i) => `<div class="${k === 'day' ? 'me' : ''}"><small>${t('pillarNames')[i]}</small>${x[k] ? `<b>${STEMS[x[k][0]]}</b><b>${BRANCHES[x[k][1]]}</b>` : `<b class="q">?</b><span>${t('unknownTime')}</span>`}</div>`).join('')}</div><p><b>${t('dayMaster')} ${STEMS[x.day[0]]}</b> · ${L.elements[ELEMENTS[el]]}</p><h3 class="mini">${t('myElements')}</h3>${energyBars(counts.map(n => Math.round(n / sum * 100)))}<p>${t('natalTop', { x: L.elements[ELEMENTS[counts.indexOf(Math.max(...counts))]] })} ${t('natalLack', { x: L.elements[ELEMENTS[counts.indexOf(Math.min(...counts))]] })} <b>${L.elementTip[ELEMENTS[counts.indexOf(Math.min(...counts))]]}</b></p><p class="fine-print">${t('sajuBasis')}</p>`; } }
+  if (id === 'saju') { if (!p.birth) body = needBirth(); else { const x = pillars(p.birth, p.time, p.zone), el = stemElement(x.day[0]), counts = elementCounts(x), sum = counts.reduce((a, b) => a + b, 0), top = counts.indexOf(Math.max(...counts)), lack = counts.indexOf(Math.min(...counts));
+    body = `<section class="saju-hero" style="--el:${ELEMENT_COLOR[ELEMENTS[el]]}">
+      <div class="el-frame saju-art">${elementImg(el)}</div>
+      <div class="saju-hero-copy"><small>${t('dayMaster')}</small><div class="saju-hero-name"><b>${STEMS[x.day[0]]}</b><span>${L.elements[ELEMENTS[el]]}</span></div><strong>${L.flow.stems[x.day[0]][0]}</strong><p>${L.flow.stems[x.day[0]][1]}</p></div>
+    </section>
+    <div class="pillars">${['hour', 'day', 'month', 'year'].map((k, i) => `<div class="${k === 'day' ? 'me' : ''}" ${k === 'day' ? `style="--el:${ELEMENT_COLOR[ELEMENTS[el]]}"` : ''}><small>${t('pillarNames')[i]}</small>${x[k] ? `<b>${STEMS[x[k][0]]}</b><b>${BRANCHES[x[k][1]]}</b>` : `<b class="q">?</b><span>${t('unknownTime')}</span>`}</div>`).join('')}</div>
+    <h3 class="mini">${t('myElements')}</h3>
+    <div class="el-board">${ELEMENTS.map((k, i) => { const pc = Math.round(counts[i] / sum * 100); return `<div class="el-tile${i === el ? ' me' : ''}${counts[i] ? '' : ' zero'}" style="--el:${ELEMENT_COLOR[k]}"><span class="el-thumb">${elementImg(i, true)}</span><b>${L.elements[k]}</b><em>${counts[i]}</em><div class="el-meter"><i style="width:${Math.max(4, pc)}%"></i></div><small>${pc}%</small>${i === el ? `<i class="el-me">${t('me')}</i>` : ''}</div>`; }).join('')}</div>
+    <p class="el-summary">${t('natalTop', { x: L.elements[ELEMENTS[top]] })} ${t('natalLack', { x: L.elements[ELEMENTS[lack]] })} <b>${L.elementTip[ELEMENTS[lack]]}</b></p>
+    <p class="fine-print">${t('sajuBasis')}</p>`; } }
   if (id === 'job') body = workReport();
   if (id === 'year') { const now = +today().slice(0, 4), y = s.year || now; body = !p.birth ? needBirth() : `<label class="field">${t('year')}<select id="yearSelect">${[now - 1, now, now + 1].map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></label><div class="months">${yearFlow(p, y).map(m => yearMonthCard(p, y, m, now, +today().slice(5, 7))).join('')}</div><p class="fine-print">${t('sajuBasis')}</p>`; }
   if (id === 'compat') body = `<form id="compatForm"><div class="form-grid"><label>${t('me')}${typeSelect('mine', p.type)}</label><label>${t('theirType')}${typeSelect('other', s.other || '')}</label><label>${t('theirBirth')}<input type="date" name="birth" min="1900-01-01" max="${today()}" value="${esc(s.birth || '')}"></label></div><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('compatNote')}</p><div id="compatResult">${s.html || ''}</div>`;
