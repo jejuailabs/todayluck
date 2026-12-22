@@ -139,16 +139,18 @@ export function rollHero() {
   return heroPick;
 }
 export function setHero(k) { if (HERO_ORDER.includes(k)) heroPick = k; }
+const HERO_ACT = { draw: '뽑기', tarot: '뒤집기', cookie: '깨기' };
+const HERO_TAB = { draw: '뽑기', tarot: '타로', cookie: '쿠키' };
 function heroPlay() {
   const k = HERO_ORDER.includes(heroPick) ? heroPick : rollHero(), h = HERO[k], machine = k === 'draw';
-  return `<div class="hero-play" data-hero="${k}">
+  const actLabel = HERO_ACT[k] || t(h.btn);
+  return `<div class="hero-play hero-clean" data-hero="${k}">
       <div class="hero-play-media${machine ? ' machine-wrap' : ''}">
         <button type="button" class="hero-play-img${machine ? ' machine-visual' : ''}" data-route="${h.route}" aria-label="${esc(t(h.title))}">${img(h.asset, t(h.title), 'fetchpriority="high" decoding="sync"')}</button>
-        ${machine ? `<span class="machine-brand" aria-hidden="true">TODAYLUCK</span><button class="print-action" type="button" data-route="draw">${isDone('draw') ? t('drawnBtn') : t('drawBtn')}</button>` : ''}
+        ${machine ? `<span class="machine-brand" aria-hidden="true">TODAYLUCK</span>` : ''}
+        <button class="hero-float-btn${machine ? ' on-machine' : ''}" type="button" data-route="${h.route}">${esc(actLabel)} ${arrow}</button>
       </div>
-      <div class="hero-play-copy"><small>${esc(t('heroRandomKicker'))}</small><h2>${esc(t(h.title))}</h2><p>${esc(t(h.desc))}</p></div>
-      ${machine ? '' : `<button type="button" class="primary-button hero-play-cta" data-route="${h.route}">${esc(t(h.btn))} ${arrow}</button>`}
-      <div class="hero-switch" role="tablist" aria-label="${esc(t('heroSwitch'))}">${HERO_ORDER.map(x => `<button type="button" role="tab" aria-selected="${x === k}" class="${x === k ? 'on' : ''}" data-action="hero-pick" data-v="${x}">${esc(t(HERO[x].title))}${isDone(x) ? ' ✓' : ''}</button>`).join('')}</div>
+      <div class="hero-switch hero-switch-min" role="tablist" aria-label="${esc(t('heroSwitch'))}">${HERO_ORDER.map(x => `<button type="button" role="tab" aria-selected="${x === k}" class="${x === k ? 'on' : ''}" data-action="hero-pick" data-v="${x}">${esc(HERO_TAB[x])}${isDone(x) ? ' ✓' : ''}</button>`).join('')}</div>
     </div>`;
 }
 export function home() {

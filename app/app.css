@@ -1167,3 +1167,20 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 .pc-share-btns a{display:flex;align-items:center;justify-content:center;padding:11px 8px;border:1px solid #d8d8d3;border-radius:12px;font-size:13px;font-weight:850;text-decoration:none;color:#111;background:#fff}
 .pc-share-btns a:hover{background:#f7ffe0;border-color:#93b729}
 .pc-share-note{margin:0;font-size:13px;font-weight:800;color:#4a6b00;text-align:center}
+
+/* PR #15: Full-width routine progress bar + clean floating hero CTA with subtle motion */
+.rb-head{width:100%!important;grid-template-columns:auto 1fr auto!important;align-items:center!important}
+.rb-bar{grid-column:1/-1!important;width:100%!important;height:6px!important}
+.rb-bar i{display:block;height:100%;max-width:100%}
+.hero-clean{gap:10px!important}
+.hero-clean .hero-play-media{position:relative;overflow:visible;padding:6px 6px 10px}
+.hero-clean .hero-play-img img{animation:heroFloat 3.4s ease-in-out infinite;will-change:transform}
+.hero-float-btn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:6px;padding:11px 24px;border:2px solid #141953;border-radius:99px;background:var(--lime);color:#141953;font-size:16px;font-weight:950;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:0 6px 0 #141953,0 12px 24px #1419532e;animation:heroPulse 2.4s ease-in-out infinite}
+.hero-float-btn:hover{filter:brightness(1.03)}
+.hero-float-btn:active{transform:translateX(-50%) translateY(3px);box-shadow:0 2px 0 #141953,0 6px 12px #14195322}
+.hero-float-btn.on-machine{bottom:10px}
+.hero-switch-min{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.hero-switch-min button{padding:5px 13px!important;font-size:12px!important;font-weight:850!important;border-radius:99px!important}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes heroPulse{0%,100%{box-shadow:0 6px 0 #141953,0 12px 24px #1419532e}50%{box-shadow:0 6px 0 #141953,0 14px 28px #c8f83266}}
+@media(prefers-reduced-motion:reduce){.hero-clean .hero-play-img img,.hero-float-btn{animation:none!important}}
