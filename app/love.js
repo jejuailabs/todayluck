@@ -1,3 +1,4 @@
+import { charmFunnelForLove } from './charm-funnel.js';
 // 나의 연애 온도 — 20 questions on 4 axes → a temperature (°C), one of 8 love styles,
 // a 1080×1920 share card and the love scholar's match / clash notes. Routes: #love, #love/result, #love/type/<id>
 import { t, L, lang, typeName } from './i18n.js';
