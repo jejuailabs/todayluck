@@ -1413,3 +1413,10 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
   .day-bar .orb,.day-bar .orbs i{width:15px!important;height:15px!important;min-width:15px!important;border-width:1.5px!important}
   .day-bar > span:last-child{display:none!important}
 }
+
+/* PR #30: Smaller hamburger icon + hide on guest mobile header (bottom nav covers guest tabs) */
+@media(max-width:680px){
+  .masthead .menu-toggle{width:28px!important;height:28px!important;padding:5px!important;gap:3.5px!important}
+  .masthead .menu-toggle span{width:16px!important;height:1.8px!important;border-radius:2px!important}
+  .masthead:has(.mob-auth-btn) .menu-toggle{display:none!important}
+}
