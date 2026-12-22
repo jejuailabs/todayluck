@@ -556,6 +556,7 @@ dialog.r-modal::backdrop{background:#14195399;backdrop-filter:blur(2px)}
   .hero-switch{flex-wrap:nowrap;overflow-x:auto;max-width:100%;justify-content:flex-start;gap:4px;padding-bottom:2px;scrollbar-width:none}
   .hero-switch::-webkit-scrollbar{display:none}
   .hero-switch button{flex:none;font-size:10.5px;padding:5px 8px}
+}
 
 /* ---- AI custom charm, name engraving and TL seal */
 .charm-ai{border:1.5px solid #141953;border-radius:22px;padding:22px;background:linear-gradient(160deg,#fff8e1,#fff 46%,#f3f4ff);margin:0 0 20px}
