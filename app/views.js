@@ -398,29 +398,50 @@ function yearMonthCard(p, y, m, now, curMonth) {
 
 // ---------------------------------------------------------------- the composite AI report (#report/full)
 const frPrice = () => t('frPrice', { price: REPORT_SKU.price.toLocaleString('en-US') });
+const frLockSvg = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 3a4 4 0 0 0-4 4v2H6.8A1.8 1.8 0 0 0 5 10.8v8.4A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.8-1.8v-8.4A1.8 1.8 0 0 0 17.2 9H16V7a4 4 0 0 0-4-4zm-2 4a2 2 0 1 1 4 0v2h-4V7zm2 6a1.5 1.5 0 0 1 .8 2.77v.73a.8.8 0 0 1-1.6 0v-.73A1.5 1.5 0 0 1 12 13z"/></svg>';
+const frTypeImg = type => `vibe/${Object.hasOwn(TYPES, type || '') ? type : 'MOON'}.webp`;
 /** Card on #me and #mypage that opens the composite AI report. */
 export function fullReportCard() {
   const ent = entitled();
-  return `<section class="card fr-entry"><p class="eyebrow">${t('frKicker')}</p><h2>${t('frTitle')}</h2><p>${t('fullLead')}</p>
-    <div class="fr-entry-row"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><b>${frPrice()}</b></div>
-    <a class="primary-button small-button" href="#report/full">${t('frEntryCta')} ${arrow}</a></section>`;
+  return `<section class="card fr-entry">
+    <div class="fr-entry-copy">
+      <p class="eyebrow">${t('frKicker')}</p>
+      <h2>${t('frTitle')}</h2>
+      <p>${t('fullLead')}</p>
+      <div class="fr-entry-row"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><b>${frPrice()}</b></div>
+      <a class="primary-button small-button" href="#report/full">${t('frEntryCta')} ${arrow}</a>
+    </div>
+    <div class="fr-entry-art" aria-hidden="true">
+      <img class="fr-entry-tarot" src="${A}tarot-front.webp" alt="" loading="lazy">
+      <img class="fr-entry-vibe" src="${A}${frTypeImg(state.profile.type)}" alt="" loading="lazy">
+      <img class="fr-entry-saju" src="${A}report-saju.webp" alt="" loading="lazy">
+    </div>
+  </section>`;
 }
-const frChip = (href, text, cls = 'miss') => `<a class="fr-chip ${cls}" href="#${href}">${text} ›</a>`;
+const frChip = (href, text, cls = 'miss') => `<a class="fr-chip ${cls}" href="#${href}">${cls === 'ok' ? '<i class="fr-tick" aria-hidden="true">✓</i>' : ''}<span>${text}</span><i class="fr-arr" aria-hidden="true">›</i></a>`;
 const frChapterTitle = key => t(['frCh1', 'frCh2', 'frCh3', 'frCh4', 'frCh5'][['core', 'year', 'signs', 'pattern', 'plan'].indexOf(key)] || 'frCh1');
+const frChapterNo = (key, i) => { const k = ['core', 'year', 'signs', 'pattern', 'plan'].indexOf(key); return String((k >= 0 ? k : i) + 1).padStart(2, '0'); };
 function frResultView(data) {
   const r = data?.report;
-  if (!r) return `<section class="fr-result"><div class="card"><p class="ai-text">${esc(data?.text || '').replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p></div></section>`;
+  if (!r) return `<section class="fr-result"><div class="fr-result-text"><p class="ai-text">${esc(data?.text || '').replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p></div></section>`;
   return `<section class="fr-result">
-    <div class="card fr-result-head"><p class="result-kicker">${t('frResultKicker', { date: fmtDate(today(), { year: 'numeric', month: 'long', day: 'numeric' }) })}</p>${r.title ? `<h2>${esc(r.title)}</h2>` : ''}${r.summary ? `<p class="fr-summary">${esc(r.summary)}</p>` : ''}</div>
-    ${r.sections.map(x => `<article class="card fr-section"><h3>${esc(x.heading || frChapterTitle(x.key))}</h3><p>${esc(x.body).replace(/\n+/g, '<br>')}</p></article>`).join('')}
-    ${r.actions?.length ? `<div class="card fr-actions"><h3>${t('frActionsTitle')}</h3><ol>${r.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ol></div>` : ''}
+    <div class="fr-result-head"><p class="fr-result-kicker">${t('frResultKicker', { date: fmtDate(today(), { year: 'numeric', month: 'long', day: 'numeric' }) })}</p>${r.title ? `<h2>${esc(r.title)}</h2>` : ''}${r.summary ? `<p class="fr-summary">${esc(r.summary)}</p>` : ''}</div>
+    <div class="fr-result-chapters">${r.sections.map((x, i) => `<article class="fr-section"><span class="fr-sec-n" aria-hidden="true">${frChapterNo(x.key, i)}</span><div><h3>${esc(x.heading || frChapterTitle(x.key))}</h3><p>${esc(x.body).replace(/\n+/g, '<br>')}</p></div></article>`).join('')}</div>
+    ${r.actions?.length ? `<div class="fr-actions"><h3>${t('frActionsTitle')}</h3><ol>${r.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ol></div>` : ''}
     ${r.closing ? `<p class="fr-closing">${esc(r.closing)}</p>` : ''}
     <p class="fine-print">${t('aiNote')}</p></section>`;
 }
 function fullReportBody() {
-  const f = reportFacts(), ent = entitled(), rs = fullState, price = frPrice();
-  const miss = (href, label) => frChip(href, label ?? `${t('frMissing')} · ${t('frGoMeasure')}`);
-  const row = (title, state, line, chips, need) => `<li class="fr-source ${state}"><div class="fr-source-head"><b>${title}</b><span class="fr-chips">${chips}</span></div>${line ? `<p>${line}</p>` : ''}${need ? `<p class="fr-need">${need}</p>` : ''}</li>`;
+  const f = reportFacts(), ent = entitled(), rs = fullState, price = frPrice(), hr = reading();
+  const miss = (href, label) => frChip(href, label ?? `${t('frMissing')} · ${t('frGoMeasure')}`, 'miss');
+  const row = o => `<li class="fr-source ${o.state}" style="--accent:${o.color}">
+    <span class="fr-source-thumb">${o.thumbs.map(th => `<img src="${A}${th}" alt="" loading="lazy">`).join('')}</span>
+    <div class="fr-source-body">
+      <div class="fr-source-head"><b>${o.title}</b><span class="fr-chips">${o.chips}</span></div>
+      ${o.line ? `<p class="fr-source-line">${o.line}</p>` : ''}
+      ${o.need ? `<p class="fr-need">${o.need}</p>` : ''}
+    </div>
+  </li>`;
   // --- what goes in: real saves only; anything missing leads straight to where it is measured
   const countsText = f.has.saju ? f.saju.counts.map((n, i) => `${L.elements[ELEMENTS[i]]} ${n}`).join(' ') : '';
   const sajuLine = f.has.saju ? `${t('dayMaster')} ${STEMS[f.saju.pillars.day[0]]} · ${L.elements[ELEMENTS[f.saju.el]]} · ${t('frCounts', { x: countsText })}` : '';
@@ -429,13 +450,12 @@ function fullReportBody() {
   const photoLine = [f.has.palm ? t('frPalmLine', { title: esc(f.palm.title || t('palmTitle')) }) : '', f.has.face ? t('frFaceLine', { title: esc(f.face.title || t('faceTitle')) }) : ''].filter(Boolean).join(' · ');
   const rc = f.recent, recentLine = f.has.recent ? t(rc.moodDays ? 'frRecentSummary' : 'frRecentNoMood', { days: rc.records, tarot: rc.tarot, avg: rc.moodAvg }) : '';
   const sources = [
-    row(t('frSourceSaju'), f.has.saju ? 'ok' : 'miss', sajuLine, f.has.saju ? frChip('report/saju', t('frSee'), 'ok') : miss('start'), f.has.saju ? '' : t('frNeed_saju')),
-    row(t('frSourceYear'), f.has.year ? 'ok' : 'miss', yearLine, f.has.year ? frChip('report/year', t('frSee'), 'ok') : miss('start'), f.has.year ? '' : t('frNeed_year')),
-    row(t('frSourceType'), f.rar ? 'ok' : f.has.type ? 'part' : 'miss', typeLine, f.rar ? frChip('rarity', t('frSee'), 'ok') : f.has.type ? miss('rarity') : miss('quiz'), f.has.type && !f.rar ? `${t('frNeed_sub')}` : f.has.type ? '' : t('frNeed_type')),
-    row(t('frSourcePhoto'), f.has.photo ? (f.has.palm && f.has.face ? 'ok' : 'part') : 'miss', photoLine,
-      f.has.photo ? `${f.has.palm && f.has.face ? frChip('report/palm', t('frSee'), 'ok') : ''}${f.has.palm ? '' : miss('report/palm', `${t('palmTitle')} ›`)}${f.has.face ? '' : miss('report/face', `${t('faceTitle')} ›`)}` : `${miss('report/palm', `${t('palmTitle')} ›`)}${miss('report/face', `${t('faceTitle')} ›`)}`,
-      f.has.photo ? '' : t('frNeed_photo')),
-    row(t('frSourceRecent'), f.has.recent ? 'ok' : 'miss', recentLine, f.has.recent ? frChip('tarot', t('frSee'), 'ok') : miss('tarot'), f.has.recent ? '' : t('frNeed_recent')),
+    row({ title: t('frSourceSaju'), state: f.has.saju ? 'ok' : 'miss', color: '#f45f53', thumbs: ['report-saju.webp'], line: sajuLine, chips: f.has.saju ? frChip('report/saju', t('frSee'), 'ok') : miss('start'), need: f.has.saju ? '' : t('frNeed_saju') }),
+    row({ title: t('frSourceYear'), state: f.has.year ? 'ok' : 'miss', color: '#e3b23c', thumbs: ['report-tojeong.webp'], line: yearLine, chips: f.has.year ? frChip('report/year', t('frSee'), 'ok') : miss('start'), need: f.has.year ? '' : t('frNeed_year') }),
+    row({ title: t('frSourceType'), state: f.rar ? 'ok' : f.has.type ? 'part' : 'miss', color: '#243ed3', thumbs: [frTypeImg(f.type)], line: typeLine, chips: f.rar ? frChip('rarity', t('frSee'), 'ok') : f.has.type ? miss('rarity') : miss('quiz'), need: f.has.type && !f.rar ? t('frNeed_sub') : f.has.type ? '' : t('frNeed_type') }),
+    row({ title: t('frSourcePhoto'), state: f.has.photo ? (f.has.palm && f.has.face ? 'ok' : 'part') : 'miss', color: '#141953', thumbs: ['report-palm.webp', 'report-face.webp'], line: photoLine,
+      chips: `${f.has.palm ? frChip('report/palm', t('palmTitle'), 'ok') : miss('report/palm', t('palmTitle'))}${f.has.face ? frChip('report/face', t('faceTitle'), 'ok') : miss('report/face', t('faceTitle'))}`, need: f.has.photo ? '' : t('frNeed_photo') }),
+    row({ title: t('frSourceRecent'), state: f.has.recent ? 'ok' : 'miss', color: '#8fbe17', thumbs: ['tarot.webp'], line: recentLine, chips: f.has.recent ? frChip('tarot', t('frSee'), 'ok') : miss('tarot'), need: f.has.recent ? '' : t('frNeed_recent') }),
   ].join('');
   // --- chapter 1 free sample, built from the real data on this device
   const hasSample = f.has.saju || f.has.type, sample = [];
@@ -452,7 +472,12 @@ function fullReportBody() {
   const done = rs.status === 'done' && rs.data, have = new Set(done ? (rs.data.report?.sections || []).map(x => x.key) : []);
   const chapters = [
     ['core', 'frCh1', 'frCh1Desc', hasSample, 'start'], ['year', 'frCh2', 'frCh2Desc', f.has.year, 'start'], ['signs', 'frCh3', 'frCh3Desc', f.has.photo, 'report/palm'], ['pattern', 'frCh4', 'frCh4Desc', f.has.recent, 'tarot'], ['plan', 'frCh5', 'frCh5Desc', true, '']];
-  const toc = chapters.map(([key, title, desc, ready, href], i) => `<li class="fr-toc-row ${done && have.has(key) ? 'open' : ready ? '' : 'empty'}"><span class="fr-toc-n">${i + 1}</span><div><b>${t(title)}</b><p>${t(desc)}</p></div>${done ? (have.has(key) ? '<em class="fr-toc-state open">✓</em>' : ready ? '<em class="fr-toc-state">·</em>' : `<a class="fr-chip miss" href="#${href}">${t('frGoMeasure')} ›</a>`) : ready ? '<em class="fr-toc-state">🔒</em>' : `<a class="fr-chip miss" href="#${href}">${t('frGoMeasure')} ›</a>`}</li>`).join('');
+  const measure = href => `<a class="fr-chip miss" href="#${href}"><span>${t('frGoMeasure')}</span><i class="fr-arr" aria-hidden="true">›</i></a>`;
+  const toc = chapters.map(([key, title, desc, ready, href], i) => {
+    const isOpen = done && have.has(key), cls = isOpen ? 'open' : !ready ? 'empty' : done ? 'plain' : 'locked';
+    const tail = done ? (isOpen ? '<em class="fr-toc-state open" aria-hidden="true">✓</em>' : ready ? '<em class="fr-toc-state dot" aria-hidden="true">·</em>' : measure(href)) : ready ? `<em class="fr-toc-state lock">${frLockSvg}<span>${t('frChapterLock')}</span></em>` : measure(href);
+    return `<li class="fr-toc-row ${cls}"><span class="fr-toc-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="fr-toc-body"><b>${t(title)}</b><p>${t(desc)}</p></div>${tail}</li>`;
+  }).join('');
   // --- call to action: unlocked account, beta purchase sheet, or a nudge to measure first
   let cta = '';
   if (ent) {
@@ -460,14 +485,31 @@ function fullReportBody() {
     else cta = btn(rs.status === 'loading' ? t('frCtaWait') : `${t('frCtaAi')}`, 'ai-full', 'primary-button', rs.status === 'loading' ? 'disabled aria-busy="true"' : '');
   } else if (hasSample || f.has.photo || f.has.recent) {
     cta = btn(t('frCtaBuy', { price }), 'report-buy', 'primary-button') + `<p class="fine-print">${t('frBuyBetaNote')}</p>` + (reportOrder() ? `<p class="muted fr-order-hint">✓ ${t('frOrderHint')}</p>` : '');
-  } else cta = `<p class="muted">${t('frEmpty')}</p>`;
+  } else cta = `<p class="muted fr-empty">${t('frEmpty')}</p>`;
   const err = rs.error === 'pass' ? t('frIssueLocked') : t('frIssueFail');
+  const hasCta = ent || hasSample || f.has.photo || f.has.recent;
+  const signArt = `sign/${String(((Number(hr.sign) || 0) % 12 + 12) % 12).padStart(2, '0')}.webp`;
+  const hero = `<header class="fr-hero">
+    <div class="fr-hero-copy">
+      <p class="fr-hero-kicker">${t('frKicker')}</p>
+      <h1 class="fr-hero-title">${t('frTitle')}</h1>
+      <p class="fr-hero-lead">${t('fullLead')}</p>
+      <p class="fr-hero-pill"><span class="fr-hero-badge">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><i aria-hidden="true">·</i><b class="fr-price">${price}</b></p>
+    </div>
+    <div class="fr-hero-art" aria-hidden="true">
+      <figure class="fr-art fr-art-photo"><img src="${A}og/today.jpg" alt=""></figure>
+      <figure class="fr-art fr-art-tarot"><img src="${A}tarot-front.webp" alt=""></figure>
+      <figure class="fr-art fr-art-vibe"><img src="${A}${frTypeImg(f.type)}" alt=""></figure>
+      <figure class="fr-art fr-art-charm"><img src="${A}charm/mental.webp" alt=""></figure>
+      <figure class="fr-art fr-art-sign"><img src="${A}${signArt}" alt=""></figure>
+    </div>
+  </header>`;
   return `<div class="fr-page">
-    <div class="fr-bar"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><b class="fr-price">${price}</b></div>
-    <section class="report-section fr-sources"><h2>${t('frSourcesTitle')}</h2><p class="muted">${t('frSourcesLead')}</p><ul class="fr-source-list">${sources}</ul></section>
-    ${done ? frResultView(rs.data) : `<section class="report-section"><h2>${t('frPreviewLabel')}</h2><div class="card fr-sample">${sample.map(x => `<p>${x}</p>`).join('')}</div></section>`}
-    <section class="report-section"><h2>${t('frToc')}</h2><ol class="fr-toc">${toc}</ol>${done ? '' : `<p class="muted fr-locked-note">${t('frLockedNote')}</p>`}</section>
-    <div class="fr-cta">${cta}${rs.status === 'loading' ? `<p class="fr-status" role="status">${t('frCtaWait')}</p>` : ''}${rs.status === 'error' ? `<p class="photo-error" role="alert">${esc(err)}</p>` : ''}${!member() && cloud.on ? `<div class="save-hint"><p>${t('frNeedLogin')}</p>${loginButton()}</div>` : ''}</div>
+    ${hero}
+    <section class="fr-block fr-sources"><h2>${t('frSourcesTitle')}</h2><p class="fr-lead">${t('frSourcesLead')}</p><ul class="fr-source-list">${sources}</ul></section>
+    ${done ? frResultView(rs.data) : `<section class="fr-block fr-preview"><h2>${t('frPreviewLabel')}</h2><div class="fr-sample"><span class="fr-sample-mark" aria-hidden="true">“</span>${sample.map(x => `<p>${x}</p>`).join('')}</div></section>`}
+    <section class="fr-block fr-toc-block"><h2>${t('frToc')}</h2><ol class="fr-toc">${toc}</ol>${done ? '' : `<p class="muted fr-locked-note">${t('frLockedNote')}</p>`}</section>
+    <div class="fr-cta${hasCta ? ' on' : ''}">${cta}${rs.status === 'loading' ? `<p class="fr-status" role="status">${t('frCtaWait')}</p>` : ''}${rs.status === 'error' ? `<p class="photo-error" role="alert">${esc(err)}</p>` : ''}${!member() && cloud.on ? `<div class="save-hint"><p>${t('frNeedLogin')}</p>${loginButton()}</div>` : ''}</div>
   </div>`;
 }
 /** The beta payment sheet: what the report holds, the price, the payment-opening notice and the local reservation. */
@@ -549,6 +591,7 @@ export function report(id, s) {
   if (id === 'full') body = fullReportBody();
   if (id === 'dream') { const hit = s.hits || []; body = `<form id="dreamForm"><label class="field">${t('dreamLead')}<textarea name="text" maxlength="400" placeholder="${t('dreamPh')}">${esc(s.text || '')}</textarea></label><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('dreamKeep')}</p><h3 class="mini">${t('dreamPick')}</h3><div class="tags">${L.dreams.map(([n], i) => `<button type="button" data-dream="${i}" aria-pressed="${hit.includes(i)}">${n}</button>`).join('')}</div>${hit.map(i => `<div class="dream-hit"><b>${L.dreams[i][0]}</b><p>${L.dreams[i][2]}</p></div>`).join('')}${s.none ? `<p>${t('dreamNone')}</p>` : ''}${s.text ? `<p class="saved-line">✓ ${t('dreamSaved')} <a class="text-link" href="#mypage">${t('toArchive')} ›</a></p>` : ''}`; }
   const ai = s.ai !== false && member() && window.aiReady && (id === 'dream' ? s.text : id === 'saju' && p.birth);
+  if (id === 'full') return `<article class="report-page report-page--full"><nav class="breadcrumb"><a href="#me">${t('navMe')}</a><span>›</span><span>${t(REPORTS[id])}</span></nav>${body}<p class="fine-print">${t('funNote')}</p></article>`;
   return `<article class="report-page"><nav class="breadcrumb"><a href="#me">${t('navMe')}</a><span>›</span><span>${t(REPORTS[id])}</span></nav><h1 class="subpage-title">${t(REPORTS[id])}</h1><p class="subpage-lead">${id === 'dream' ? '' : t(id + 'Lead')}</p><div class="report-content">${body}${ai ? `<div class="ai-box">${s.aiText ? `<p class="ai-text">${esc(s.aiText).replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p>` : btn(`✦ ${t('aiRead')}`, 'ai', 'primary-button', `data-kind="${id}"`)}</div>` : ''}</div><p class="fine-print">${t('funNote')}</p></article>`;
 }
 
