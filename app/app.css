@@ -641,3 +641,15 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 .ms-why input{background:#fff}
 .mood-sheet .primary-button{width:100%;margin-top:2px}
 @media(max-width:680px){.saju-hero{gap:13px;padding:14px 15px;border-radius:18px}.saju-hero .el-frame{width:104px;height:104px}.saju-hero-name b{font-size:44px}.saju-hero-name span{font-size:17px}.saju-hero-copy strong{font-size:15px}.saju-hero-copy p{font-size:12.5px}.el-board{gap:5px}.el-tile{border-radius:13px;padding:7px 2px 6px}.el-thumb{max-width:44px}.el-tile b{font-size:11px}.el-tile em{font-size:14px}.work-hero{gap:12px}.work-hero-art{width:94px;height:94px}.work-hero-copy h2{font-size:28px}.job-env-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.job-pair{padding:14px 13px}.job-env-card{padding:14px 13px}.cal .mood-dot{width:9px;height:9px;top:2px;right:2px}.cal .memo-dot{width:12px;height:12px;right:1px;bottom:1px}.cal .memo-dot::after{font-size:7px}.mood-chips button{font-size:10.5px;padding:7px 1px}.mood-chips button i{font-size:21px}}
+
+/* desktop: span ritual result full width instead of squeezing into left column */
+@media(min-width:681px){
+  .ritual-page .ritual-layout{grid-template-areas:"info stage" "controls stage" "result result";grid-template-rows:auto 1fr auto}
+  .ritual-page .result-panel{grid-column:1/-1;width:100%;max-width:none;margin-top:24px;padding-top:26px}
+  .ritual-page .result-panel[hidden]{display:none}
+  .ritual-page .result-panel .signal-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ritual-page .result-panel .button-row{max-width:640px}
+}
+@media(min-width:1060px){
+  .ritual-page .result-panel .signal-lines{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
