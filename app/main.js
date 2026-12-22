@@ -90,7 +90,7 @@ function paint() {
   SEO.apply(route, route === 'rarity' ? R.currentType() : undefined);
 }
 function render() {
-  scene?.dispose(); scene = null; active = null; map?.dispose(); map = null; flow?.dispose(); flow = null; desk?.dispose(); desk = null; table?.dispose(); table = null; quest?.dispose(); quest = null; spread?.it?.dispose(); spread = null; rarity?.dispose(); rarity = null; shop?.dispose(); shop = null; love?.dispose(); love = null; busy = false; if (dialog.open) dialog.close(); { const was = route; route = parse(); const raw = decodeURIComponent(location.hash.slice(1)) || 'home'; if ((raw.startsWith('test/') || raw.startsWith('love/')) && raw !== route) history.replaceState(history.state, '', `#${route}`); if (route === 'rarity') R.enter(); if (route.startsWith('love')) LV.enter(route); if (V.RITUALS.includes(route) || route === 'quiz/daily') fromSky = was === 'sky' || (fromSky && was === route); else fromSky = false; if (route === 'start' && was !== 'start') W.resetFlow(again); again = false; } const [a, b] = route.split('/'), nav = ['me', 'quiz', 'type', 'report', 'rarity', 'love'].includes(a) ? 'me' : a === 'i' ? 'friends' : ['friends', 'records', 'mypage'].includes(a) ? a : 'home';
+  clearDrawStages(); scene?.dispose(); scene = null; active = null; map?.dispose(); map = null; flow?.dispose(); flow = null; desk?.dispose(); desk = null; table?.dispose(); table = null; quest?.dispose(); quest = null; spread?.it?.dispose(); spread = null; rarity?.dispose(); rarity = null; shop?.dispose(); shop = null; love?.dispose(); love = null; busy = false; if (dialog.open) dialog.close(); { const was = route; route = parse(); const raw = decodeURIComponent(location.hash.slice(1)) || 'home'; if ((raw.startsWith('test/') || raw.startsWith('love/')) && raw !== route) history.replaceState(history.state, '', `#${route}`); if (route === 'rarity') R.enter(); if (route.startsWith('love')) LV.enter(route); if (V.RITUALS.includes(route) || route === 'quiz/daily') fromSky = was === 'sky' || (fromSky && was === route); else fromSky = false; if (route === 'start' && was !== 'start') W.resetFlow(again); again = false; } const [a, b] = route.split('/'), nav = ['me', 'quiz', 'type', 'report', 'rarity', 'love'].includes(a) ? 'me' : a === 'i' ? 'friends' : ['friends', 'records', 'mypage'].includes(a) ? a : 'home';
   document.querySelectorAll('[data-nav]').forEach(x => x.dataset.nav === nav ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
   quiz = a === 'quiz' && b && b !== 'result' ? newCheck(b) : null; if (a === 'records') view = { month: S.today().slice(0, 7), day: S.today() }; if (a === 'report') rep = b === 'saju' && S.dayOf(S.today())?.saju ? { aiText: S.dayOf(S.today()).saju } : {}; if (a === 'mypage') arch = { tab: 'all', n: 10, open: new Set() };
   if (a === 'i') { invCode = b; inv = undefined; C.readInvite(b).then(x => { inv = x; }).catch(() => { inv = null; toast(t('cloudOff')); }).finally(() => { if (route === `i/${b}`) paint(); }); }
@@ -112,6 +112,14 @@ function shell() {
 }
 
 // ---------------------------------------------------------------- plays
+/** The three lines the draw machine shows while the paper feeds (0, 1.4s, 2.8s). */
+let drawStages = [];
+function clearDrawStages() { drawStages.forEach(clearTimeout); drawStages = []; }
+function startDrawStages(task) {
+  clearDrawStages();
+  const stage = i => () => { if (active !== task || !task.running || task.done) return; const line = t(`drawStage${i}`); const s = $('#ritualStatus'), c = $('#sceneCaption'); if (s) s.textContent = line; if (c) c.textContent = line; };
+  stage(1)(); drawStages = [1400, 2800].map((ms, i) => setTimeout(stage(i + 2), ms));
+}
 function startScene(kind) {
   const d = S.reading(), data = V.sceneData(d), mount = $('#sceneMount'), task = active = { kind, d, data, selected: new Set(), index: 2, running: false, done: false };
   loadSceneMods().then(({ createRitualScene, createLiveScene, LIVE_KINDS }) => {
@@ -146,14 +154,14 @@ function play(index = 2) {
   if (!active || active.running || busy) return; if (active.done) { $('#ritualResult').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } if (active.kind === 'frequency' && active.selected.size < V.SIGNALS.length) return toast(t('signalNeed'));
   begin(index); if (!scene?.run({ index })) { const task = active; setTimeout(() => { if (active === task) finish(); }, 900); }
 }
-function begin(index = active?.index ?? 2) { if (!active || active.running || active.done) return; Object.assign(active, { index, running: true }); const x = t(active.kind + 'Run'), b = $('#ritualPrimary'); b.disabled = true; b.textContent = x; $('#ritualStatus').textContent = x; $('#sceneCaption').textContent = x; }
+function begin(index = active?.index ?? 2) { if (!active || active.running || active.done) return; Object.assign(active, { index, running: true }); const x = t(active.kind + 'Run'), b = $('#ritualPrimary'); b.disabled = true; b.textContent = x; $('#ritualStatus').textContent = x; $('#sceneCaption').textContent = x; if (active.kind === 'draw') startDrawStages(active); }
 const backSky = () => `<p class="back-sky"><a class="primary-button" href="#sky">${t('fillBack')} ${V.arrow}</a></p>`;
 function finish() {
-  if (!active || active.done) return; active.running = false; active.done = true; const won = S.mark(active.kind, active.d), box = $('#ritualResult'); if (!box) return;
+  if (!active || active.done) return; clearDrawStages(); active.running = false; active.done = true; const won = S.mark(active.kind, active.d), box = $('#ritualResult'); if (!box) return;
   box.innerHTML = V.result(active.kind, active.d); box.hidden = false; const b = $('#ritualPrimary'); b.disabled = false; b.innerHTML = `${t('resultBtn')} <span aria-hidden="true">↓</span>`; $('#ritualStatus').innerHTML = `<strong>${t('resultReady')}</strong>`; $('#sceneCaption').hidden = true; if (active.kind === 'numbers') numbers(6); if (fromSky) box.insertAdjacentHTML('afterbegin', backSky()); const meet = active.kind === 'draw' && sessionStorage.getItem('todayluck-meet'); if (meet) box.insertAdjacentHTML('afterbegin', `<p><a class="primary-button" href="#meet/${V.esc(meet)}">${t('mtResult')} ${V.arrow}</a></p>`); celebrate(won);
 }
 function replay() {
-  if (!active || busy) return; active.done = active.running = false; active.selected.clear(); scene?.reset(); $('#ritualResult').hidden = true; const c = $('#sceneCaption'), b = $('#ritualPrimary'), k = active.kind; c.hidden = false; c.textContent = t(k + 'Cap'); b.disabled = k === 'frequency'; b.innerHTML = `${t(k + 'Btn')} ${V.arrow}`;
+  if (!active || busy) return; clearDrawStages(); active.done = active.running = false; active.selected.clear(); scene?.reset(); $('#ritualResult').hidden = true; const c = $('#sceneCaption'), b = $('#ritualPrimary'), k = active.kind; c.hidden = false; c.textContent = t(k + 'Cap'); b.disabled = k === 'frequency'; b.innerHTML = `${t(k + 'Btn')} ${V.arrow}`;
   $('#ritualStatus').textContent = k === 'frequency' ? t('signalN', { n: 0 }) : t('directTouch'); document.querySelectorAll('[data-band]').forEach(x => x.setAttribute('aria-pressed', 'false')); b.classList.remove('ready'); if (k === 'numbers') numbers(0); scrollTo({ top: 0, behavior: 'instant' });
 }
 

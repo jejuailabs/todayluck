@@ -129,7 +129,7 @@ function makePrinter(root,data) {
     }
     positions.needsUpdate=true;ticketGeo.computeVertexNormals();ticketGeo.computeBoundingSphere();
   }
-  return {bounds:[6.8,6.6],target:[0,-.10,.35],floor:-2.42,direction:[.26,.26,1],duration:2.7,revealZoom:1.14,
+  return {bounds:[6.8,6.6],target:[0,-.10,.35],floor:-2.42,direction:[.26,.26,1],duration:6.6,revealZoom:1.14,
     animate(p){lever.rotation.x=2.23*part(p,0,.29);stack.position.y=-.16*part(p,.19,.38);updatePaper(part(p,.31,.91));},
     reset(){lever.rotation.x=0;stack.position.y=0;updatePaper(0);},
     finish(){updatePaper(1);}
