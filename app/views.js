@@ -15,6 +15,7 @@ import { rarityInfo, TIERS } from './types64.js';
 import { card as routineCard } from './routine.js';
 import { dailyReportCard } from './daily-report.js';
 import { lottoLabHtml } from './lotto-lab.js';
+import { dreamArchiveHtml } from './dream-archive.js';
 import { loveHomeCard, loveIndexCard } from './love.js';
 
 export const A = 'daily-play/assets/';
@@ -621,7 +622,7 @@ export function report(id, s) {
   if (id === 'dream') { const hit = s.hits || []; body = `<form id="dreamForm"><label class="field">${t('dreamLead')}<textarea name="text" maxlength="400" placeholder="${t('dreamPh')}">${esc(s.text || '')}</textarea></label><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('dreamKeep')}</p><h3 class="mini">${t('dreamPick')}</h3><div class="tags">${L.dreams.map(([n], i) => `<button type="button" data-dream="${i}" aria-pressed="${hit.includes(i)}">${n}</button>`).join('')}</div>${hit.map(i => `<div class="dream-hit"><b>${L.dreams[i][0]}</b><p>${L.dreams[i][2]}</p></div>`).join('')}${s.none ? `<p>${t('dreamNone')}</p>` : ''}${s.text ? `<p class="saved-line">✓ ${t('dreamSaved')} <a class="text-link" href="#mypage">${t('toArchive')} ›</a></p>` : ''}`; }
   const ai = s.ai !== false && member() && window.aiReady && (id === 'dream' ? s.text : id === 'saju' && p.birth);
   if (id === 'full') return `<article class="report-page report-page--full"><nav class="breadcrumb"><a href="#me">${t('navMe')}</a><span>›</span><span>${t(REPORTS[id])}</span></nav>${body}<p class="fine-print">${t('funNote')}</p></article>`;
-  return `<article class="report-page"><nav class="breadcrumb"><a href="#me">${t('navMe')}</a><span>›</span><span>${t(REPORTS[id])}</span></nav><h1 class="subpage-title">${t(REPORTS[id])}</h1><p class="subpage-lead">${id === 'dream' ? '' : t(id + 'Lead')}</p><div class="report-content">${body}${ai ? `<div class="ai-box">${s.aiText ? `<p class="ai-text">${esc(s.aiText).replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p>` : btn(`✦ ${t('aiRead')}`, 'ai', 'primary-button', `data-kind="${id}"`)}</div>` : ''}</div><p class="fine-print">${t('funNote')}</p></article>`;
+  return `<article class="report-page"><nav class="breadcrumb"><a href="#me">${t('navMe')}</a><span>›</span><span>${t(REPORTS[id])}</span></nav><h1 class="subpage-title">${t(REPORTS[id])}</h1><p class="subpage-lead">${id === 'dream' ? '' : t(id + 'Lead')}</p><div class="report-content">${body}${ai ? `<div class="ai-box">${s.aiText ? `<p class="ai-text">${esc(s.aiText).replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p>` : btn(`✦ ${t('aiRead')}`, 'ai', 'primary-button', `data-kind="${id}"`)}</div>` : ''}</div>${id === 'dream' ? dreamArchiveHtml() : ''}<p class="fine-print">${t('funNote')}</p></article>`;
 }
 
 // ---------------------------------------------------------------- dialogs
