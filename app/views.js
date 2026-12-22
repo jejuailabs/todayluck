@@ -258,7 +258,35 @@ export function result(kind, d) {
 
 // ---------------------------------------------------------------- me
 const matches = id => { const c = TYPES[id], flip = x => ({ O: 'I', I: 'O', D: 'R', R: 'D', H: 'L', L: 'H', F: 'P', P: 'F' }[x]); const by = code => TYPE_IDS.find(k => TYPES[k] === code); return { best: by(flip(c[0]) + c[1] + c[2] + flip(c[3])), same: by(c[0] + c[1] + c[2] + flip(c[3])) }; };
-export function typeCard(id, actions = '', axes) { const x = L.types[id], m = matches(id); return `<section class="type-card" style="--bg:${TYPE_COLOR[id]}">${vibeImg(id)}<div><strong class="type-display">${id}</strong><p class="code-chip">${coded(id, axes)}</p>${state.profile.type === id ? subChip(id, state.profile.sub) : ''}<h2>${x[0]}</h2><p class="lead">${x[1]}</p><p>${x[2]}</p><dl><dt>${t('strengths')}</dt><dd>${x[3]}</dd><dt>${t('shade')}</dt><dd>${x[4]}</dd><dt>${t('tip')}</dt><dd>${x[5]}</dd></dl><p class="pair-line">${t('bestMatch')} <a href="#type/${m.best}">${typeFull(m.best)}</a><br>${t('sameKind')} <a href="#type/${m.same}">${typeFull(m.same)}</a></p>${actions}</div></section>`; }
+export function typeCard(id, actions = '', axes) {
+  const x = L.types[id], m = matches(id);
+  const sub = state.profile.type === id ? subChip(id, state.profile.sub) : '';
+  return `<section class="type-card tc-poster" style="--bg:${TYPE_COLOR[id]}">
+    <div class="tc-hero">
+      <div class="tc-art">${vibeImg(id)}</div>
+      <div class="tc-head">
+        <div class="tc-brand"><img src="daily-play/assets/charm/tl-seal.webp" alt="" width="20" height="20"><span>TODAYLUCK · TYPE CARD</span></div>
+        <strong class="type-display tc-code">${id}</strong>
+        <div class="tc-pills"><span class="tc-chip-lime">${coded(id, axes)}</span>${sub}</div>
+        <h2 class="tc-title">${x[0]}</h2>
+      </div>
+    </div>
+    <div class="tc-body">
+      <p class="tc-lead">${x[1]}</p>
+      <p class="tc-desc">${x[2]}</p>
+      <div class="tc-traits">
+        <div class="tc-trait tc-t1"><span>✨ ${t('strengths')}</span><b>${x[3]}</b></div>
+        <div class="tc-trait tc-t2"><span>⚡ ${t('shade')}</span><b>${x[4]}</b></div>
+        <div class="tc-trait tc-t3"><span>🌱 ${t('tip')}</span><b>${x[5]}</b></div>
+      </div>
+      <div class="tc-matches">
+        <a class="tc-match" href="#type/${m.best}"><small>${t('bestMatch')}</small><b>${typeFull(m.best)} →</b></a>
+        <a class="tc-match" href="#type/${m.same}"><small>${t('sameKind')}</small><b>${typeFull(m.same)} →</b></a>
+      </div>
+      <div class="tc-actions">${actions}</div>
+    </div>
+  </section>`;
+}
 export function me() {
   const p = state.profile, peer = peerView(), td = state.days[today()], layers = [{ axes: p.axes, color: '#243ed3', label: t('byMe'), ok: p.type }, { axes: peer?.axes, color: '#8fbe17', label: t('byFriends'), ok: peer }, { axes: td?.axes, color: '#f45f53', label: t('todayMe'), ok: isDone('draw') && td?.axes }].filter(x => x.ok), met = metTypes(), n = Object.keys(met).length;
   return `<section class="subpage"><h1 class="subpage-title">${t('meTitle')}</h1><p class="subpage-lead">${t('meLead')}</p>

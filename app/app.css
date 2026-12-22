@@ -1344,3 +1344,39 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 .cr-deep-copy{margin:0;font-size:14px;line-height:1.65;color:#2f3344}
 .cr-next{display:grid;gap:10px;background:#f5f5ef!important;border:1.5px solid #141953!important}
 .cr-next h3{margin:0;font-size:15px;font-weight:950;color:#141953}
+
+/* PR #27: Collectible editorial poster styling for .type-card.tc-poster */
+.type-card.tc-poster{display:block!important;padding:0!important;border:2px solid #141953!important;border-radius:24px!important;overflow:hidden!important;background:#fff!important}
+.tc-hero{background:#141953;color:#fff;padding:18px 18px 20px;display:flex;align-items:center;gap:16px}
+.tc-art{flex:0 0 116px;width:116px;height:142px;border-radius:16px;overflow:hidden;background:var(--bg,#c8f832);border:2px solid #c8f832;display:grid;place-items:center}
+.tc-art img{width:100%!important;height:100%!important;object-fit:cover!important;margin:0!important;border-radius:0!important}
+.tc-head{flex:1 1 auto;min-width:0;display:grid;gap:6px}
+.tc-brand{display:inline-flex;align-items:center;gap:6px;font:900 10.5px/1 Arial,var(--font);letter-spacing:.1em;color:#d6dbf7}
+.tc-brand img{width:18px;height:18px;border-radius:50%;background:#fff;padding:1px;object-fit:contain}
+.tc-code{font-size:clamp(34px,9vw,48px)!important;line-height:.95!important;letter-spacing:-.04em!important;color:#fff!important;margin:0!important}
+.tc-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tc-chip-lime{background:#c8f832;color:#141953;font-size:12.5px;font-weight:950;padding:4px 10px;border-radius:99px}
+.tc-title{margin:2px 0 0!important;font-size:18px!important;font-weight:900!important;color:#f5f7ff!important}
+.tc-body{padding:18px;display:grid;gap:14px}
+.tc-lead{margin:0;font-size:17px;font-weight:950;color:#141953;letter-spacing:-.03em;line-height:1.35}
+.tc-desc{margin:0;font-size:14px;line-height:1.6;color:#3d4152}
+.tc-traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tc-trait{background:#f7f7f2;border:1px solid #e2e1da;border-top:3px solid #141953;border-radius:14px;padding:11px 12px;display:grid;gap:5px}
+.tc-trait.tc-t1{border-top-color:#8ec42b}
+.tc-trait.tc-t2{border-top-color:#f45f53}
+.tc-trait.tc-t3{border-top-color:#243ed3}
+.tc-trait span{font-size:11px;font-weight:850;color:#666a78}
+.tc-trait b{font-size:13px;font-weight:850;color:#141953;line-height:1.4}
+.tc-matches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tc-match{background:#f5f6fb;border:1px solid #d9ddef;border-radius:12px;padding:10px 12px;text-decoration:none;display:grid;gap:3px}
+.tc-match small{font-size:11px;font-weight:800;color:#5f647a}
+.tc-match b{font-size:13px;font-weight:950;color:#141953}
+.tc-actions .button-row{display:flex;flex-wrap:wrap;gap:8px}
+.tc-actions .button-row .primary-button{flex:1 1 100%;justify-content:center}
+.tc-actions .button-row .secondary-button,.tc-actions .button-row a{flex:1 1 calc(50% - 4px);justify-content:center;text-align:center;white-space:nowrap}
+@media(max-width:560px){
+  .tc-hero{flex-direction:column;align-items:flex-start;gap:12px}
+  .tc-art{width:96px;height:118px;flex:0 0 118px}
+  .tc-traits{grid-template-columns:1fr}
+  .tc-matches{grid-template-columns:1fr}
+}
