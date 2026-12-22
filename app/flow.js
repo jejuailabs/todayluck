@@ -3,7 +3,7 @@
 import { t, L, lang, typeName } from './i18n.js';
 import { state, today, reading, isDone, setProfile, DATE } from './store.js';
 import { ELEMENTS, ELEMENT_COLOR, STEMS, BRANCHES, TYPES, pillars, stemElement, elementCounts, sunSign, animalOf, relation, letters } from './engine.js';
-import { luckImg } from './views.js';
+import { luckImg, elementImg } from './views.js';
 import { JOBS, ANIMAL, STARS, nobles, workStars, workOf, workWeek, feeder, fed, ELEMENT_DIR, ELEMENT_TIME } from './work.js';
 import { mySky, placeFields, nearest, whereText } from './sky.js';
 import { member } from './cloud.js';
@@ -143,8 +143,20 @@ export const startBanner = () => { const n = missing() - (member() ? 0 : 1); ret
 export function workReport() {
   const p = state.profile, x = natal(), job = JOBS[p.job]; if (!x || !job) return `<p>${t('jobNeed')}</p><a class="primary-button" href="#start">${t('flCta')} ${arrow}</a>`;
   const me = stemElement(x.day[0]), now = workOf(me, today()), w = L.flow.works, mine = L.flow.jobs[p.job], n = nobles(x.day[0]), held = workStars(x), stars = reading().stars.work, weekday = d => t('weekday')[new Date(d + 'T12:00:00Z').getUTCDay()];
-  return `<section class="work-today" style="--c:${color((me + now) % 5)}"><small>${t('jobToday')} · ${job[1]} ${mine[0]}</small><h2>${w[now][0]}</h2><p class="work-stars" role="img" aria-label="${stars} / 5">${'★'.repeat(stars)}<span>${'★'.repeat(5 - stars)}</span></p><p>${w[now][1]}</p><p class="work-try"><span>${t('jobTry')}</span><b>${mine[1][now]}</b></p></section>
-    <h3 class="mini">${t('jobCard')}</h3>${pairLine(me, job[0], relation(me, job[0]))}<p>${L.flow.fit[relation(me, job[0])]}</p>
+  const rel = relation(me, job[0]), link = { 1: '→', 4: '←', 0: '＝', 2: '⇢', 3: '⇠' }[rel], dir = ELEMENT_DIR[me], swatch = ['#4fae5b', '#f45f53', '#f2c94c', '#ffffff', '#1f2f8f'][me];
+  return `<section class="work-today" style="--c:${color((me + now) % 5)}">
+      <div class="work-hero"><div class="el-frame work-hero-art" style="--el:${color(me)}">${elementImg(me)}</div><div class="work-hero-copy"><small>${t('jobToday')} · ${job[1]} ${mine[0]}</small><h2>${w[now][0]}</h2><p class="work-stars" role="img" aria-label="${stars} / 5">${'★'.repeat(stars)}<span>${'★'.repeat(5 - stars)}</span></p><p>${w[now][1]}</p></div></div>
+      <p class="work-try"><span>${t('jobTry')}</span><b>${mine[1][now]}</b></p></section>
+    <h3 class="mini">${t('jobCard')}</h3>
+    <section class="job-pair card" style="--me:${color(me)};--job:${color(job[0])}">
+      <div class="job-pair-art"><div class="job-side"><span class="el-frame sm" style="--el:${color(me)}">${elementImg(me, true)}</span><b>${elName(me)}</b><small>${L.flow.roles[me]}</small></div><span class="job-link" aria-hidden="true">${link}</span><div class="job-side"><span class="el-frame sm" style="--el:${color(job[0])}">${elementImg(job[0], true)}</span><b>${elName(job[0])}</b><small>${mine[0]}</small></div></div>
+      <p class="job-fit">${L.flow.fit[rel]}</p>
+    </section>
+    <h3 class="mini">${t('jobEnvTitle')}</h3>
+    <section class="job-env-card card" style="--el:${color(me)}">
+      <div class="job-env-head"><span class="el-frame sm" style="--el:${color(me)}">${elementImg(me, true)}</span><p class="job-strength"><small>${t('jobStrength')}</small><b>${L.flow.stems[x.day[0]][0]}</b><span>${L.flow.stems[x.day[0]][1]}</span></p></div>
+      <div class="job-env-grid"><div><small>${t('guColor')}</small><i class="swatch-big" style="--c:${swatch}" aria-hidden="true"></i><b>${L.flow.colors[me]}</b></div><div><small>${t('guDir')}</small><b>${dir < 0 ? L.flow.center : L.sky.dirs[dir]}</b></div><div><small>${t('guTime')}</small><b>${ELEMENT_TIME[me]}</b></div><div><small>${t('jobRole')}</small><b>${L.flow.roles[me]}</b></div></div>
+    </section>
     <h3 class="mini">${t('jobNoble')}</h3><p><span class="noble">${n.animals.map(a => luckImg('animal', a)).join('')}</span> ${t('jobNobleLine', { a: n.animals.map(a => L.animals[a]).join(', '), h: hours(n.hour) })}</p>
     <h3 class="mini">${t('jobWeek')}</h3><div class="work-week">${workWeek(me, today()).map((d, i) => `<div class="${i ? '' : 'now'}" style="--c:${color((me + d.rel) % 5)}"><small>${weekday(d.date)}</small><i></i><b>${w[d.rel][0]}</b><span>${mine[1][d.rel]}</span></div>`).join('')}</div>
     <h3 class="mini">${t('jobStars')}</h3>${held.length ? `<dl class="notes">${held.map(k => `<dt>${L.flow.stars[k][0]}</dt><dd>${L.flow.stars[k][1]}</dd>`).join('')}</dl>` : `<p>${t('jobStarsNone')}</p>`}<p class="fine-print">${t('jobBasis')}</p>`;

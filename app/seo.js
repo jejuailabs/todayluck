@@ -2,11 +2,12 @@
 // Content lives in locales/seo-{ko,en,ja,zh}.js so every feature has a natural heading, keywords and FAQs in 4 languages.
 import { L, lang } from './i18n.js';
 import { letters } from './engine.js';
+import { detailOf, typeUrlFor, fillText } from './detail64.js';
 
 export const SITE = 'https://todayluck.vercel.app';
 const LANG_TAG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-Hans' };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PAGE_ROUTE = { home: 'home', draw: 'draw', frequency: 'frequency', cookie: 'cookie', tarot: 'tarot', spread2: 'spread/2', spread3: 'spread/3', numbers: 'numbers', 'report/saju': 'report/saju', 'report/job': 'report/job', 'report/compat': 'report/compat', 'report/year': 'report/year', 'report/palm': 'report/palm', 'report/face': 'report/face', 'report/dream': 'report/dream', rarity: 'rarity', quiz: 'quiz', quizDaily: 'quiz/daily', quizCore: 'quiz/core', quizDeep: 'quiz/deep', quizResult: 'quiz/result', test: 'test/love', type: 'me', me: 'me', friends: 'friends', records: 'records', mypage: 'mypage', charm: 'charm', charmItem: 'charm', shop: 'shop', table: 'table', quest: 'quest', sky: 'sky', start: 'start', meet: 'meet', invite: 'friends' };
+const PAGE_ROUTE = { home: 'home', draw: 'draw', frequency: 'frequency', cookie: 'cookie', tarot: 'tarot', spread2: 'spread/2', spread3: 'spread/3', numbers: 'numbers', 'report/saju': 'report/saju', 'report/job': 'report/job', 'report/compat': 'report/compat', 'report/year': 'report/year', 'report/palm': 'report/palm', 'report/face': 'report/face', 'report/dream': 'report/dream', 'report/full': 'report/full', rarity: 'rarity', quiz: 'quiz', quizDaily: 'quiz/daily', quizCore: 'quiz/core', quizDeep: 'quiz/deep', quizResult: 'quiz/result', test: 'test/love', type: 'me', me: 'me', friends: 'friends', records: 'records', mypage: 'mypage', charm: 'charm', charmItem: 'charm', shop: 'shop', table: 'table', quest: 'quest', sky: 'sky', start: 'start', meet: 'meet', invite: 'friends' };
 
 /** Normalise any hash route to a guide key. */
 export function keyOf(route) {
@@ -100,8 +101,65 @@ export function guideHtml(data) {
   </details>`;
 }
 
-/** Update title, meta tags, JSON-LD and the guide container for the current route. Returns true when SEO data exists. */
-export function apply(route) {
+/** Alternate-language links under <head> while a page is shown. `code` switches them to one 64-type page. */
+function setAlternates(code) {
+  if (typeof document === 'undefined') return;
+  const map = code ? { ko: [code, 'ko'], en: [code, 'en'], ja: [code, 'ja'], 'zh-Hans': [code, 'zh'], 'x-default': [code, 'ko'] }
+    : { ko: ['', 'ko'], en: ['', 'en'], ja: ['', 'ja'], 'zh-Hans': ['', 'zh'], 'x-default': ['', ''] };
+  for (const [hl, [c, l]] of Object.entries(map)) {
+    const el = document.head.querySelector(`link[rel="alternate"][hreflang="${hl}"]`);
+    if (el) el.setAttribute('href', c ? typeUrlFor(c, l, SITE) : (l ? `${SITE}/?l=${l}` : `${SITE}/`));
+  }
+}
+
+/** Per-type page data (title, description, keywords, FAQs, canonical URL) for one 64-type code. */
+export function typeDataFor(code) {
+  const rarity = L?.rarity, info = detailOf(code, rarity); if (!info) return null;
+  const ui = rarity.detail.ui, vars = { code: info.code, nick: info.nick, mbti: info.mbti, name: L.types?.[info.id]?.[0] || info.id, rank: info.rank, tier: info.tierName };
+  return { code: info.code, info, title: fillText(ui.metaTitle, vars), desc: fillText(ui.metaDesc, vars), keywords: ui.metaKeywords.map(k => fillText(k, vars)), faqs: info.faqs, url: typeUrlFor(code, lang, SITE) };
+}
+
+function typeLd(data) {
+  const tag = LANG_TAG[lang] || 'ko-KR', info = data.info, url = data.url;
+  return { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: data.title, description: data.desc, inLanguage: tag,
+      isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#app` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/daily-play/assets/vibe/${info.id}.webp` } },
+    { '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': `${url}#webpage` }, mainEntity: questions(data.faqs) },
+    { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
+      { '@type': 'ListItem', position: 1, name: L.seo.ui.siteName, item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: L.rarity.ui.rarityTitle, item: pageUrl('rarity') },
+      { '@type': 'ListItem', position: 3, name: `${info.code} ${info.nick}`, item: url },
+    ] },
+  ] };
+}
+
+/** Title, meta, og/twitter, canonical, alternates and WebPage/FAQPage JSON-LD for one 64-type detail view. */
+export function applyType(code) {
+  const data = typeDataFor(code); if (!data || typeof document === 'undefined') return false;
+  const tag = LANG_TAG[lang] || 'ko-KR';
+  document.title = data.title;
+  setMeta('name', 'description', data.desc);
+  setMeta('name', 'keywords', data.keywords.join(', '));
+  setMeta('property', 'og:title', data.title);
+  setMeta('property', 'og:description', data.desc);
+  setMeta('property', 'og:url', data.url);
+  setMeta('property', 'og:locale', tag.replace('-', '_'));
+  setMeta('name', 'twitter:title', data.title);
+  setMeta('name', 'twitter:description', data.desc);
+  setLink('link[rel="canonical"]', { href: data.url });
+  setAlternates(code);
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  let ld = document.getElementById('route-ldjson');
+  if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'route-ldjson'; document.head.append(ld); }
+  ld.textContent = JSON.stringify(typeLd(data));
+  return true;
+}
+
+/** Update title, meta tags, JSON-LD and the guide container for the current route. Returns true when SEO data exists.
+ *  Pass a 64-type code with route 'rarity' to describe one type instead of the whole ranking. */
+export function apply(route, typeCode) {
+  if (route === 'rarity' && typeCode) return applyType(typeCode);
   const data = dataFor(route); if (!data || typeof document === 'undefined') return false;
   const url = pageUrl(route), tag = LANG_TAG[lang] || 'ko-KR';
   document.title = data.title;
@@ -114,6 +172,7 @@ export function apply(route) {
   setMeta('name', 'twitter:title', data.title);
   setMeta('name', 'twitter:description', data.desc);
   setLink('link[rel="canonical"]', { href: url });
+  setAlternates('');
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
   let ld = document.getElementById('route-ldjson');
   if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'route-ldjson'; document.head.append(ld); }
@@ -131,10 +190,10 @@ export function apply(route) {
 
 /** Common short queries → route, so the WebSite SearchAction lands on the obvious feature. */
 const ALIAS = {
-  ko: { '타로': 'tarot', '타로카드': 'tarot', '손금': 'report/palm', '관상': 'report/face', '사주': 'report/saju', '사주오행': 'report/saju', '오행': 'report/saju', '궁합': 'report/compat', '포춘쿠키': 'cookie', '쿠키': 'cookie', '운세': 'home', '오늘의운세': 'home', '행운번호': 'numbers', '로또': 'numbers', '주파수': 'frequency', '꿈': 'report/dream', '꿈해몽': 'report/dream', 'mbti': 'rarity', '64유형': 'rarity', '희귀도': 'rarity', '성격검사': 'quiz', '부적': 'charm', '패션부적': 'shop', '상점': 'shop', '직업': 'report/job', '적성': 'report/job', '올해의흐름': 'report/year', '월별운세': 'report/year', '테이블': 'table', '퀘스트': 'quest', '기운지도': 'sky', '루틴': 'mypage' },
-  en: { 'tarot': 'tarot', 'palm': 'report/palm', 'palmreading': 'report/palm', 'face': 'report/face', 'facereading': 'report/face', 'saju': 'report/saju', 'elements': 'report/saju', 'compatibility': 'report/compat', 'chemistry': 'report/compat', 'cookie': 'cookie', 'fortunecookie': 'cookie', 'fortune': 'home', 'lucky': 'numbers', 'lucky numbers': 'numbers', 'numbers': 'numbers', 'frequency': 'frequency', 'dream': 'report/dream', 'dreamreading': 'report/dream', 'mbti': 'rarity', '64': 'rarity', 'rarity': 'rarity', 'personality': 'quiz', 'charm': 'charm', 'fashioncharm': 'shop', 'shop': 'shop', 'career': 'report/job', 'job': 'report/job', 'year': 'report/year', 'table': 'table', 'quest': 'quest', 'map': 'sky' },
-  ja: { 'タロット': 'tarot', '手相': 'report/palm', 'ai手相': 'report/palm', '人相': 'report/face', 'ai人相': 'report/face', '四柱推命': 'report/saju', '四柱': 'report/saju', '五行': 'report/saju', '相性': 'report/compat', 'フォーチュンクッキー': 'cookie', 'クッキー': 'cookie', '運勢': 'home', 'ラッキーナンバー': 'numbers', '周波数': 'frequency', '夢占い': 'report/dream', '夢': 'report/dream', 'mbti': 'rarity', '64タイプ': 'rarity', '希少度': 'rarity', '性格検査': 'quiz', 'お守り': 'charm', 'ファッションお守り': 'shop', 'ショップ': 'shop', '仕事': 'report/job', '適性': 'report/job', '一年の流れ': 'report/year', 'テーブル': 'table', 'クエスト': 'quest', 'マップ': 'sky' },
-  zh: { '塔罗': 'tarot', '手相': 'report/palm', 'ai手相': 'report/palm', '面相': 'report/face', 'ai面相': 'report/face', '四柱': 'report/saju', '五行': 'report/saju', '四柱五行': 'report/saju', '合盘': 'report/compat', '幸运饼干': 'cookie', '饼干': 'cookie', '运势': 'home', '今日运势': 'home', '幸运数字': 'numbers', '频率': 'frequency', '解梦': 'report/dream', '梦': 'report/dream', 'mbti': 'rarity', '64型': 'rarity', '稀有度': 'rarity', '性格测试': 'quiz', '护身符': 'charm', '时尚护身符': 'shop', '商店': 'shop', '职业': 'report/job', '倾向': 'report/job', '一年流势': 'report/year', '五行桌': 'table', '任务': 'quest', '地图': 'sky' },
+  ko: { '타로': 'tarot', '타로카드': 'tarot', '손금': 'report/palm', '관상': 'report/face', '사주': 'report/saju', '사주오행': 'report/saju', '오행': 'report/saju', '궁합': 'report/compat', '포춘쿠키': 'cookie', '쿠키': 'cookie', '운세': 'home', '오늘의운세': 'home', '행운번호': 'numbers', '로또': 'numbers', '주파수': 'frequency', '꿈': 'report/dream', '꿈해몽': 'report/dream', 'mbti': 'rarity', '64유형': 'rarity', '희귀도': 'rarity', '성격검사': 'quiz', '부적': 'charm', '패션부적': 'shop', '상점': 'shop', '직업': 'report/job', '적성': 'report/job', '올해의흐름': 'report/year', '월별운세': 'report/year', '테이블': 'table', '퀘스트': 'quest', '기운지도': 'sky', '루틴': 'mypage', '종합리포트': 'report/full', 'ai리포트': 'report/full', '종합분석': 'report/full', '리포트': 'report/full' },
+  en: { 'tarot': 'tarot', 'palm': 'report/palm', 'palmreading': 'report/palm', 'face': 'report/face', 'facereading': 'report/face', 'saju': 'report/saju', 'elements': 'report/saju', 'compatibility': 'report/compat', 'chemistry': 'report/compat', 'cookie': 'cookie', 'fortunecookie': 'cookie', 'fortune': 'home', 'lucky': 'numbers', 'lucky numbers': 'numbers', 'numbers': 'numbers', 'frequency': 'frequency', 'dream': 'report/dream', 'dreamreading': 'report/dream', 'mbti': 'rarity', '64': 'rarity', 'rarity': 'rarity', 'personality': 'quiz', 'charm': 'charm', 'fashioncharm': 'shop', 'shop': 'shop', 'career': 'report/job', 'job': 'report/job', 'year': 'report/year', 'table': 'table', 'quest': 'quest', 'map': 'sky', 'report': 'report/full', 'aireport': 'report/full', 'fullreport': 'report/full', 'full reading': 'report/full' },
+  ja: { 'タロット': 'tarot', '手相': 'report/palm', 'ai手相': 'report/palm', '人相': 'report/face', 'ai人相': 'report/face', '四柱推命': 'report/saju', '四柱': 'report/saju', '五行': 'report/saju', '相性': 'report/compat', 'フォーチュンクッキー': 'cookie', 'クッキー': 'cookie', '運勢': 'home', 'ラッキーナンバー': 'numbers', '周波数': 'frequency', '夢占い': 'report/dream', '夢': 'report/dream', 'mbti': 'rarity', '64タイプ': 'rarity', '希少度': 'rarity', '性格検査': 'quiz', 'お守り': 'charm', 'ファッションお守り': 'shop', 'ショップ': 'shop', '仕事': 'report/job', '適性': 'report/job', '一年の流れ': 'report/year', 'テーブル': 'table', 'クエスト': 'quest', 'マップ': 'sky', '総合レポート': 'report/full', 'aiレポート': 'report/full', 'レポート': 'report/full' },
+  zh: { '塔罗': 'tarot', '手相': 'report/palm', 'ai手相': 'report/palm', '面相': 'report/face', 'ai面相': 'report/face', '四柱': 'report/saju', '五行': 'report/saju', '四柱五行': 'report/saju', '合盘': 'report/compat', '幸运饼干': 'cookie', '饼干': 'cookie', '运势': 'home', '今日运势': 'home', '幸运数字': 'numbers', '频率': 'frequency', '解梦': 'report/dream', '梦': 'report/dream', 'mbti': 'rarity', '64型': 'rarity', '稀有度': 'rarity', '性格测试': 'quiz', '护身符': 'charm', '时尚护身符': 'shop', '商店': 'shop', '职业': 'report/job', '倾向': 'report/job', '一年流势': 'report/year', '五行桌': 'table', '任务': 'quest', '地图': 'sky', '综合报告': 'report/full', 'ai报告': 'report/full', '报告': 'report/full' },
 };
 
 /** Tiny keyword search that backs the WebSite SearchAction (?q=): returns the best matching hash route. */

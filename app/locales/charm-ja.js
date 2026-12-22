@@ -1,6 +1,16 @@
 // The charm workshop: [name, what it does, how to use it, small print]
 export default {
-  ui: { cmTitle: 'おふだ工房', cmLead: '今日は何を防いで、何を呼びますか？ 選ぶとすぐに一枚書きます。', cmPick: '今日のおすすめ', cmMake: 'はんこ、ドン！', cmMaking: '気を集めています', cmDone: 'おふだができました', cmPower: 'ききめ', cmUse: '使い方', cmSmall: '注意', cmToday: '今日の効きめ', cmFor: '{x}専用', cmAnyone: 'どなたでも', cmSave: '壁紙に保存', cmGift: '友だちに贈る', cmAgain: '別のおふだ', cmOwn: '自分だけのおふだ', cmOwnLead: '防ぎたいこと、呼びたいことを書いてください。', cmOwnHint: '例：寝坊防止', cmOwnGo: 'これで作る', cmOwnNeed: 'おふだの名前を書いてください。', cmGot: '友だちからおふだが届きました', cmOpen: '封筒を開ける', cmBack: '自分も作る', cmShare: 'おふだを贈るね。{x}！', cmOgDesc: '封筒を開けて、今日のおふだを受け取ってください。', cmHome: '定時退社から既読スルー防止まで。今日必要な一枚を。', cmGo: 'おふだを作る', cmMine: '今日作ったおふだ', cmTill: '有効期限：今日の24時まで', cmNote: '楽しむためのおふだです。信じた分、笑った分だけ効きます。', cmKinds: ['仕事・勉強', '人', '心', 'お金・運'] },
+  ui: { cmTitle: 'おふだ工房', cmLead: '今日は何を防いで、何を呼びますか？ 選ぶとすぐに一枚書きます。', cmPick: '今日のおすすめ', cmMake: 'はんこ、ドン！', cmMaking: '気を集めています', cmDone: 'おふだができました', cmPower: 'ききめ', cmUse: '使い方', cmSmall: '注意', cmToday: '今日の効きめ', cmFor: '{x}専用', cmAnyone: 'どなたでも', cmSave: '壁紙に保存', cmGift: '友だちに贈る', cmAgain: '別のおふだ', cmOwn: '自分だけのおふだ', cmOwnLead: '防ぎたいこと、呼びたいことを書いてください。', cmOwnHint: '例：寝坊防止', cmOwnGo: 'これで作る', cmOwnNeed: 'おふだの名前を書いてください。', cmGot: '友だちからおふだが届きました', cmOpen: '封筒を開ける', cmBack: '自分も作る', cmShare: 'おふだを贈るね。{x}！', cmOgDesc: '封筒を開けて、今日のおふだを受け取ってください。', cmHome: '定時退社から既読スルー防止まで。今日必要な一枚を。', cmGo: 'おふだを作る', cmMine: '今日作ったおふだ', cmTill: '有効期限：今日の24時まで', cmNote: '楽しむためのおふだです。信じた分、笑った分だけ効きます。', cmKinds: ['仕事・勉強', '人', '心', 'お金・運'],
+    cmEngrave: '名前の刻印（任意）', cmEngravePh: '例：みんじ', cmForName: '{x}専用', cmFrom: '{x}より', aiEngraveHint: '名前を入れると、その人だけのおふだになります。',
+    aiBadge: 'NEW · AI', aiTitle: 'AIオーダーメイドおふだ', aiLead: 'テーマと願いごとを書くと、いつものおふだの画風で世界にひとつだけのおふだを描きます。名前を刻み、TODAYLUCKの判を押します。',
+    aiTopic: 'テーマ', aiTopics: ['合格・試験', '金運・お金', '恋・ご縁', '健康・体調', '仕事・キャリア', '人間関係', '自由テーマ'],
+    aiWish: '願いごと（100文字まで）', aiWishPh: '例：今度の試験に必ず合格できますように', aiOwner: 'おふだの持ち主の名前', aiOwnerPh: '例：みんじ', aiFrom: '贈る人の名前（任意）', aiFromPh: '例：ゆうすけ',
+    aiPalette: '紙の色', aiPalettes: ['黄色', 'ピンク', '空色', 'ミント', '紫', 'クリーム'], aiMake: 'AIおふだを作る', aiMaking: 'AIがおふだの絵を描いています…',
+    aiDone: 'AIオーダーメイドおふだができました', aiAgain: 'もう一度作る', aiCheckout: '1,000ウォンでこのおふだを受け取る', aiCheckoutSoon: 'ベータプレビュー — 決済がオープンしたらこのおふだをそのまま受け取れます。',
+    aiPreviewTag: 'プレビュー・サンプル絵', aiLiveTag: 'AIイラスト', aiPreviewNote: '今はベータプレビューです。AI画像生成キーがつながるまで、テーマに合う既存のおふだの絵で、名前の刻印とTL判まで入った完成イメージを先にお見せします。',
+    aiBetaNote: '楽しむためのおふだです。名前はこの端末の中だけでおふだの絵に重ねます。', aiNeedWish: '願いごとを書いてください。', aiNeedOwner: 'おふだの持ち主の名前を書いてください。', aiNeedWishLen: '願いごとは100文字まで書けます。',
+    aiFail: 'AIおふだを作れませんでした。少し後でもう一度お試しください。', aiLimit: '今日のAIおふだ生成回数を使い切りました。また明日。', aiLoginNeed: 'AIおふだの絵を生成するにはログインが必要です。',
+    aiTopicTitles: ['合格祈願符', '金運招き符', 'ご縁結び符', '健康守り符', '出世開運符', '和みご縁符', '願いごと符'], shAiLinkLead: 'テーマと願いごとを書くと、いつもの画風でAIオーダーメイドおふだを描きます。名前刻印・TL判まで。' },
   boost: ['木の気が加わり、始まりが軽くなります。', '火の気が加わり、効きめが二倍速です。', '土の気が加わり、簡単にははがれません。', '金の気が加わり、すぱっと防ぎます。', '水の気が加わり、すっとしみこみます。'],
   own: ['願ったとおりになるようにします。', '心の中で名前を三回呼びます。', '笑うと少しだけ強くなります。'],
   items: {

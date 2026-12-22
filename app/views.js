@@ -2,14 +2,15 @@
 import { t, L, lang, LANGS, fmtDate, typeName, typeFull, named, coded } from './i18n.js';
 import { entries, keptDays, state, today, reading, isDone, playedDays, metTypes, streakNow } from './store.js';
 import { cloud, member } from './cloud.js';
-import { allowed } from './plans.js';
+import { allowed, REPORT_SKU } from './plans.js';
 import { homeCard } from './sky.js';
 import { card as careCard, log as careLog } from './care.js';
 import { homeCard as tableCard, logTables } from './table.js';
 import { homeCard as charmCard, logCharms } from './charm.js';
 import { guideCard, startBanner, myCards, workReport } from './flow.js';
 import { JOBS } from './work.js';
-import { RELS, TYPES, TYPE_IDS, TYPE_COLOR, AXES, ELEMENTS, ELEMENT_COLOR, RITUAL_ELEMENT, ROMAN, scoreCheck, letters, nuance, STEMS, BRANCHES, scoreQuiz, averageAxes, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, yearFlow, chemistry, moonPhase, addDays } from './engine.js';
+import { RELS, TYPES, TYPE_IDS, TYPE_COLOR, AXES, ELEMENTS, ELEMENT_COLOR, RITUAL_ELEMENT, ROMAN, scoreCheck, letters, nuance, STEMS, BRANCHES, scoreQuiz, averageAxes, typeFromAxes, axesFromType, pillars, stemElement, elementCounts, yearFlow, chemistry, moonPhase, addDays, rng, BRANCH_EL } from './engine.js';
+import { reportFacts, entitled, fullState, reportOrder } from './report.js';
 import { rarityInfo, TIERS } from './types64.js';
 import { card as routineCard } from './routine.js';
 
@@ -19,6 +20,8 @@ const img = (src, alt = '', extra = '') => `<img src="${A}${src}.webp" alt="${es
 /** The picture of a birth animal (0 = rat) or a star sign (0 = Aries). */
 export const luckImg = (kind, i, small = true, extra = '') => img(`${kind}/${String(i).padStart(2, '0')}${small ? '-s' : ''}`, '', extra);
 export const vibeImg = (id, small, extra = '') => img(`vibe/${id}${small ? '-s' : ''}`, typeFull(id), extra);
+/** The five element sprites (wood, fire, earth, metal, water) as painted art. */
+export const elementImg = (el, small = false) => `<img class="el-art" src="${A}element/${ELEMENTS[el]}${small ? '-s' : ''}.webp" alt="" aria-hidden="true">`;
 const who = n => esc(n || t('someone'));
 const subOk = s => /^[AO][HC]$/.test(s || '');
 /** A line under the type's code when its 64-type detail traits are set: 'INFJ-A-C · 조용한 승부사 · 64유형 중 7위'. */
@@ -31,8 +34,8 @@ function rarityEntry() {
 }
 export const RITUALS = ['draw', 'frequency', 'cookie', 'tarot', 'numbers'];
 const ASSET = { draw: 'printer', frequency: 'radio', cookie: 'cookie', tarot: 'tarot', numbers: 'numbers' };
-export const REPORTS = { saju: 'sajuTitle', job: 'jobTitle', compat: 'compatTitle', year: 'yearTitle', palm: 'palmTitle', face: 'faceTitle', dream: 'dreamTitle' };
-const THUMB = { saju: 'report-saju', job: 'printer', compat: 'friends', year: 'report-tojeong', palm: 'report-palm', face: 'report-face', dream: 'envelope' };
+export const REPORTS = { saju: 'sajuTitle', job: 'jobTitle', compat: 'compatTitle', year: 'yearTitle', palm: 'palmTitle', face: 'faceTitle', dream: 'dreamTitle', full: 'frTitle' };
+const THUMB = { saju: 'report-saju', job: 'printer', compat: 'friends', year: 'report-tojeong', palm: 'report-palm', face: 'report-face', dream: 'envelope', full: 'report-saju' };
 
 // ---------------------------------------------------------------- shared pieces
 export const cookieText = d => L.cookies[d.cookie % L.cookies.length];
@@ -61,6 +64,8 @@ function identity() {
   return `<div class="identity-preview">${col(p.type ? 'me' : 'quiz', t('byMe'), p.type, 'portrait-me', t('byMe'))}${col('friends', t('byFriends'), peer?.type, 'portrait-friend', t('byFriends'))}${col('draw', t('todayMe'), td, 'envelope', t('todayMe'), 'class="envelope"')}</div>`;
 }
 export const MOOD = ['😣', '😶', '🙂', '😄', '🤩'];
+/** The colour each real mood step paints on the calendar: rough → great. */
+export const MOOD_COLOR = { 1: '#ef4444', 2: '#f97316', 3: '#eab308', 4: '#22c55e', 5: '#c8f832' };
 export const moodHint = m => m ? t('moodNotes')[m - 1] : t('notePh');
 export function moodCard(date = today()) { const d = state.days[date] || {}; return `<form class="mood-form" data-date="${date}"><div class="moods" role="group" aria-label="${t('moodQ')}">${t('moods').map((m, i) => `<button type="button" data-mood="${i + 1}" aria-pressed="${d.mood === i + 1}"><i aria-hidden="true">${MOOD[i]}</i>${m}</button>`).join('')}</div><div class="reply-box" aria-live="polite">${moodReply(date)}</div><label class="field"><span class="sr">${t('note')}</span><input name="note" maxlength="120" value="${esc(d.note)}" placeholder="${moodHint(date === today() && d.mood)}" autocomplete="off"></label></form>`; }
 /** What the app says back once a mood is picked: a line for it, the change since yesterday, the last seven days. */
@@ -70,6 +75,27 @@ export function moodReply(date) {
   return `<div class="reply mood-${m}"><p class="reply-line">${L.react.mood[m - 1][Math.floor(Date.parse(date) / 864e5) % 3]}</p>${was ? `<p class="reply-sub">${t(m > was ? 'moodUp' : m < was ? 'moodDown' : 'moodEven')}</p>` : ''}
     <div class="mood-week" role="img" aria-label="${t('moodWeek')}: ${week.map(d => state.days[d]?.mood ? t('moods')[state.days[d].mood - 1] : '-').join(', ')}">${week.map(d => { const x = state.days[d]?.mood; return `<span class="${d === date ? 'now' : ''}"><i style="bottom:${x ? (x - 1) * 8 : 0}px">${x ? MOOD[x - 1] : '<u></u>'}</i><b>${t('weekday')[new Date(d + 'T12:00:00Z').getUTCDay()]}</b></span>`; }).join('')}</div>
     ${m < 3 && todo.length ? `<p class="reply-links">${todo.map(k => `<a href="#${k}">${t(k === 'cookie' ? 'moodCookie' : 'moodTarot')} ›</a>`).join('')}</p>` : ''}</div>`;
+}
+/** The small bottom-sheet modal for one date: that day's fortune, the real mood and the reason in one line. */
+export function moodSheet(date) {
+  const x = state.days[date] || {}, d = reading(date), mood = x.mood ? +x.mood : 0, note = x.note || '', draw = x.done?.draw && x.mode ? x.mode : '', tarot = x.done?.tarot && L.tarot[x.tarot] ? x.tarot : null, q = x.q && L.questions[+x.q.slice(1).split(':')[0]];
+  const recorded = draw || tarot !== null || q || mood || note || x.done?.cookie || x.done?.numbers || x.done?.frequency || x.self;
+  const dow = t('weekday')[new Date(date + 'T12:00:00Z').getUTCDay()];
+  return `<h2 id="dialogTitle">${fmtDate(date, { year: 'numeric', month: 'long', day: 'numeric' })} (${dow})</h2>
+    <form id="moodSheetForm" class="mood-sheet" data-date="${date}">
+      <section class="ms-section"><h3 class="mini">${t('moodSheetFortune')}</h3>
+        <p class="ms-line"><small>${t('moodSheetLine')}</small><b>${L.rel[d.rel].t[d.variant]}</b></p>
+        ${draw ? `<div class="ms-item">${vibeImg(draw, true)}<p><b>${draw}</b> ${named(draw)}</p></div>` : ''}
+        ${tarot !== null ? `<div class="ms-item">${img(`tarot/${String(x.tarot).padStart(2, '0')}-s`, L.tarot[x.tarot][0])}<p><b>${L.tarot[x.tarot][0]}</b> · ${L.tarot[x.tarot][1]}</p></div>` : ''}
+        ${q ? `<p class="ms-q">${t('dailyQ')} · ${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>` : ''}
+        ${recorded ? '' : `<p class="muted ms-empty">${t('dayEmpty')}</p>`}
+      </section>
+      <section class="ms-section"><h3 class="mini">${t('moodSheetMood')}</h3>
+        <div class="mood-chips" role="group" aria-label="${t('moodQ')}">${t('moods').map((m, i) => `<button type="button" data-sheet-mood="${i + 1}" aria-pressed="${mood === i + 1}" style="--mood:${MOOD_COLOR[i + 1]}"><i aria-hidden="true">${MOOD[i]}</i><span>${m}</span></button>`).join('')}</div>
+      </section>
+      <label class="field ms-why"><span>${t('moodWhy')}</span><input name="why" maxlength="120" value="${esc(note)}" placeholder="${t('moodWhyPh')}" autocomplete="off" enterkeyhint="done"></label>
+      <button class="primary-button" type="submit">${t('save')}</button>
+    </form>`;
 }
 function questionCard() {
   const d = reading(), q = question(d), mine = state.days[d.date]?.q;
@@ -218,6 +244,7 @@ export function me() {
   return `<section class="subpage"><h1 class="subpage-title">${t('meTitle')}</h1><p class="subpage-lead">${t('meLead')}</p>
     ${p.type ? typeCard(p.type, `<div class="button-row">${btn(t('shareFriend'), 'share-type', 'primary-button small-button')}<button class="secondary-button small-button" data-route="${state.tests.check ? 'quiz/result' : 'quiz'}">${state.tests.check ? t('seeAgain') : t('quizAgain')}</button></div>`, p.axes) : `<div class="start-card">${identity()}<div class="button-row"><button class="primary-button" data-route="quiz">${t('quizCta')} ${arrow}</button><button class="secondary-button" data-action="profile">${t('profileTitle')}</button></div></div>`}
     ${rarityEntry()}
+    ${fullReportCard()}
     <section class="report-section"><h2>${t('checkTitle')}</h2><p class="muted">${t('checkLead')}</p>${checkCards()}</section>
     <div class="home-cards">${layers.length ? card(`${t('byMe')} · ${t('byFriends')} · ${t('todayMe')}`, axisBars(layers, 'big') + (peer ? '' : `<p class="muted">${t('answersNone')}</p><button class="secondary-button small-button" data-route="friends">${t('inviteCta')}</button>`)) : ''}
     ${card(t('testsTitle'), `<div class="list">${Object.entries(L.tests).map(([id, x]) => `<button type="button" data-route="test/${id}"><span>${x.title}</span><b>${state.tests[id] !== undefined ? x.r[state.tests[id]][0] : t('start')} ›</b></button>`).join('')}</div>`)}</div>
@@ -234,12 +261,13 @@ export { loginButton };
 export const authForm = join => `<h2 id="dialogTitle">${t(join ? 'signUpTitle' : 'logInTitle')}</h2><p>${t(join ? 'signUpLead' : 'logInLead')}</p>${join ? `<ul class="perks">${t('perks').map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${loginButton()}${join ? `<p class="fine-print">${t('signUpNote')} ${btn(t('privacy'), 'privacy', 'text-link')}</p>` : ''}<p class="auth-switch">${t(join ? 'haveAccount' : 'noAccount')} ${btn(t(join ? 'logIn' : 'signUp'), join ? 'signin' : 'signup', 'text-link')}</p>`;
 export function myPage(arch) {
   const p = state.profile, el = p.birth ? ELEMENTS[stemElement(pillars(p.birth, p.time, p.zone).day[0])] : '', made = cloud.user?.metadata?.creationTime, settings = `<section class="report-section"><h2>${t('settings')}</h2>${account(el)}</section>`;
-  if (!known()) return `<section class="subpage"><h1 class="subpage-title">${t('myPage')}</h1><div class="card my-guest"><h2>${t('myPageGuest')}</h2><ul class="perks">${t('perks').map(x => `<li>${x}</li>`).join('')}</ul><div class="button-row">${btn(t('signUp'), 'signup', 'primary-button')}${btn(t('logIn'), 'signin', 'secondary-button')}</div></div><div class="routine-slot" data-where="mypage">${routineCard()}</div>${keptDays('all').length ? archive(arch) : ''}${settings}</section>`;
+  if (!known()) return `<section class="subpage"><h1 class="subpage-title">${t('myPage')}</h1><div class="card my-guest"><h2>${t('myPageGuest')}</h2><ul class="perks">${t('perks').map(x => `<li>${x}</li>`).join('')}</ul><div class="button-row">${btn(t('signUp'), 'signup', 'primary-button')}${btn(t('logIn'), 'signin', 'secondary-button')}</div></div>${fullReportCard()}<div class="routine-slot" data-where="mypage">${routineCard()}</div>${keptDays('all').length ? archive(arch) : ''}${settings}</section>`;
   const stats = [[playedDays().length, 'statDays', 'records'], [streakNow(), 'statStreak', 'records'], [`${Object.keys(metTypes()).length}/16`, 'statTypes', 'me'], [`${Object.keys(state.badges).length}/${Object.keys(L.badges).length}`, 'statBadges', 'records'], [cloud.friends?.length ?? '–', 'statFriends', 'friends']];
   return `<section class="subpage"><h1 class="subpage-title">${t('myPage')}</h1>
     ${p.birth ? '' : `<div class="card my-welcome"><p><b>${t('newMember')}</b></p>${btn(`${t('fillProfile')} ${arrow}`, 'begin', 'primary-button small-button')}</div>`}
     <div class="card my-head">${avatar()}<div><h2>${who(myName())}</h2><p class="muted">${[cloud.user?.email, made && t('joinedOn', { date: fmtDate(new Date(made).toISOString().slice(0, 10), { year: 'numeric', month: 'long', day: 'numeric' }) })].filter(Boolean).map(esc).join('<br>')}</p></div>${p.type ? `<a class="my-type" href="#me"><strong>${p.type}</strong><span>${named(p.type)}</span></a>` : `<button class="secondary-button small-button" data-route="quiz">${t('quizCta')}</button>`}</div>
     <div class="my-stats">${stats.map(([n, k, r]) => `<a href="#${r}"><strong>${n}</strong><span>${t(k)}</span></a>`).join('')}</div>
+    ${fullReportCard()}
     <div class="routine-slot" data-where="mypage">${routineCard()}</div>
     <section class="report-section"><div class="row-head"><h2>${t('flCards')}</h2>${btn(t('flFix'), 'begin-again', 'text-link')}</div>${myCards()}</section>
     <div class="home-cards">${card(t('todayMe'), `${orbs(today())}${shownToday() ? `<div class="peer-head">${vibeImg(shownToday(), true)}<div><strong>${shownToday()}</strong><b>${named(shownToday())}</b></div></div>` : `<button class="primary-button small-button" data-route="draw">${t('drawBtn')} ${arrow}</button>`}`)}${card(t('insight'), insight())}</div>
@@ -325,13 +353,18 @@ export const answerDone = (inv, type) => `<section class="subpage"><p class="res
 // ---------------------------------------------------------------- records
 export function records(view) {
   const [y, m] = view.month.split('-').map(Number), first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), len = new Date(Date.UTC(y, m, 0)).getUTCDate(), td = today(); let cells = '<i></i>'.repeat(first);
-  for (let i = 1; i <= len; i++) { const d = `${view.month}-${String(i).padStart(2, '0')}`, x = state.days[d], mode = x?.done?.draw ? x.mode : ''; cells += `<button type="button" data-day="${d}" class="${d === td ? 'now' : ''}" aria-pressed="${d === view.day}" ${d > td ? 'disabled' : ''}>${mode ? vibeImg(mode, true, 'loading="lazy"') : ''}<span>${i}</span>${x ? `<em>${RITUALS.map(k => x.done?.[k] ? `<i style="background:${ELEMENT_COLOR[RITUAL_ELEMENT[k]]}"></i>` : '').join('')}</em>` : ''}</button>`; }
+  for (let i = 1; i <= len; i++) {
+    const d = `${view.month}-${String(i).padStart(2, '0')}`, x = state.days[d], mode = x?.done?.draw ? x.mode : '', mood = x?.mood ? +x.mood : 0, memo = !!(x?.note || '').trim();
+    const cls = [d === td ? 'now' : '', mood ? 'has-mood' : '', memo ? 'has-memo' : ''].filter(Boolean).join(' ');
+    const label = `${fmtDate(d, { month: 'long', day: 'numeric', weekday: 'short' })}${mood ? ` · ${t('moods')[mood - 1]}` : ''}${memo ? ` · ${x.note}` : ''}`;
+    cells += `<button type="button" data-day="${d}" class="${cls}" ${mood ? `style="--mood:${MOOD_COLOR[mood]}"` : ''} aria-pressed="${d === view.day}" aria-label="${esc(label)}" ${d > td ? 'disabled' : ''}>${mode ? vibeImg(mode, true, 'loading="lazy"') : ''}<span>${i}</span>${mood ? '<i class="mood-dot" aria-hidden="true"></i>' : ''}${memo ? '<i class="memo-dot" aria-hidden="true"></i>' : ''}${x ? `<em>${RITUALS.map(k => x.done?.[k] ? `<i style="background:${ELEMENT_COLOR[RITUAL_ELEMENT[k]]}"></i>` : '').join('')}</em>` : ''}</button>`;
+  }
   const days = playedDays(), week = Array.from({ length: 7 }, (_, i) => addDays(td, i - 6));
-  return `<section class="subpage"><h1 class="subpage-title">${t('recordsTitle')}</h1><p class="subpage-lead">${t('recordsLead')} ${t('daysPlayed', { n: days.length })} · ${t('streakN', { n: streakNow() })}</p><div class="records-layout"><section class="calendar card"><header>${btn('‹', 'month-prev', 'icon-button', `aria-label="${t('calPrev')}"`)}<h2>${fmtDate(view.month + '-01', { year: 'numeric', month: 'long' })}</h2>${btn('›', 'month-next', 'icon-button', `aria-label="${t('calNext')}" ${view.month >= td.slice(0, 7) ? 'disabled' : ''}`)}</header><div class="cal-week">${t('weekday').map(w => `<span>${w}</span>`).join('')}</div><div class="cal">${cells}</div></section><section class="card">${dayDetail(view.day)}</section></div>
+  return `<section class="subpage"><h1 class="subpage-title">${t('recordsTitle')}</h1><p class="subpage-lead">${t('recordsLead')} ${t('daysPlayed', { n: days.length })} · ${t('streakN', { n: streakNow() })}</p><div class="records-layout"><section class="calendar card"><header>${btn('‹', 'month-prev', 'icon-button', `aria-label="${t('calPrev')}"`)}<h2>${fmtDate(view.month + '-01', { year: 'numeric', month: 'long' })}</h2>${btn('›', 'month-next', 'icon-button', `aria-label="${t('calNext')}" ${view.month >= td.slice(0, 7) ? 'disabled' : ''}`)}</header><ul class="mood-legend" aria-label="${t('moodLegend')}">${[1, 2, 3, 4, 5].map(n => `<li style="--mood:${MOOD_COLOR[n]}"><i aria-hidden="true"></i>${t('moodShort')[n - 1]}</li>`).join('')}</ul><div class="cal-week">${t('weekday').map(w => `<span>${w}</span>`).join('')}</div><div class="cal">${cells}</div></section><section class="card">${dayDetail(view.day)}</section></div>
     <div class="home-cards">${card(t('weekEnergy'), `<div class="week">${week.map(d => { const e = state.days[d]?.energy; return `<div><div class="stack" ${e ? `role="img" aria-label="${ELEMENTS.map((k, i) => `${L.elements[k]} ${e[i]}`).join(', ')}"` : ''}>${e ? ELEMENTS.map((k, i) => `<i style="flex:${e[i]};background:${ELEMENT_COLOR[k]}"></i>`).join('') : ''}</div><span>${t('weekday')[new Date(d + 'T12:00:00Z').getUTCDay()]}</span></div>`; }).join('')}</div><p class="legend">${ELEMENTS.map(k => `<span><i style="background:${ELEMENT_COLOR[k]}"></i>${L.elements[k]}</span>`).join('')}</p>`)}${card(t('insight'), insight())}</div>
     <section class="report-section"><h2>${t('badges')}</h2><div class="badges">${Object.entries(L.badges).map(([id, [n, x]]) => `<div class="${state.badges[id] ? 'on' : ''}"><i aria-hidden="true">${{ first: '✦', full: '✺', s3: '3', s7: '7', s30: '30', vibes8: '8', vibes16: '16', mood7: '♥', peer3: '◎', friend3: '∞' }[id]}</i><b>${n}</b><span>${x}</span></div>`).join('')}</div></section></section>`;
 }
-function dayDetail(d) { const x = state.days[d], q = x?.q && L.questions[+x.q.slice(1).split(':')[0]]; return `<h2 class="day-title">${fmtDate(d)}</h2>${x ? `${x.done?.draw && x.mode ? `<div class="peer-head">${vibeImg(x.mode, true)}<div><strong>${x.mode}</strong><b>${named(x.mode)}</b></div></div>` : ''}${orbs(d)}${x.done?.tarot ? `<p>${t('tarot')} · ${L.tarot[x.tarot][0]}</p>` : ''}${q ? `<p>${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>` : ''}` : `<p class="muted">${t('dayEmpty')}</p>`}<h3 class="mini">${t('moodQ')}</h3>${moodCard(d)}`; }
+function dayDetail(d) { const x = state.days[d], q = x?.q && L.questions[+x.q.slice(1).split(':')[0]]; return `<h2 class="day-title">${fmtDate(d)}</h2>${x ? `${x.done?.draw && x.mode ? `<div class="peer-head">${vibeImg(x.mode, true)}<div><strong>${x.mode}</strong><b>${named(x.mode)}</b></div></div>` : ''}${orbs(d)}${x.done?.tarot ? `<p>${t('tarot')} · ${L.tarot[x.tarot][0]}</p>` : ''}${q ? `<p>${q[0]} <b>${q[1 + +x.q.split(':')[1]]}</b></p>` : ''}` : `<p class="muted">${t('dayEmpty')}</p>`}<div class="row-head"><h3 class="mini">${t('moodQ')}</h3><button type="button" class="text-link" data-day="${d}">${t('moodOpen')}</button></div>${moodCard(d)}`; }
 function insight() {
   const all = Object.values(state.days), moods = all.filter(x => x.mood), met = Object.entries(metTypes()).sort((a, b) => b[1] - a[1])[0], lines = []; if (met) lines.push(t('insightMode', { x: typeFull(met[0]) }));
   if (moods.length) lines.push(t('insightAvg', { n: (moods.slice(-14).reduce((s, x) => s + x.mood, 0) / Math.min(14, moods.length)).toFixed(1) }));
@@ -341,6 +374,114 @@ function insight() {
 }
 
 // ---------------------------------------------------------------- reports
+/** One month of the twelve-month flow: the short line stays, and “더 보기” opens the full reading. */
+function yearMonthCard(p, y, m, now, curMonth) {
+  const D = L.yearDetail, rel = m.rel, v = m.variant, el = stemElement(m.pillar[0]), brEl = BRANCH_EL[m.pillar[1]];
+  const pillar = `${STEMS[m.pillar[0]]}${BRANCHES[m.pillar[1]]}`, lucky = String(1 + Math.floor(rng(`${p.birth}/${y}/${m.month}/lucky`)() * 45)).padStart(2, '0');
+  const flow = [D.season[m.month - 1], ...D.core[rel][v], D.link[m.link]].join(' '), dom = D.domains[rel][v];
+  return `<div class="month-card${y === now && m.month === curMonth ? ' now' : ''}" data-month="${m.month}">
+    <div class="month-head"><b>${t('monthN', { n: m.month })}</b><small>${pillar}</small></div>
+    <p>${L.year[rel][v]}</p>
+    <button type="button" class="month-more" data-action="year-more" data-month="${m.month}" aria-expanded="false" aria-controls="yearDetail-${m.month}" aria-label="${t('yearMoreAria', { n: m.month })}">${t('yearMore')} <span aria-hidden="true">▾</span></button>
+    <div class="month-detail" id="yearDetail-${m.month}" hidden>
+      <h4>${t('ydFlow')}</h4><p class="yd-flow">${flow}</p>
+      <h4>${t('ydGuide')}</h4>
+      <dl class="yd-domains"><div><dt>${t('ydWork')}</dt><dd>${dom[0]}</dd></div><div><dt>${t('ydLove')}</dt><dd>${dom[1]}</dd></div><div><dt>${t('ydMoney')}</dt><dd>${dom[2]}</dd></div><div><dt>${t('ydHealth')}</dt><dd>${dom[3]}</dd></div></dl>
+      <h4>${t('ydDo')}</h4><ol class="yd-actions">${D.actions[rel][v].map(a => `<li>${a}</li>`).join('')}</ol>
+      <h4>${t('ydCare')}</h4><p class="yd-care">${D.caution[rel][v]}</p>
+      <h4>${t('ydLucky')}</h4>
+      <div class="yd-lucky"><span><small>${t('ydKeyword')}</small><b>${D.keyword[rel][v]}</b></span><span><small>${t('ydColor')}</small><b><i class="yd-swatch" style="background:${ELEMENT_COLOR[ELEMENTS[el]]}" aria-hidden="true"></i>${L.flow.colors[el]}</b></span><span><small>${t('ydNumber')}</small><b class="yd-num">${lucky}</b></span></div>
+      <p class="yd-meta">${t('ydPillar', { pillar, god: D.gods[rel] })} · ${t('ydEl', { a: L.elements[ELEMENTS[el]], b: L.elements[ELEMENTS[brEl]] })} · ${t('ydColorLead', { el: L.elements[ELEMENTS[el]] })}</p>
+    </div>
+  </div>`;
+}
+
+// ---------------------------------------------------------------- the composite AI report (#report/full)
+const frPrice = () => t('frPrice', { price: REPORT_SKU.price.toLocaleString('en-US') });
+/** Card on #me and #mypage that opens the composite AI report. */
+export function fullReportCard() {
+  const ent = entitled();
+  return `<section class="card fr-entry"><p class="eyebrow">${t('frKicker')}</p><h2>${t('frTitle')}</h2><p>${t('fullLead')}</p>
+    <div class="fr-entry-row"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><b>${frPrice()}</b></div>
+    <a class="primary-button small-button" href="#report/full">${t('frEntryCta')} ${arrow}</a></section>`;
+}
+const frChip = (href, text, cls = 'miss') => `<a class="fr-chip ${cls}" href="#${href}">${text} ›</a>`;
+const frChapterTitle = key => t(['frCh1', 'frCh2', 'frCh3', 'frCh4', 'frCh5'][['core', 'year', 'signs', 'pattern', 'plan'].indexOf(key)] || 'frCh1');
+function frResultView(data) {
+  const r = data?.report;
+  if (!r) return `<section class="fr-result"><div class="card"><p class="ai-text">${esc(data?.text || '').replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p></div></section>`;
+  return `<section class="fr-result">
+    <div class="card fr-result-head"><p class="result-kicker">${t('frResultKicker', { date: fmtDate(today(), { year: 'numeric', month: 'long', day: 'numeric' }) })}</p>${r.title ? `<h2>${esc(r.title)}</h2>` : ''}${r.summary ? `<p class="fr-summary">${esc(r.summary)}</p>` : ''}</div>
+    ${r.sections.map(x => `<article class="card fr-section"><h3>${esc(x.heading || frChapterTitle(x.key))}</h3><p>${esc(x.body).replace(/\n+/g, '<br>')}</p></article>`).join('')}
+    ${r.actions?.length ? `<div class="card fr-actions"><h3>${t('frActionsTitle')}</h3><ol>${r.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ol></div>` : ''}
+    ${r.closing ? `<p class="fr-closing">${esc(r.closing)}</p>` : ''}
+    <p class="fine-print">${t('aiNote')}</p></section>`;
+}
+function fullReportBody() {
+  const f = reportFacts(), ent = entitled(), rs = fullState, price = frPrice();
+  const miss = (href, label) => frChip(href, label ?? `${t('frMissing')} · ${t('frGoMeasure')}`);
+  const row = (title, state, line, chips, need) => `<li class="fr-source ${state}"><div class="fr-source-head"><b>${title}</b><span class="fr-chips">${chips}</span></div>${line ? `<p>${line}</p>` : ''}${need ? `<p class="fr-need">${need}</p>` : ''}</li>`;
+  // --- what goes in: real saves only; anything missing leads straight to where it is measured
+  const countsText = f.has.saju ? f.saju.counts.map((n, i) => `${L.elements[ELEMENTS[i]]} ${n}`).join(' ') : '';
+  const sajuLine = f.has.saju ? `${t('dayMaster')} ${STEMS[f.saju.pillars.day[0]]} · ${L.elements[ELEMENTS[f.saju.el]]} · ${t('frCounts', { x: countsText })}` : '';
+  const yearLine = f.has.year ? `${t('monthN', { n: f.flow.cur.month })} · ${L.year[f.flow.cur.rel][f.flow.cur.variant]}` : '';
+  const typeLine = f.rar ? `${f.rar.code} · ${L.rarity.combos[f.sub][0]} · ${t('rankOf64', { n: f.rar.rank })}` : f.has.type ? `${f.type} · ${L.types[f.type][0]}` : '';
+  const photoLine = [f.has.palm ? t('frPalmLine', { title: esc(f.palm.title || t('palmTitle')) }) : '', f.has.face ? t('frFaceLine', { title: esc(f.face.title || t('faceTitle')) }) : ''].filter(Boolean).join(' · ');
+  const rc = f.recent, recentLine = f.has.recent ? t(rc.moodDays ? 'frRecentSummary' : 'frRecentNoMood', { days: rc.records, tarot: rc.tarot, avg: rc.moodAvg }) : '';
+  const sources = [
+    row(t('frSourceSaju'), f.has.saju ? 'ok' : 'miss', sajuLine, f.has.saju ? frChip('report/saju', t('frSee'), 'ok') : miss('start'), f.has.saju ? '' : t('frNeed_saju')),
+    row(t('frSourceYear'), f.has.year ? 'ok' : 'miss', yearLine, f.has.year ? frChip('report/year', t('frSee'), 'ok') : miss('start'), f.has.year ? '' : t('frNeed_year')),
+    row(t('frSourceType'), f.rar ? 'ok' : f.has.type ? 'part' : 'miss', typeLine, f.rar ? frChip('rarity', t('frSee'), 'ok') : f.has.type ? miss('rarity') : miss('quiz'), f.has.type && !f.rar ? `${t('frNeed_sub')}` : f.has.type ? '' : t('frNeed_type')),
+    row(t('frSourcePhoto'), f.has.photo ? (f.has.palm && f.has.face ? 'ok' : 'part') : 'miss', photoLine,
+      f.has.photo ? `${f.has.palm && f.has.face ? frChip('report/palm', t('frSee'), 'ok') : ''}${f.has.palm ? '' : miss('report/palm', `${t('palmTitle')} ›`)}${f.has.face ? '' : miss('report/face', `${t('faceTitle')} ›`)}` : `${miss('report/palm', `${t('palmTitle')} ›`)}${miss('report/face', `${t('faceTitle')} ›`)}`,
+      f.has.photo ? '' : t('frNeed_photo')),
+    row(t('frSourceRecent'), f.has.recent ? 'ok' : 'miss', recentLine, f.has.recent ? frChip('tarot', t('frSee'), 'ok') : miss('tarot'), f.has.recent ? '' : t('frNeed_recent')),
+  ].join('');
+  // --- chapter 1 free sample, built from the real data on this device
+  const hasSample = f.has.saju || f.has.type, sample = [];
+  if (!hasSample) sample.push(t('frSampleNoData'));
+  else {
+    if (f.has.saju) { const top = f.saju.counts.indexOf(Math.max(...f.saju.counts)), lack = f.saju.counts.indexOf(Math.min(...f.saju.counts));
+      sample.push(t('frSampleSaju', { el: L.elements[ELEMENTS[f.saju.el]], stem: L.flow.stems[f.saju.pillars.day[0]][0], top: L.elements[ELEMENTS[top]], lack: L.elements[ELEMENTS[lack]], tip: L.elementTip[ELEMENTS[lack]] })); }
+    else sample.push(t('frSampleNoSaju'));
+    if (f.rar) sample.push(t('frSampleType', { code: f.rar.code, combo: L.rarity.combos[f.sub][0], rank: f.rar.rank, line: L.types[f.type][1] }));
+    else if (f.has.type) sample.push(t('frSampleType16', { type: f.type, name: L.types[f.type][0] }));
+    else sample.push(t('frSampleNoType'));
+  }
+  // --- table of contents
+  const done = rs.status === 'done' && rs.data, have = new Set(done ? (rs.data.report?.sections || []).map(x => x.key) : []);
+  const chapters = [
+    ['core', 'frCh1', 'frCh1Desc', hasSample, 'start'], ['year', 'frCh2', 'frCh2Desc', f.has.year, 'start'], ['signs', 'frCh3', 'frCh3Desc', f.has.photo, 'report/palm'], ['pattern', 'frCh4', 'frCh4Desc', f.has.recent, 'tarot'], ['plan', 'frCh5', 'frCh5Desc', true, '']];
+  const toc = chapters.map(([key, title, desc, ready, href], i) => `<li class="fr-toc-row ${done && have.has(key) ? 'open' : ready ? '' : 'empty'}"><span class="fr-toc-n">${i + 1}</span><div><b>${t(title)}</b><p>${t(desc)}</p></div>${done ? (have.has(key) ? '<em class="fr-toc-state open">✓</em>' : ready ? '<em class="fr-toc-state">·</em>' : `<a class="fr-chip miss" href="#${href}">${t('frGoMeasure')} ›</a>`) : ready ? '<em class="fr-toc-state">🔒</em>' : `<a class="fr-chip miss" href="#${href}">${t('frGoMeasure')} ›</a>`}</li>`).join('');
+  // --- call to action: unlocked account, beta purchase sheet, or a nudge to measure first
+  let cta = '';
+  if (ent) {
+    if (done) cta = `<div class="button-row">${btn(t('frReasonTried'), 'ai-full', 'secondary-button small-button', rs.status === 'loading' ? 'disabled' : '')}</div>`;
+    else cta = btn(rs.status === 'loading' ? t('frCtaWait') : `${t('frCtaAi')}`, 'ai-full', 'primary-button', rs.status === 'loading' ? 'disabled aria-busy="true"' : '');
+  } else if (hasSample || f.has.photo || f.has.recent) {
+    cta = btn(t('frCtaBuy', { price }), 'report-buy', 'primary-button') + `<p class="fine-print">${t('frBuyBetaNote')}</p>` + (reportOrder() ? `<p class="muted fr-order-hint">✓ ${t('frOrderHint')}</p>` : '');
+  } else cta = `<p class="muted">${t('frEmpty')}</p>`;
+  const err = rs.error === 'pass' ? t('frIssueLocked') : t('frIssueFail');
+  return `<div class="fr-page">
+    <div class="fr-bar"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><b class="fr-price">${price}</b></div>
+    <section class="report-section fr-sources"><h2>${t('frSourcesTitle')}</h2><p class="muted">${t('frSourcesLead')}</p><ul class="fr-source-list">${sources}</ul></section>
+    ${done ? frResultView(rs.data) : `<section class="report-section"><h2>${t('frPreviewLabel')}</h2><div class="card fr-sample">${sample.map(x => `<p>${x}</p>`).join('')}</div></section>`}
+    <section class="report-section"><h2>${t('frToc')}</h2><ol class="fr-toc">${toc}</ol>${done ? '' : `<p class="muted fr-locked-note">${t('frLockedNote')}</p>`}</section>
+    <div class="fr-cta">${cta}${rs.status === 'loading' ? `<p class="fr-status" role="status">${t('frCtaWait')}</p>` : ''}${rs.status === 'error' ? `<p class="photo-error" role="alert">${esc(err)}</p>` : ''}${!member() && cloud.on ? `<div class="save-hint"><p>${t('frNeedLogin')}</p>${loginButton()}</div>` : ''}</div>
+  </div>`;
+}
+/** The beta payment sheet: what the report holds, the price, the payment-opening notice and the local reservation. */
+export function reportBox() {
+  const price = frPrice();
+  return `<h2 id="dialogTitle">${t('frSheetTitle')}</h2>
+  <div class="fr-sheet">
+    <p class="muted fr-sheet-lead">${t('frSheetLead')}</p>
+    <div class="shop-summary"><div class="shop-summary-head"><span class="shop-badge">${t('frBadgeBeta')}</span><b>${t('frTitle')}</b><strong class="shop-price-big">${price}</strong></div><ul class="perks">${t('frSheetIncluded').map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="shop-prep" role="note"><b>${t('frSheetPrep')}</b><p>${t('frSheetPrepDesc')}</p></div>
+    <div class="button-row shop-actions">${btn(t('frSheetReserve'), 'report-reserve', 'primary-button small-button')}${btn(t('close'), 'close', 'secondary-button small-button')}</div>
+  </div>`;
+}
+
 const needBirth = () => `<p>${t('sajuNeed')}</p>${btn(t('addBirth'), 'begin')}`;
 const typeSelect = (name, v) => `<select name="${name}">${['', ...TYPE_IDS].map(k => `<option value="${k}" ${k === v ? 'selected' : ''}>${k ? typeFull(k) : t('unset')}</option>`).join('')}</select>`;
 // ---------------------------------------------------------------- palm & face photo readings
@@ -391,12 +532,21 @@ function photoReport(id, s) {
 }
 export function report(id, s) {
   const p = state.profile; let body = '';
-  if (id === 'saju') { if (!p.birth) body = needBirth(); else { const x = pillars(p.birth, p.time, p.zone), el = stemElement(x.day[0]), counts = elementCounts(x), sum = counts.reduce((a, b) => a + b, 0);
-    body = `<div class="pillars">${['hour', 'day', 'month', 'year'].map((k, i) => `<div class="${k === 'day' ? 'me' : ''}"><small>${t('pillarNames')[i]}</small>${x[k] ? `<b>${STEMS[x[k][0]]}</b><b>${BRANCHES[x[k][1]]}</b>` : `<b class="q">?</b><span>${t('unknownTime')}</span>`}</div>`).join('')}</div><p><b>${t('dayMaster')} ${STEMS[x.day[0]]}</b> · ${L.elements[ELEMENTS[el]]}</p><h3 class="mini">${t('myElements')}</h3>${energyBars(counts.map(n => Math.round(n / sum * 100)))}<p>${t('natalTop', { x: L.elements[ELEMENTS[counts.indexOf(Math.max(...counts))]] })} ${t('natalLack', { x: L.elements[ELEMENTS[counts.indexOf(Math.min(...counts))]] })} <b>${L.elementTip[ELEMENTS[counts.indexOf(Math.min(...counts))]]}</b></p><p class="fine-print">${t('sajuBasis')}</p>`; } }
+  if (id === 'saju') { if (!p.birth) body = needBirth(); else { const x = pillars(p.birth, p.time, p.zone), el = stemElement(x.day[0]), counts = elementCounts(x), sum = counts.reduce((a, b) => a + b, 0), top = counts.indexOf(Math.max(...counts)), lack = counts.indexOf(Math.min(...counts));
+    body = `<section class="saju-hero" style="--el:${ELEMENT_COLOR[ELEMENTS[el]]}">
+      <div class="el-frame saju-art">${elementImg(el)}</div>
+      <div class="saju-hero-copy"><small>${t('dayMaster')}</small><div class="saju-hero-name"><b>${STEMS[x.day[0]]}</b><span>${L.elements[ELEMENTS[el]]}</span></div><strong>${L.flow.stems[x.day[0]][0]}</strong><p>${L.flow.stems[x.day[0]][1]}</p></div>
+    </section>
+    <div class="pillars">${['hour', 'day', 'month', 'year'].map((k, i) => `<div class="${k === 'day' ? 'me' : ''}" ${k === 'day' ? `style="--el:${ELEMENT_COLOR[ELEMENTS[el]]}"` : ''}><small>${t('pillarNames')[i]}</small>${x[k] ? `<b>${STEMS[x[k][0]]}</b><b>${BRANCHES[x[k][1]]}</b>` : `<b class="q">?</b><span>${t('unknownTime')}</span>`}</div>`).join('')}</div>
+    <h3 class="mini">${t('myElements')}</h3>
+    <div class="el-board">${ELEMENTS.map((k, i) => { const pc = Math.round(counts[i] / sum * 100); return `<div class="el-tile${i === el ? ' me' : ''}${counts[i] ? '' : ' zero'}" style="--el:${ELEMENT_COLOR[k]}"><span class="el-thumb">${elementImg(i, true)}</span><b>${L.elements[k]}</b><em>${counts[i]}</em><div class="el-meter"><i style="width:${Math.max(4, pc)}%"></i></div><small>${pc}%</small>${i === el ? `<i class="el-me">${t('me')}</i>` : ''}</div>`; }).join('')}</div>
+    <p class="el-summary">${t('natalTop', { x: L.elements[ELEMENTS[top]] })} ${t('natalLack', { x: L.elements[ELEMENTS[lack]] })} <b>${L.elementTip[ELEMENTS[lack]]}</b></p>
+    <p class="fine-print">${t('sajuBasis')}</p>`; } }
   if (id === 'job') body = workReport();
-  if (id === 'year') { const now = +today().slice(0, 4), y = s.year || now; body = !p.birth ? needBirth() : `<label class="field">${t('year')}<select id="yearSelect">${[now - 1, now, now + 1].map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></label><div class="months">${yearFlow(p, y).map(m => `<div class="${y === now && m.month === +today().slice(5, 7) ? 'now' : ''}"><b>${t('monthN', { n: m.month })}</b><small>${STEMS[m.pillar[0]]}${BRANCHES[m.pillar[1]]}</small><p>${L.year[m.rel][m.variant]}</p></div>`).join('')}</div><p class="fine-print">${t('sajuBasis')}</p>`; }
+  if (id === 'year') { const now = +today().slice(0, 4), y = s.year || now; body = !p.birth ? needBirth() : `<label class="field">${t('year')}<select id="yearSelect">${[now - 1, now, now + 1].map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></label><div class="months">${yearFlow(p, y).map(m => yearMonthCard(p, y, m, now, +today().slice(5, 7))).join('')}</div><p class="fine-print">${t('sajuBasis')}</p>`; }
   if (id === 'compat') body = `<form id="compatForm"><div class="form-grid"><label>${t('me')}${typeSelect('mine', p.type)}</label><label>${t('theirType')}${typeSelect('other', s.other || '')}</label><label>${t('theirBirth')}<input type="date" name="birth" min="1900-01-01" max="${today()}" value="${esc(s.birth || '')}"></label></div><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('compatNote')}</p><div id="compatResult">${s.html || ''}</div>`;
   if (id === 'palm' || id === 'face') body = photoReport(id, s);
+  if (id === 'full') body = fullReportBody();
   if (id === 'dream') { const hit = s.hits || []; body = `<form id="dreamForm"><label class="field">${t('dreamLead')}<textarea name="text" maxlength="400" placeholder="${t('dreamPh')}">${esc(s.text || '')}</textarea></label><button class="primary-button">${t('seeResult')} ${arrow}</button></form><p class="fine-print">${t('dreamKeep')}</p><h3 class="mini">${t('dreamPick')}</h3><div class="tags">${L.dreams.map(([n], i) => `<button type="button" data-dream="${i}" aria-pressed="${hit.includes(i)}">${n}</button>`).join('')}</div>${hit.map(i => `<div class="dream-hit"><b>${L.dreams[i][0]}</b><p>${L.dreams[i][2]}</p></div>`).join('')}${s.none ? `<p>${t('dreamNone')}</p>` : ''}${s.text ? `<p class="saved-line">✓ ${t('dreamSaved')} <a class="text-link" href="#mypage">${t('toArchive')} ›</a></p>` : ''}`; }
   const ai = s.ai !== false && member() && window.aiReady && (id === 'dream' ? s.text : id === 'saju' && p.birth);
   return `<article class="report-page"><nav class="breadcrumb"><a href="#me">${t('navMe')}</a><span>›</span><span>${t(REPORTS[id])}</span></nav><h1 class="subpage-title">${t(REPORTS[id])}</h1><p class="subpage-lead">${id === 'dream' ? '' : t(id + 'Lead')}</p><div class="report-content">${body}${ai ? `<div class="ai-box">${s.aiText ? `<p class="ai-text">${esc(s.aiText).replace(/\n+/g, '<br>')}</p><p class="fine-print">${t('aiNote')}</p>` : btn(`✦ ${t('aiRead')}`, 'ai', 'primary-button', `data-kind="${id}"`)}</div>` : ''}</div><p class="fine-print">${t('funNote')}</p></article>`;
