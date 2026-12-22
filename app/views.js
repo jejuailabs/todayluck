@@ -13,6 +13,7 @@ import { RELS, TYPES, TYPE_IDS, TYPE_COLOR, AXES, ELEMENTS, ELEMENT_COLOR, RITUA
 import { reportFacts, entitled, fullState, reportOrder } from './report.js';
 import { rarityInfo, TIERS } from './types64.js';
 import { card as routineCard } from './routine.js';
+import { dailyReportCard } from './daily-report.js';
 import { loveHomeCard, loveIndexCard } from './love.js';
 
 export const A = 'daily-play/assets/';
@@ -163,7 +164,7 @@ export function home() {
       ${identity()}</div>
     <section class="daily-strip"><div class="strip-intro"><h2 class="section-underline">${t('collection')}</h2><p>${t('collectionDesc')}</p></div>
       ${RITUALS.slice(1).map(k => `<button class="daily-item" data-route="${k}" type="button">${img(ASSET[k])}<strong>${t(k + 'Short')}</strong>${isDone(k) ? `<span class="done-dot">${t('doneToday')}</span>` : ''}</button>`).join('')}</section>
-    <div class="home-cards">${loveHomeCard()}${startBanner()}${guideCard()}${charmCard()}${tableCard()}${homeCard()}${card(t('moodQ'), moodCard())}${careCard()}${questionCard()}${dailyCard()}${rarityEntry()}</div>
+    <div class="home-cards">${dailyReportCard()}${loveHomeCard()}${startBanner()}${guideCard()}${charmCard()}${tableCard()}${homeCard()}${card(t('moodQ'), moodCard())}${careCard()}${questionCard()}${dailyCard()}${rarityEntry()}</div>
     <section class="reference-strip"><h2><a href="#me">${t('atlas')} <span>›</span></a></h2><div class="reference-links">${Object.entries(REPORTS).map(([id, k]) => `<a href="#report/${id}">${t(k)}</a>`).join('')}</div></section></section>`;
 }
 
@@ -472,6 +473,12 @@ function fullReportBody() {
     row({ title: t('frSourcePhoto'), state: f.has.photo ? (f.has.palm && f.has.face ? 'ok' : 'part') : 'miss', color: '#141953', thumbs: ['report-palm.webp', 'report-face.webp'], line: photoLine,
       chips: `${f.has.palm ? frChip('report/palm', t('palmTitle'), 'ok') : miss('report/palm', t('palmTitle'))}${f.has.face ? frChip('report/face', t('faceTitle'), 'ok') : miss('report/face', t('faceTitle'))}`, need: f.has.photo ? '' : t('frNeed_photo') }),
     row({ title: t('frSourceRecent'), state: f.has.recent ? 'ok' : 'miss', color: '#8fbe17', thumbs: ['tarot.webp'], line: recentLine, chips: f.has.recent ? frChip('tarot', t('frSee'), 'ok') : miss('tarot'), need: f.has.recent ? '' : t('frNeed_recent') }),
+    (() => {
+      const lv = state.love && state.love.type ? state.love : null;
+      const lvTy = lv ? L.love?.types?.[lv.type] : null;
+      const lvLine = lv && lvTy ? `${Number(lv.temp).toFixed(1)}°C · ${lvTy.name}` : '';
+      return row({ title: '나의 연애 온도 (20문항)', state: lv ? 'ok' : 'miss', color: '#e6547a', thumbs: ['charm/crush.webp'], line: lvLine, chips: lv ? frChip('love/result', t('frSee'), 'ok') : frChip('love', '검사하러 가기', 'miss'), need: lv ? '' : '연애 성향·찰떡/상극 궁합을 리포트에 함께 엮을 수 있어요.' });
+    })(),
   ].join('');
   // --- chapter 1 free sample, built from the real data on this device
   const hasSample = f.has.saju || f.has.type, sample = [];
@@ -522,7 +529,12 @@ function fullReportBody() {
   </header>`;
   return `<div class="fr-page">
     ${hero}
-    <section class="fr-block fr-sources"><h2>${t('frSourcesTitle')}</h2><p class="fr-lead">${t('frSourcesLead')}</p><ul class="fr-source-list">${sources}</ul></section>
+    <section class="fr-block fr-sources"><h2>${t('frSourcesTitle')}</h2><p class="fr-lead">${t('frSourcesLead')}</p>${(() => {
+    const lvOk = !!(state.love && state.love.type);
+    const doneCnt = [f.has.saju, f.has.year, f.has.type, f.has.photo, f.has.recent, lvOk].filter(Boolean).length;
+    const pct = Math.round(doneCnt / 6 * 100);
+    return `<div class="fr-ready"><div class="fr-ready-head"><b>리포트 데이터 완성도</b><span><strong>${pct}%</strong> (${doneCnt} / 6)</span></div><div class="fr-ready-bar"><i style="width:${pct}%"></i></div><p class="fr-ready-note">${doneCnt === 6 ? '모든 데이터가 모였어요! 가장 깊은 종합 분석을 만들 수 있어요.' : '안 한 항목은 아래 버튼으로 채우면 리포트 정확도와 깊이가 훨씬 올라가요.'}</p></div>`;
+  })()}<ul class="fr-source-list">${sources}</ul></section>
     ${done ? frResultView(rs.data) : `<section class="fr-block fr-preview"><h2>${t('frPreviewLabel')}</h2><div class="fr-sample"><span class="fr-sample-mark" aria-hidden="true">“</span>${sample.map(x => `<p>${x}</p>`).join('')}</div></section>`}
     <section class="fr-block fr-toc-block"><h2>${t('frToc')}</h2><ol class="fr-toc">${toc}</ol>${done ? '' : `<p class="muted fr-locked-note">${t('frLockedNote')}</p>`}</section>
     <div class="fr-cta${hasCta ? ' on' : ''}">${cta}${rs.status === 'loading' ? `<p class="fr-status" role="status">${t('frCtaWait')}</p>` : ''}${rs.status === 'error' ? `<p class="photo-error" role="alert">${esc(err)}</p>` : ''}${!member() && cloud.on ? `<div class="save-hint"><p>${t('frNeedLogin')}</p>${loginButton()}</div>` : ''}</div>
