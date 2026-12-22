@@ -112,13 +112,40 @@ export function questionReply() {
     ${votes.length ? `<p class="reply-sub">${t('dailyQFriends')}: ${q.a.map((a, i) => `${a} ${who2[i].length}`).join(' · ')}</p>` : ''}${btn(t('qAsk'), 'ask-question', 'secondary-button small-button')}</div>`;
 }
 const pokeLine = () => { return cloud.pokes.length ? `<p class="poke-line">${cloud.pokes.slice(0, 3).map(p => `<span><i class="dot" style="background:${ELEMENT_COLOR[p.el]}"></i>${t('gotEnergy', { name: who(p.name), x: L.elements[p.el] })}</span>`).join('')}</p>` : ''; };
+// ---------------------------------------------------------------- home hero: one of three core plays, picked at random per visit
+const HERO_ORDER = ['draw', 'tarot', 'cookie'];
+const HERO = {
+  draw: { asset: 'printer', title: 'heroDrawTitle', desc: 'heroDrawDesc', route: 'draw' },
+  tarot: { asset: 'tarot', title: 'heroTarotTitle', desc: 'heroTarotDesc', btn: 'heroTarotBtn', route: 'tarot' },
+  cookie: { asset: 'cookie', title: 'heroCookieTitle', desc: 'heroCookieDesc', btn: 'heroCookieBtn', route: 'cookie' },
+};
+let heroPick = '';
+/** Pick one of the three core plays for this visit — paths not yet done today come first. */
+export function rollHero() {
+  const undone = HERO_ORDER.filter(k => !isDone(k)), pool = undone.length ? undone : HERO_ORDER;
+  heroPick = pool[Math.floor(Math.random() * pool.length)];
+  return heroPick;
+}
+export function setHero(k) { if (HERO_ORDER.includes(k)) heroPick = k; }
+function heroPlay() {
+  const k = HERO_ORDER.includes(heroPick) ? heroPick : rollHero(), h = HERO[k], machine = k === 'draw';
+  return `<div class="hero-play" data-hero="${k}">
+      <div class="hero-play-media${machine ? ' machine-wrap' : ''}">
+        <button type="button" class="hero-play-img${machine ? ' machine-visual' : ''}" data-route="${h.route}" aria-label="${esc(t(h.title))}">${img(h.asset)}</button>
+        ${machine ? `<span class="machine-brand" aria-hidden="true">TODAYLUCK</span><button class="print-action" type="button" data-route="draw">${isDone('draw') ? t('drawnBtn') : t('drawBtn')}</button>` : ''}
+      </div>
+      <div class="hero-play-copy"><small>${esc(t('heroRandomKicker'))}</small><h2>${esc(t(h.title))}</h2><p>${esc(t(h.desc))}</p></div>
+      ${machine ? '' : `<button type="button" class="primary-button hero-play-cta" data-route="${h.route}">${esc(t(h.btn))} ${arrow}</button>`}
+      <div class="hero-switch" role="tablist" aria-label="${esc(t('heroSwitch'))}">${HERO_ORDER.map(x => `<button type="button" role="tab" aria-selected="${x === k}" class="${x === k ? 'on' : ''}" data-action="hero-pick" data-v="${x}">${esc(t(HERO[x].title))}${isDone(x) ? ' ✓' : ''}</button>`).join('')}</div>
+    </div>`;
+}
 export function home() {
   const n = streakNow(), doneN = RITUALS.filter(k => isDone(k)).length;
   return `<section class="home">
     <div class="day-bar"><span>${fmtDate(today())}</span><b>${n ? t('streakN', { n }) : t('streakZero')}</b>${orbs(today())}<span>${t('orbs', { n: doneN })}</span></div>${pokeLine()}
     <div class="routine-slot" data-where="home">${routineCard()}</div>
     <div class="home-hero"><h1 class="hero-heading"><span>${t('heroA')}</span><span>${t('heroB')}</span><span>${t('heroC')}</span></h1>
-      <div class="machine-wrap"><button type="button" class="machine-visual" data-route="draw" aria-label="${t('machineOpen')}">${img('printer')}</button><span class="machine-brand" aria-hidden="true">TODAYLUCK</span><button class="print-action" type="button" data-route="draw">${isDone('draw') ? t('drawnBtn') : t('drawBtn')}</button></div>
+      <div class="hero-stage">${heroPlay()}</div>
       ${identity()}</div>
     <section class="daily-strip"><div class="strip-intro"><h2 class="section-underline">${t('collection')}</h2><p>${t('collectionDesc')}</p></div>
       ${RITUALS.slice(1).map(k => `<button class="daily-item" data-route="${k}" type="button">${img(ASSET[k])}<strong>${t(k + 'Short')}</strong>${isDone(k) ? `<span class="done-dot">${t('doneToday')}</span>` : ''}</button>`).join('')}</section>

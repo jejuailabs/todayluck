@@ -271,6 +271,7 @@ const actions = {
   'share-type': () => { const id = S.state.profile.type; share(t('shareType', { x: `${coded(id, S.state.profile.axes)} · ${id} ${typeName(id)}` }), M.typeLink(id, 'quiz')); },
   'share-test': () => { const id = route.split('/')[1], x = L.tests[id]; share(`${x.title}: ${x.r[test.done][0]}`, `${M.SITE}/?l=${lang}#test/${id}`); },
   'check-redo': b => { const mode = b.dataset.mode; if (mode === 'daily') { quiz = { ...newCheck('daily'), done: false }; paint(); return scrollTo(0, 0); } setDraft(mode, ''); go('quiz/' + mode); },
+  'hero-pick': b => { V.setHero(b.dataset.v); repaint(); },
   'share-day': () => { const x = S.dayOf(S.today()).self; share(`${t('dayResult')} ${coded(x.type, x.axes)} · ${x.type} ${typeName(x.type)}`, M.typeLink(x.type, 'quiz')); },
   place: () => open(K.placeBox()), begin: () => go('start'), 'begin-again': () => { again = true; go('start'); },
   match: async () => { if (W.todayEl() < 0) { toast(t('gfNeedDraw')); return go('draw'); } open(await W.matchBox(meetUrl())); }, 'match-share': () => share(t('mtTitle'), meetUrl()),
@@ -346,6 +347,7 @@ C.onCloud(() => { header(); const line = $('#syncLine'); if (line && C.member())
 S.onChange(() => { if (route === 'home' || route === 'mypage') RT.refresh(); });
 await setLang(detect(), false);
 { const q = new URLSearchParams(location.search).get('q'); if (q) { const sr = SEO.searchRoute(q); if (sr) { const u = new URL(location.href); u.searchParams.delete('q'); u.hash = sr; history.replaceState(history.state, '', u); } } }
+V.rollHero();
 shell(); render();
 if (C.cloud.on) { const start = () => C.init().then(() => { if (C.member()) C.loadFriends().then(celebrate).catch(() => {}); }).catch(() => {}); if (S.state.uid) start(); else (window.requestIdleCallback || setTimeout)(start, { timeout: 4000 }); }
 if (!['localhost', '127.0.0.1'].includes(location.hostname)) { fetch('/api/reading').then(r => r.json()).then(j => { window.aiReady = j.ready === true; if (window.aiReady && route.startsWith('report/')) repaint(); }).catch(() => {}); navigator.serviceWorker?.register('/sw.js').catch(() => {}); }

@@ -49,33 +49,27 @@ export function analyses() {
   return out.slice(0, 3);
 }
 
-/** The routine card. `where` is 'home' or 'mypage' (used when the card refreshes itself). */
+/** One-word labels and icons for the compact strip. */
+const ICON = { draw: '🎫', tarot: '🃏', cookie: '🥠', numbers: '🔢', charm: '🧿' };
+const SHORT = { draw: 'rtShort1', tarot: 'rtShort2', cookie: 'rtShort3', numbers: 'rtShort4', charm: 'rtShort5' };
+
+/** The routine card: a slim one-row icon strip (about 80–100px tall) so the hero stays above the fold. */
 export function card() {
-  if (!member()) {
-    const preview = ['rtItem1', 'rtItem2', 'rtItem3', 'rtItem4', 'rtItem5'];
-    return `<section class="card routine-card guest">
-      <header class="rt-head"><div><p class="rt-kicker">TODAYLUCK ROUTINE</p><h3>${esc(t('rtGuestTitle'))}</h3></div><span class="rt-lock" aria-hidden="true">🔒</span></header>
-      <p class="rt-lead">${esc(t('rtGuestLead'))}</p>
-      <ol class="rt-list preview">${preview.map((k, i) => `<li class="rt-item"><span class="rt-check" aria-hidden="true">${i + 1}</span><span class="rt-copy"><b>${esc(t(k))}</b></span><em class="rt-state">${esc(t('rtTodo'))}</em></li>`).join('')}</ol>
-      <div class="button-row rt-guest-cta"><button type="button" class="primary-button small-button" data-action="signin">${esc(t('rtGuestCta'))}</button></div>
-    </section>`;
-  }
-  const list = todayItems(), n = list.length, doneN = list.filter(x => x.done).length, pct = Math.round(doneN / n * 100), an = analyses();
-  return `<section class="card routine-card">
-    <header class="rt-head">
-      <div><p class="rt-kicker">${esc(fmtDate(today()))} · TODAYLUCK ROUTINE</p><h3>${esc(t('rtTitle'))}</h3></div>
-      <div class="rt-score" aria-label="${esc(t('rtProgress', { done: doneN, total: n }))}"><strong>${doneN}</strong><span>/ ${n}</span></div>
-    </header>
-    <div class="rt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${doneN}" aria-label="${esc(t('rtProgress', { done: doneN, total: n }))}"><i style="width:${pct}%"></i></div>
-    <p class="rt-progress">${esc(t('rtProgress', { done: doneN, total: n }))}</p>
-    <ol class="rt-list">${list.map((x, i) => `<li class="rt-item ${x.done ? 'done' : ''}"><a href="#${x.route}" data-rt="${x.id}">
-      <span class="rt-check" aria-hidden="true">${x.done ? '✓' : i + 1}</span>
-      <span class="rt-copy"><b>${esc(t(x.key))}</b><small>${esc(t(x.hint))}</small></span>
-      <em class="rt-state">${esc(x.done ? t('rtDone') : t('rtTodo'))}</em></a></li>`).join('')}</ol>
-    ${doneN === n ? `<p class="rt-all">${esc(t('rtAllDone'))}</p>` : ''}
-    ${an.length ? `<div class="rt-analyses"><h4>${esc(t('rtAnalysis'))}</h4><p class="muted">${esc(t('rtAnalysisLead'))}</p>
-      <div class="rt-chips">${an.map(x => `<a class="rt-chip" href="#${x.route}" data-rt-chip="${x.id}"><b>${esc(t(x.labelKey))}</b><small>${esc(x.ago == null ? t('rtChipNew') : t('rtChipAgo', { n: x.ago }))}</small></a>`).join('')}</div></div>` : ''}
-    <footer class="rt-foot"><a class="text-link" href="#shop">${esc(t('rtGoShop'))} ›</a><span class="muted">${esc(t('rtKeep'))}</span></footer>
+  const mem = member(), list = todayItems(), n = list.length, doneN = list.filter(x => x.done).length, pct = Math.round(doneN / n * 100), an = analyses();
+  const label = t('rtProgress', { done: doneN, total: n });
+  return `<section class="routine-card slim${mem ? '' : ' guest'}" aria-label="${esc(t('rtTitle'))}">
+    <div class="rb-head">
+      <span class="rb-kicker">${esc(t('rtToday'))}</span>
+      <span class="rb-score" aria-label="${esc(label)}"><b>${doneN}</b><span>/${n}</span></span>
+      <span class="rb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${doneN}" aria-label="${esc(label)}"><i style="width:${pct}%"></i></span>
+    </div>
+    <ol class="rb-items">${list.map(x => `<li><a href="#${x.route}" class="rb-item${x.done ? ' done' : ''}" data-rt="${x.id}" aria-label="${esc(t(x.key))} · ${esc(x.done ? t('rtDone') : t('rtTodo'))}">
+      <span class="rb-ico" aria-hidden="true">${ICON[x.id]}</span>
+      <span class="rb-lab">${esc(t(x.id === 'numbers' && x.route === 'frequency' ? 'rtShortFreq' : SHORT[x.id]))}</span>
+      <i class="rb-badge" aria-hidden="true">${x.done ? '✓' : ''}</i></a></li>`).join('')}</ol>
+    ${doneN === n ? `<span class="rb-all" aria-hidden="true">✓ ${esc(t('rtAllDoneShort'))}</span>` : ''}
+    ${mem ? '' : `<button type="button" class="rb-login" data-action="signin">${esc(t('logIn'))}</button>`}
+    ${an.length ? `<details class="rb-more"><summary>${esc(t('rtMore'))} <b>${an.length}</b></summary><div class="rb-chips">${an.map(x => `<a class="rt-chip" href="#${x.route}" data-rt-chip="${x.id}"><b>${esc(t(x.labelKey))}</b><small>${esc(x.ago == null ? t('rtChipNew') : t('rtChipAgo', { n: x.ago }))}</small></a>`).join('')}</div></details>` : ''}
   </section>`;
 }
 
