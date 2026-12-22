@@ -7,12 +7,24 @@ export const CHARM_SKUS = {
   charm500: { id: 'charm500', price: 500, currency: 'KRW', kind: 'daily', digital: true, paid: false },
   charm1000: { id: 'charm1000', price: 1000, currency: 'KRW', kind: 'gift', digital: true, paid: false },
 };
+// The composite AI report (#report/full). Price lives here so it can be changed in one place. While paid is false no
+// payment provider is connected: the page runs as a beta preview (free sample chapter + payment-opening sheet through
+// startReportCheckout in report.js). A pass written to passes/{uid} = { fullReport: { until: <ms> } } — or the shared
+// { until: <ms> } — unlocks the full report right away, and setting paid:true hands over to window.TODAYLUCK_PAY.
+export const REPORT_SKU = { id: 'fullReport', price: 1900, currency: 'KRW', paid: false };
 export const FEATURES = {
   spread2: { paid: false }, spread3: { paid: false },
   charm500: { paid: CHARM_SKUS.charm500.paid }, charm1000: { paid: CHARM_SKUS.charm1000.paid },
+  fullReport: { paid: REPORT_SKU.paid, gated: true },
 };
 export const needsPass = id => !!FEATURES[id]?.paid;
 export const anyPaid = Object.values(FEATURES).some(f => f.paid);
 export const allowed = (id, pass) => !needsPass(id) || (pass?.until || 0) > Date.now();
 /** Price for a charm SKU in its currency, or 0 for an unknown SKU. */
 export const charmPrice = sku => CHARM_SKUS[sku]?.price ?? 0;
+/** Milliseconds until which a pass document opens the full report: its own field or the shared until, whichever is later. */
+export const reportUntil = pass => { const own = Number(pass?.fullReport?.until) || 0, shared = Number(pass?.until) || 0, n = Math.max(own, shared); return Number.isFinite(n) ? n : 0; };
+/** True when the account already holds a pass that opens the full report (written by the payment server). */
+export const reportEntitled = (pass, now = Date.now()) => reportUntil(pass) > now;
+/** Whether a signed-in device should read passes/{uid}: any paid feature, or the gated full-report beta. */
+export const readsPass = anyPaid || !!FEATURES.fullReport?.gated;

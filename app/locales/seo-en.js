@@ -202,6 +202,18 @@ export default {
         ['Should I trust the dream reading?', 'It is a playful reading of traditional symbols. Do not use it as the basis for important decisions.'],
       ]
     ),
+    'report/full': p(
+      'AI Full Reading Report — saju, 64-type, palm, face and records in one | TODAYLUCK',
+      'One AI report weaving your element chart, this year’s twelve-month flow, your 64-type profile, AI palm and face readings and recent tarot and daily records together. Read chapter one free first.',
+      ['AI report', 'full reading report', 'personal reading report', 'saju and 64 type', 'palm face report', 'TODAYLUCK report'],
+      'What is the AI Full Reading Report?',
+      'The AI Full Reading Report binds what you have recorded into one volume. It reads your element chart and 64-type profile, the rest of this year’s twelve months, your AI palm and face readings and the patterns in your recent tarot and daily records, then closes with a 30-day plan. Anything still missing shows a link to go and measure it.',
+      [
+        ['Can I publish it right now?', 'It is a beta preview while payments are being prepared. You can read the contents and a free chapter-one sample now, and publish as soon as payments open. You will not be charged.'],
+        ['What goes into the report?', 'Your element chart, twelve-month flow, MBTI 64-type and detail traits, saved AI palm and face reading text, and the last 30 days of tarot and daily records. Anything missing is marked as not measured with a link.'],
+        ['Is my personal data safe?', 'Your name and raw birth date are never sent to the AI. Only symbolic data such as elements, type and cards is used, and the result is kept for this visit only.'],
+      ]
+    ),
     rarity: p(
       'MBTI 64-Type Rarity Ranking — Detail traits and the full ladder | TODAYLUCK',
       'Add two detail axes — A/O (confident judgement · careful review) and H/C (open social · reserved distance) — to the 16 MBTI types for 64 types. Measure your detail type and find your rank in the full 64-type rarity ladder.',
