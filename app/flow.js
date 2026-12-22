@@ -163,16 +163,20 @@ export function workReport() {
 }
 
 // ---------------------------------------------------------------- today's element
+const elArt = (i, cls = '') => `<img class="el-spirit ${cls}" src="daily-play/assets/element/${ELEMENTS[i]}.webp" alt="${esc(elName(i))}" loading="lazy">`;
+const gSvg = (path) => `<svg class="gu-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 export function guideCard() {
-  const e = todayEl(); if (e < 0) return `<section class="card guide wait"><h2>${t('guTitle')}</h2><div class="orb-row" aria-hidden="true">${PIECES.map(i => orb(i)).join('')}</div><p>${t('guWait')}</p><a class="primary-button small-button" href="#draw">${t('drawBtn')} ${arrow}</a></section>`;
+  const e = todayEl(); if (e < 0) return `<section class="card guide guide-v2 wait"><h2>${t('guTitle')}</h2><div class="el-spirit-row" aria-hidden="true">${PIECES.map(i => elArt(i, 'sm')).join('')}</div><p>${t('guWait')}</p><a class="primary-button small-button" href="#draw">${t('drawBtn')} ${arrow}</a></section>`;
   const up = feeder(e), down = fed(e), dir = ELEMENT_DIR[up], near = nearest(up), where = dir < 0 ? L.flow.center : L.sky.dirs[dir];
-  return `<section class="card guide" style="--c:${color(e)}"><header>${orb(e, 'big')}<div><small>${t('guTitle')}</small><h2>${t('guMine', { x: elName(e) })}</h2></div></header>
-    <div class="guide-grid"><div class="wide"><small>${t('guPeople')}</small><p class="el-pair">${orb(up)}<span aria-hidden="true">→</span>${orb(e)}<span aria-hidden="true">→</span>${orb(down)}</p><p>${t('guPeopleLine', { a: elName(up), b: elName(down) })}</p></div>
-      <div><small>${t('guColor')}</small><i class="swatch-big" style="--c:${['#4fae5b', '#f45f53', '#f2c94c', '#ffffff', '#1f2f8f'][up]}"></i><b>${L.flow.colors[up]}</b></div>
-      <div><small>${t('guDir')}</small><i class="compass ${dir < 0 ? 'centre' : ''}" aria-hidden="true"><u style="transform:rotate(${Math.max(0, dir) * 45}deg)"></u></i><b>${where}</b></div>
-      <div><small>${t('guTime')}</small><i class="time-pic" aria-hidden="true">${['🌅', '☀️', '🌤️', '🌇', '🌙'][up]}</i><b>${ELEMENT_TIME[up]}</b></div>
-      <div><small>${t('guDo')}</small><i class="time-pic" aria-hidden="true">${['🌿', '🔥', '🍚', '🧹', '💧'][up]}</i><b class="do">${L.elementTip[ELEMENTS[up]]}</b></div></div>
-    ${near ? `<button type="button" class="guide-near" data-person="${near.id}">${orb(up)}<span>${t('guNear', { w: whereText(near), x: elName(up) })}</span><b aria-hidden="true">›</b></button>` : mySky().p ? `<p class="guide-near plain">${orb(up)}<span>${t('guNone', { x: elName(up) })}</span></p>` : ''}
+  const swCol = ['#4fae5b', '#f45f53', '#e5b832', '#c8ccd4', '#243ed3'][up];
+  const deg = Math.max(0, dir) * 45;
+  return `<section class="card guide guide-v2" style="--c:${color(e)}"><header class="gu-head">${elArt(e, 'lg')}<div><small>${t('guTitle')}</small><h2>${t('guMine', { x: elName(e) })}</h2></div></header>
+    <div class="guide-grid gu-grid-v2"><div class="wide gu-flow-card"><small>${t('guPeople')}</small><p class="el-pair">${elArt(up, 'sm')}<span class="gu-arr" aria-hidden="true">→</span>${elArt(e, 'sm')}<span class="gu-arr" aria-hidden="true">→</span>${elArt(down, 'sm')}</p><p class="gu-flow-line">${t('guPeopleLine', { a: elName(up), b: elName(down) })}</p></div>
+      <div class="gu-tile"><small>${t('guColor')}</small><span class="gu-swatch" style="--sw:${swCol}"></span><b>${L.flow.colors[up]}</b></div>
+      <div class="gu-tile"><small>${t('guDir')}</small><span class="gu-ico-wrap">${gSvg(dir < 0 ? '<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/>' : `<circle cx="12" cy="12" r="9"/><path d="M12 6l2.2 5.2L12 18l-2.2-6.8z" transform="rotate(${deg} 12 12)" fill="currentColor" stroke="none"/>`)}</span><b>${where}</b></div>
+      <div class="gu-tile"><small>${t('guTime')}</small><span class="gu-ico-wrap">${gSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>')}</span><b>${ELEMENT_TIME[up]}</b></div>
+      <div class="gu-tile"><small>${t('guDo')}</small><span class="gu-ico-wrap">${gSvg('<path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/>')}</span><b class="do">${L.elementTip[ELEMENTS[up]]}</b></div></div>
+    ${near ? `<button type="button" class="guide-near" data-person="${near.id}">${elArt(up, 'xs')}<span>${t('guNear', { w: whereText(near), x: elName(up) })}</span><b aria-hidden="true">›</b></button>` : mySky().p ? `<p class="guide-near plain">${elArt(up, 'xs')}<span>${t('guNone', { x: elName(up) })}</span></p>` : ''}
     <div class="button-row"><button type="button" class="secondary-button small-button" data-action="match">${t('guCall')}</button></div><p class="fine-print">${t('guWhy')}</p></section>`;
 }
 

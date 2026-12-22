@@ -1,7 +1,7 @@
 // 나의 연애 온도 — 20 questions on 4 axes → a temperature (°C), one of 8 love styles,
 // a 1080×1920 share card and the love scholar's match / clash notes. Routes: #love, #love/result, #love/type/<id>
 import { t, L, lang, typeName } from './i18n.js';
-import { letters } from './engine.js';
+import { letters, pillars, stemElement, ELEMENTS } from './engine.js';
 import { state, today, setLove } from './store.js';
 import { isValidSub, rarityInfo } from './types64.js';
 import { FONT, BRAND, wrap, load } from './media.js';
@@ -44,6 +44,34 @@ export const savedLove = () => { const r = state.love; return r && Object.hasOwn
 const partners = (pairs, id) => pairs.filter(([a, b]) => a === id || b === id).map(([a, b]) => ({ id: a === id ? b : a, key: `${a}-${b}` }));
 const pairOf = (pairs, a, b) => pairs.find(([x, y]) => (x === a && y === b) || (x === b && y === a));
 /** "NOVA · 깊은 새벽 (INFJ-A-C · 조용한 승부사)" — whatever MBTI / 64-type result is already saved. */
+/** Birth-day element (오행) from saved profile birthday, or null when unset. */
+const EL_HANJA = ['木', '火', '土', '金', '水'];
+const EL_TONE = {
+  wood: '성장하고 먼저 손을 뻗는',
+  fire: '뜨겁고 솔직하게 표현하는',
+  earth: '묵직하고 오래 지켜주는',
+  metal: '선명하고 기준이 분명한',
+  water: '깊고 유연하게 스며드는',
+};
+function elementInfo() {
+  const p = state.profile; if (!p?.birth) return null;
+  try {
+    const idx = stemElement(pillars(p.birth, p.time || '', p.zone || 'Asia/Seoul').day[0]);
+    const key = ELEMENTS[idx];
+    return { idx, key, hanja: EL_HANJA[idx], label: L.elements?.[key] || key, tone: EL_TONE[key] || '' };
+  } catch { return null; }
+}
+function fusionLine(r) {
+  const p = state.profile, el = elementInfo(), ty = L.love.types[r.type];
+  if (!el && !p.type) return '';
+  const bits = [];
+  if (p.type) bits.push(letters(p.type));
+  if (el) bits.push(`${el.label}(${el.hanja}) 기운`);
+  const head = bits.join(' · ');
+  if (el && p.type) return `평소엔 ${el.tone} ${head}인데, 연애에선 <b>${ty.name}(${tempText(r.temp)}°C)</b>으로 드러나는 스타일이에요.`;
+  if (el) return `${el.tone} ${el.label}(${el.hanja}) 기운이 연애에선 <b>${ty.name}(${tempText(r.temp)}°C)</b>으로 나타나요.`;
+  return `${head} 성향이 연애에선 <b>${ty.name}(${tempText(r.temp)}°C)</b>으로 드러나는 스타일이에요.`;
+}
 export function mbtiText() {
   const p = state.profile; if (!p.type) return '';
   const base = `${letters(p.type)} · ${typeName(p.type)}`;
@@ -142,9 +170,17 @@ function shareCard(r) {
     ${keywordChips(ty.keywords)}
     <div class="love-card-axes"><p class="love-card-label">${esc(t('loveAxesLabel'))}</p>${axisRows(r.axes)}</div>
     <footer class="love-card-foot">
-      ${p.type ? `<p class="love-card-mbti">♥ ${esc(t('loveMbtiLinked', { x: mbtiText() }))}</p>` : `<p class="love-card-mbti">${esc(t('loveMbtiNone'))}</p>`}
+      ${(() => {
+        const el = elementInfo(), fl = fusionLine(r);
+        const badges = [];
+        if (p.type) badges.push(`<span class="lf-badge mbti">${esc(mbtiText())}</span>`);
+        if (el) badges.push(`<span class="lf-badge el"><img src="daily-play/assets/element/${el.key}.webp" alt="" width="20" height="20">${esc(el.label)}(${el.hanja})</span>`);
+        return (badges.length ? `<div class="love-fusion-badges">${badges.join('')}</div>` : '')
+          + (fl ? `<p class="love-fusion-line">${fl}</p>` : `<p class="love-card-mbti">${esc(t('loveMbtiNone'))}</p>`);
+      })()}
+      ${(!p.type || !p.birth) ? `<div class="love-fusion-cta">${!p.type ? `<a href="#quiz">MBTI 추가 +</a>` : ''}${!p.birth ? `<a href="#start">오행(생일) 추가 +</a>` : ''}</div>` : ''}
       <p class="love-card-best"><b>${esc(t('loveBestTitle'))}</b> ${partners(BEST_PAIRS, r.type).map(x => esc(L.love.types[x.id].name)).join(' · ')}</p>
-      <p class="love-card-url">${esc(`${location.host}/#love`)}</p>
+      <p class="love-card-url love-brand-foot"><img src="daily-play/assets/charm/tl-seal.webp" alt="" width="18" height="18"> TODAYLUCK · https://todayluck.kr/#love</p>
     </footer>
   </article>`;
 }
@@ -378,7 +414,7 @@ export async function loveCardBlob(r) {
   });
   // MBTI + best match + footer
   x.textAlign = 'center'; x.fillStyle = '#f4dce2'; x.fillRect(128, 1618, 824, 3);
-  if (p.type) { x.fillStyle = '#b04763'; x.font = `800 28px ${FONT}`; const m = `♥ ${t('loveMbtiLinked', { x: mbtiText() })}`; fitFont(x, m, 820, 800, 28); x.fillText(m, 540, 1676); }
+  { const el = elementInfo(), parts = []; if (p.type) parts.push(mbtiText()); if (el) parts.push(`${el.label}(${el.hanja})`); if (parts.length) { x.fillStyle = '#b04763'; x.font = `800 27px ${FONT}`; const m = `♥ ${parts.join(' × ')}`; fitFont(x, m, 820, 800, 27); x.fillText(m, 540, 1676); } }
   x.fillStyle = '#22243a'; x.font = `800 28px ${FONT}`; const bestLine = `${t('loveBestTitle')} · ${partners(BEST_PAIRS, r.type).map(o => L.love.types[o.id].name).join(' / ')}`; fitFont(x, bestLine, 820, 800, 28); x.fillText(bestLine, 540, 1728);
   x.fillStyle = '#b5949c'; x.font = `750 24px ${FONT}`; x.fillText(`${location.host}/#love`, 540, 1780);
   return new Promise(res => c.toBlob(res, 'image/png'));

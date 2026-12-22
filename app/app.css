@@ -1184,3 +1184,26 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes heroPulse{0%,100%{box-shadow:0 6px 0 #141953,0 12px 24px #1419532e}50%{box-shadow:0 6px 0 #141953,0 14px 28px #c8f83266}}
 @media(prefers-reduced-motion:reduce){.hero-clean .hero-play-img img,.hero-float-btn{animation:none!important}}
+
+/* PR #16: Guide v2 watercolor element spirits + minimal SVG icons + Love fusion card */
+.guide-v2 .gu-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.el-spirit{object-fit:contain;border-radius:14px;background:#faf9f5;padding:3px;flex-shrink:0}
+.el-spirit.lg{width:64px;height:64px;border-radius:18px;border:1.5px solid #e6e4dc}
+.el-spirit.sm{width:46px;height:46px;border-radius:13px;border:1px solid #eceae3}
+.el-spirit.xs{width:28px;height:28px;border-radius:8px;padding:1px}
+.el-spirit-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.gu-arr{font-size:15px;font-weight:900;color:#8e9099;margin:0 4px}
+.gu-flow-line{font-size:13.5px;line-height:1.5;color:#3d3f48;margin:6px 0 0}
+.gu-grid-v2 .gu-tile{background:#f7f6f1;border:1px solid #eceae2;border-radius:16px;padding:14px 10px;display:grid;justify-items:center;align-content:center;gap:8px;text-align:center}
+.gu-swatch{width:34px;height:34px;border-radius:50%;background:var(--sw);border:2px solid #fff;box-shadow:0 0 0 1.5px #d4d3cc}
+.gu-ico-wrap{width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid #dfddd4;display:grid;place-items:center;color:#141953}
+.gu-ico{width:20px;height:20px;display:block}
+.love-fusion-badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px}
+.lf-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:850;background:#fff4f6;border:1px solid #f4cdd6;color:#9e3350}
+.lf-badge.el{background:#f7f6f1;border-color:#e2dfd5;color:#141953}
+.lf-badge.el img{width:20px;height:20px;border-radius:50%;object-fit:cover}
+.love-fusion-line{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:#fff7f9;font-size:13px;line-height:1.55;color:#3f2630;text-align:center}
+.love-fusion-cta{display:flex;gap:8px;justify-content:center;margin:0 0 8px}
+.love-fusion-cta a{font-size:12px;font-weight:850;padding:5px 11px;border-radius:99px;border:1px dashed #d6859b;color:#9e3350;text-decoration:none}
+.love-brand-foot{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:100%;font-weight:800;font-size:11.5px!important;color:#6e5059!important}
+.love-brand-foot img{width:18px;height:18px;object-fit:contain;border-radius:50%}
