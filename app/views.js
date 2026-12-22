@@ -143,7 +143,7 @@ function heroPlay() {
   const k = HERO_ORDER.includes(heroPick) ? heroPick : rollHero(), h = HERO[k], machine = k === 'draw';
   return `<div class="hero-play" data-hero="${k}">
       <div class="hero-play-media${machine ? ' machine-wrap' : ''}">
-        <button type="button" class="hero-play-img${machine ? ' machine-visual' : ''}" data-route="${h.route}" aria-label="${esc(t(h.title))}">${img(h.asset)}</button>
+        <button type="button" class="hero-play-img${machine ? ' machine-visual' : ''}" data-route="${h.route}" aria-label="${esc(t(h.title))}">${img(h.asset, t(h.title), 'fetchpriority="high" decoding="sync"')}</button>
         ${machine ? `<span class="machine-brand" aria-hidden="true">TODAYLUCK</span><button class="print-action" type="button" data-route="draw">${isDone('draw') ? t('drawnBtn') : t('drawBtn')}</button>` : ''}
       </div>
       <div class="hero-play-copy"><small>${esc(t('heroRandomKicker'))}</small><h2>${esc(t(h.title))}</h2><p>${esc(t(h.desc))}</p></div>

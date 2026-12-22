@@ -8,7 +8,7 @@ const LANG = { ko, en, ja, zh }, TAG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-H
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const one = v => String(Array.isArray(v) ? v[0] : v ?? '');
 export default function handler(req, res) {
-  const q = req.query, l = LANG[one(q.l)] ? one(q.l) : 'en', L = LANG[l], host = /^[a-z0-9.-]+(:\d+)?$/i.test(req.headers.host || '') ? req.headers.host : 'todayluck.vercel.app', site = `https://${host}`;
+  const q = req.query, l = LANG[one(q.l)] ? one(q.l) : 'en', L = LANG[l], host = /^[a-z0-9.-]+(:\d+)?$/i.test(req.headers.host || '') ? req.headers.host : 'todayluck.kr', site = `https://${host}`;
   let title = 'TODAYLUCK', desc = L.ui.metaDesc, image = 'today', hash = '';
   if (q.code !== undefined) { const code = one(q.code); if (/^[a-z2-9]{12}$/.test(code)) { title = L.ui.inviteText; desc = `TODAYLUCK · ${L.ui.friendsLead}`; image = 'invite'; hash = `#i/${code}`; } }
   else { const type = one(q.type), kind = one(q.k), charm = type.startsWith('charm-') ? type.slice(6) : ''; if (Object.hasOwn(L.charm.items, charm)) { title = `${L.ui.cmGot || L.charm.ui.cmGot}: ${L.charm.items[charm][0]}`; desc = L.charm.ui.cmOgDesc; image = 'charm'; } else if (/^table-[a-z2-9]{8}$/.test(type)) { title = L.table.ui.tbShare; desc = L.table.ui.tbOgDesc; image = 'table'; hash = `#table/${type.slice(6)}`; } else if (Object.hasOwn(L.types, type)) { title = `${type} · ${L.types[type][0]} (${letters(type)})`; desc = `${L.types[type][1]} ${L.ui.tryToo}`; image = type; } else { title = L.ui.brandLine; } hash ||= Object.hasOwn(L.charm.items, charm) ? `#gift/${charm}` : `#${KINDS.includes(kind) ? kind : 'draw'}`; }

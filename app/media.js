@@ -5,7 +5,7 @@ import { sceneData } from './views.js';
 export const FONT = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Yu Gothic","Hiragino Sans","Microsoft YaHei","PingFang SC",sans-serif', BRAND = 'Impact,"Arial Black",sans-serif';
 const BG = { draw: '#f8eeeb', frequency: '#eee6f7', cookie: '#ffdf64', tarot: '#141953', numbers: '#eef1fa' };
 const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-export const SITE = location.origin;
+export const SITE = local ? location.origin : 'https://todayluck.kr';
 export const typeLink = (id, kind = 'draw') => local ? `${SITE}/?l=${lang}#${kind}` : `${SITE}/s/${id || 'today'}?l=${lang}&k=${kind}`;
 export const charmLink = id => local ? `${SITE}/?l=${lang}#gift/${id}` : `${SITE}/s/charm-${id}?l=${lang}`;
 export const tableLink = (c, share) => local || !share ? `${SITE}/#table/${c}` : `${SITE}/s/table-${c}?l=${lang}`;
@@ -18,8 +18,36 @@ export function shareText(kind, d) {
   return `${t('shareDraw', { x: `${d.mode} ${typeName(d.mode)} (${letters(d.mode)})` })}. ${s.theme}`;
 }
 /** 'shared' | 'copied' | 'cancel' | 'manual' */
+const isMobileShare = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches;
+function openPcShareModal(text, url) {
+  document.querySelector('#tlShareModal')?.remove();
+  const safe = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const enc = encodeURIComponent, full = `${text}\n${url}`;
+  const dlg = document.createElement('dialog');
+  dlg.id = 'tlShareModal'; dlg.className = 'modal pc-share-modal';
+  dlg.innerHTML = `<div class="modal-head"><span class="wordmark">TODAYLUCK</span><button type="button" class="icon-button" data-sc="close" aria-label="닫기">×</button></div>`
+    + `<div class="pc-share-body"><h3>공유하기</h3><p class="pc-share-preview">${safe(text)}</p>`
+    + `<div class="pc-share-url"><input type="text" readonly value="${safe(url)}"><button type="button" class="primary-button" data-sc="copy">링크 복사</button></div>`
+    + `<div class="pc-share-btns">`
+    + `<a href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}" target="_blank" rel="noopener">X (트위터)</a>`
+    + `<a href="https://www.threads.net/intent/post?text=${enc(full)}" target="_blank" rel="noopener">스레드</a>`
+    + `<a href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}" target="_blank" rel="noopener">페이스북</a>`
+    + `</div><p class="pc-share-note" hidden>링크가 복사됐어요! 카카오톡 등에 붙여 넣어 보세요.</p></div>`;
+  document.body.append(dlg);
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.dataset.sc === 'close') { dlg.close(); dlg.remove(); return; }
+    if (e.target.dataset.sc === 'copy') {
+      navigator.clipboard?.writeText(full).catch(() => {});
+      dlg.querySelector('.pc-share-note').hidden = false;
+      e.target.textContent = '복사 완료!';
+    }
+  });
+  dlg.showModal();
+  return 'shared';
+}
 export async function share(text, url) {
-  if (navigator.share) try { await navigator.share({ title: 'TODAYLUCK', text, url }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'cancel'; }
+  if (isMobileShare() && navigator.share) try { await navigator.share({ title: 'TODAYLUCK', text, url }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'cancel'; }
+  if (!isMobileShare()) return openPcShareModal(text, url);
   try { await navigator.clipboard.writeText(`${text}\n${url}`); return 'copied'; } catch { return 'manual'; }
 }
 export function download(blob, name) { const u = URL.createObjectURL(blob), a = Object.assign(document.createElement('a'), { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); }

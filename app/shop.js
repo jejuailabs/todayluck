@@ -60,7 +60,7 @@ function page() {
       <span class="shop-el-dot" style="background:${ELEMENT_COLOR[el]}" aria-hidden="true"></span>
       <div class="shop-energy-copy"><small>${esc(t('shEnergy'))}</small><strong>${esc(t('shEnergyLead', { el: L.elements[el] }))}</strong><span>${esc(meta)}</span></div>
     </section>
-    <a class="card charm-ai-link" href="#charm"><img src="daily-play/assets/charm/tl-seal.webp" alt=""><span><small>${esc(t('aiBadge'))}</small><b>${esc(t('aiTitle'))}</b><span>${esc(t('shAiLinkLead'))}</span></span><em aria-hidden="true">›</em></a>
+    <a class="card charm-ai-link" href="#charm"><img src="daily-play/assets/charm/tl-seal.webp" alt="" width="52" height="52" style="width:52px;height:52px;object-fit:contain;flex-shrink:0"><span><small>${esc(t('aiBadge'))}</small><b>${esc(t('aiTitle'))}</b><span>${esc(t('shAiLinkLead'))}</span></span><em aria-hidden="true">›</em></a>
     <div class="shop-lines">${['charm500', 'charm1000'].map(lineCard).join('')}</div>
     <section class="card shop-pick">
       <header class="shop-pick-head"><h2>${esc(t('shPick'))}</h2><strong id="shopPickedName">${esc(chosen[0])}</strong></header>

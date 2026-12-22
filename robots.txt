@@ -1,4 +1,4 @@
-# robots.txt for TODAYLUCK (https://todayluck.vercel.app)
+# robots.txt for TODAYLUCK (https://todayluck.kr)
 # Search engines and AI answer engines are welcome. Private API routes and personal invite links are not crawled.
 
 User-agent: *
@@ -85,4 +85,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://todayluck.vercel.app/sitemap.xml
+Sitemap: https://todayluck.kr/sitemap.xml

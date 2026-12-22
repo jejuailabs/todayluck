@@ -57,5 +57,5 @@ export function faqsFor(info, rarity) {
   ];
 }
 
-/** Canonical address of one 64 type: https://todayluck.vercel.app/?l=ko&type=INFJ-A-C#rarity */
+/** Canonical address of one 64 type: https://todayluck.kr/?l=ko&type=INFJ-A-C#rarity */
 export const typeUrlFor = (code, lang, site) => `${site}/?l=${lang}&type=${code}#rarity`;
