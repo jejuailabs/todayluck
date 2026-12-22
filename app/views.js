@@ -330,13 +330,22 @@ export function checkResult() {
   const power = `<div class="power">${s.axes.map((v, i) => { const k = side(i), pc = Math.round(50 + Math.abs(v) * 50); return `<div class="power-row"><span class="${k ? '' : 'on'}"><b>${PAIR[i][0]}</b>${L.axes[i][0]}</span><div class="power-bar" role="img" aria-label="${PAIR[i][k]} ${pc}%"><i style="width:${pc}%;${k ? 'right' : 'left'}:0"></i><em style="${k ? 'right' : 'left'}:10px">${pc}%</em></div><span class="${k ? 'on' : ''}"><b>${PAIR[i][1]}</b>${L.axes[i][1]}</span></div>`; }).join('')}</div><p class="strong">${n ? t('between', { a: code, b: letters(other), x: L.axes[n.axis][n.side] }) : t('clear')}</p>`;
   const odd = s.facets.map((v, f) => [f, v]).filter(([f, v]) => Math.abs(v) >= .3 && (v > 0 ? 0 : 1) !== side(Math.floor(f / 6))).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 4);
   const facet = (f, v) => { const r = C.facets[f]; return `<div class="facet"><h4>${r[0]}</h4><div class="axis"><span class="${v > 0 ? 'on' : ''}">${r[1]}</span><div class="axis-line"><i style="left:${50 - v * 46}%;background:#243ed3"></i></div><span class="${v < 0 ? 'on' : ''}">${r[2]}</span></div>${v ? `<p>${r[v > 0 ? 8 : 9]}</p>` : ''}</div>`; };
-  return `<section class="subpage check-result"><p class="result-kicker">${t(s.deep ? 'c120' : 'c48')} · ${state.tests.check.at.replaceAll('-', '.')}</p>${typeCard(id, `<div class="button-row">${btn(t('shareFriend'), 'share-type', 'primary-button small-button')}<a class="secondary-button small-button" href="#rarity">${t('rarityCta')}</a><a class="secondary-button small-button" href="#quiz">${t('redo')}</a></div>`, s.axes)}
+  const totalQ = s.deep ? 120 : 48;
+  const confLabel = s.deep ? '정밀 분석 · 120문항 완료' : '심화 분석 · 48문항 완료';
+  const summaryBand = `<div class="cr-meta-band"><div><b>${code}</b><span>${confLabel} · ${state.tests.check.at.replaceAll('-', '.')}</span></div><div class="cr-meta-badges"><span>4대 성향 축</span><span>24개 세부 지표</span><span>${['변동형', '균형형', '일관형'][s.steady] || '균형형'}</span></div></div>`;
+  const deepCards = `<section class="report-section"><h2 class="cr-sec-title">핵심 4영역 성향 리포트</h2><div class="home-cards">${['deepLove', 'deepWork', 'deepStress', 'deepGrow'].map((k, i) => card(t(k), `<p class="cr-deep-copy">${deep[i]}</p>`)).join('')}</div></section>`;
+  const oddCard = card(t('surprise'), odd.length ? `<p class="muted">${t('surpriseNote', { c: code })}</p><div class="facets">${odd.map(([f, v]) => facet(f, v)).join('')}</div>` : `<p>${t('noSurprise')}</p>`, 'wide odd-card');
+  const facetSection = `<section class="report-section"><h2 class="cr-sec-title">${t('facetTitle')} <small class="cr-sub-count">(24개 세부 지표 · ${totalQ}문항 기준)</small></h2>${[0, 1, 2, 3].map(ax => `<details class="card facet-group" ${ax ? '' : 'open'}><summary><b>${PAIR[ax]}</b> ${L.axes[ax][0]} · ${L.axes[ax][1]}</summary><div class="facets">${s.facets.slice(ax * 6, ax * 6 + 6).map((v, k) => facet(ax * 6 + k, v)).join('')}</div></details>`).join('')}</section>`;
+  const nextLinks = `<section class="card wide cr-next"><h3>이 결과와 이어서 보기</h3><div class="button-row"><a class="primary-button small-button" href="#love">나의 연애 온도 재기 →</a><a class="secondary-button small-button" href="#report/saju">사주·오행과 합쳐 보기</a><a class="secondary-button small-button" href="#report/full">AI 종합 분석 리포트</a></div></section>`;
+  return `<section class="subpage check-result"><p class="result-kicker">${t(s.deep ? 'c120' : 'c48')} · ${state.tests.check.at.replaceAll('-', '.')}</p>${summaryBand}${typeCard(id, `<div class="button-row">${btn(t('shareFriend'), 'share-type', 'primary-button small-button')}<a class="secondary-button small-button" href="#rarity">${t('rarityCta')}</a><a class="secondary-button small-button" href="#quiz">${t('redo')}</a></div>`, s.axes)}
     ${loveIndexCard()}
     ${card(t('strength'), power, 'wide')}
-    ${s.deep ? `<div class="home-cards">${['deepLove', 'deepWork', 'deepStress', 'deepGrow'].map((k, i) => card(t(k), `<p>${deep[i]}</p>`)).join('')}</div>
-    ${card(t('surprise'), odd.length ? `<p class="muted">${t('surpriseNote', { c: code })}</p><div class="facets">${odd.map(([f, v]) => facet(f, v)).join('')}</div>` : `<p>${t('noSurprise')}</p>`, 'wide odd-card')}
-    <section class="report-section"><h2>${t('facetTitle')}</h2>${[0, 1, 2, 3].map(ax => `<details class="card facet-group" ${ax ? '' : 'open'}><summary><b>${PAIR[ax]}</b> ${L.axes[ax][0]} · ${L.axes[ax][1]}</summary><div class="facets">${s.facets.slice(ax * 6, ax * 6 + 6).map((v, k) => facet(ax * 6 + k, v)).join('')}</div></details>`).join('')}</section>
-    ${card(t('steady'), `<p>${t(['steadyLow', 'steadyMid', 'steadyHigh'][s.steady])}</p>`, 'wide')}` : `<section class="card wide go-deep"><h2>${t('c120')}</h2><p>${t('c120Desc')} ${t('c120Less')}</p><a class="primary-button" href="#quiz/deep">${t('goDeep')} ${arrow}</a></section>`}
+    ${deepCards}
+    ${oddCard}
+    ${facetSection}
+    ${card(t('steady'), `<p>${t(['steadyLow', 'steadyMid', 'steadyHigh'][s.steady])}</p>`, 'wide')}
+    ${s.deep ? '' : `<section class="card wide go-deep"><h2>${t('c120')}</h2><p>${t('c120Desc')} ${t('c120Less')}</p><a class="primary-button" href="#quiz/deep">${t('goDeep')} ${arrow}</a></section>`}
+    ${nextLinks}
     <p class="fine-print">${t('ownNote')}</p></section>`;
 }
 
