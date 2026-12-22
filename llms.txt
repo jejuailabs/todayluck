@@ -24,7 +24,7 @@
 - [AI 손금 측정](https://todayluck.vercel.app/#report/palm): 손바닥 사진을 올리면 AI가 생명선·두뇌선·감정선·운명선 등을 읽어 제목·키워드·선별 해설·총평·오늘의 조언을 쓴다. 사진은 저장하지 않는다.
 - [AI 관상 측정](https://todayluck.vercel.app/#report/face): 정면 얼굴 사진으로 이마·눈·코·입·전체 인상을 읽어 관상 풀이를 쓴다. 사진은 저장하지 않는다.
 - [꿈 해몽](https://todayluck.vercel.app/#report/dream): 꿈에 나온 장면을 적거나 상징을 골라 의미를 읽고, 로그인하면 AI 종합 꿈 풀이를 받는다.
-- [MBTI 64유형 희귀도 랭킹](https://todayluck.vercel.app/#rarity): 16유형에 A/O(판단 확신·재검토 신중)와 H/C(관계 개방·거리 절제) 두 축을 더한 64유형. 6문항으로 세부 유형(예: ENFP-A-H)을 측정하고 64위 랭킹에서 순위를 본다.
+- [MBTI 64유형 희귀도 랭킹](https://todayluck.vercel.app/#rarity): 16유형에 A/O(판단 확신·재검토 신중)와 H/C(관계 개방·거리 절제) 두 축을 더한 64유형. 6문항으로 세부 유형(예: ENFP-A-H)을 측정하고 64위 랭킹에서 순위를 본다. 64유형 각각은 성향 설명·강점·주의점·일과 연애 스타일·잘 어울리는 짝이 담긴 고유 상세 페이지를 가진다(예: https://todayluck.vercel.app/?l=ko&type=INFJ-A-C#rarity).
 - [성격 검사](https://todayluck.vercel.app/#quiz): 12문항 ‘오늘의 나’, 48문항 정밀 검사, 72문항 심화 검사(심화는 앞 48문항과 합쳐 총 120문항). 무료.
 - [짧은 심리 테스트](https://todayluck.vercel.app/#test/love): 나의 연애 온도, 나의 충전 방식, 친구들 사이의 나.
 - [부적 공방](https://todayluck.vercel.app/#charm): 칼퇴 기원부·읽씹 방지부·부자 기원부 등 16종 디지털 부적. 붓글씨와 도장 애니메이션 후 1080×1920 배경화면(PNG)으로 저장하거나 친구에게 선물 링크를 보낸다. 내 문구로 ‘나만의 부적’도 만들 수 있다.
@@ -33,6 +33,102 @@
 - [오늘의 1분 퀘스트](https://todayluck.vercel.app/#quest): 오늘 부족한 오행을 채우는 1분 행동 미션.
 - [주변 기운 지도](https://todayluck.vercel.app/#sky): 오늘 사용자들의 기운을 익명·대략 지역 단위로 보여주는 지도. 기운 구슬로 응원을 보낸다.
 - [나의 결](https://todayluck.vercel.app/#me), [친구](https://todayluck.vercel.app/#friends), [기록](https://todayluck.vercel.app/#records), [마이페이지](https://todayluck.vercel.app/#mypage): 내 성격 검사(내 피셜)·친구가 본 나(니피셜)·오늘의 나 비교, 친구 초대, 날짜별 기록, 오늘의 루틴 대시보드와 데이터 내려받기·계정 삭제.
+
+## MBTI 64유형 희귀도 랭킹 (64 types)
+
+- 16가지 기본 결(ENFP·INTJ 등 4글자 MBTI)에 두 세부 축 **A/O**(판단 확신 vs 재검토 신중) × **H/C**(관계 개방 vs 거리 절제)를 더한 64유형. 기본 유형을 고르고 6문항에 답하면 내 64유형이 정해진다.
+- 64유형 각각은 고유 주소와 상세 설명을 가진다: `https://todayluck.vercel.app/?l=ko&type=INFJ-A-C#rarity` (같은 형식으로 `?l=en`, `?l=ja`, `?l=zh`). 각 페이지에는 성향 설명(2~3문장), 강점 2가지, 주의할 점, 일할 때·연애할 때 스타일, 잘 어울리는 짝 2유형(클릭 이동), 내 유형과의 비교, 자주 묻는 질문이 있다.
+- 순위(1~64위)는 재미로 보는 추정치다. 상위 33유형은 널리 공유된 64유형 희귀도 차트의 순서를 따르고, 나머지 31유형은 16유형 인구 비율 추정치와 세부 축 성향 모델로 채웠다. 실제 통계 조사가 아니다.
+- 8개 등급: 초희귀(1–4위) · 조금 희귀(5–7위) · 1,000명 중 1명(8–11위) · 100명 중 1명(12–15위) · 대표 유형(16–23위) · 꽤 흔한 편(24–26위) · 자주 보이는 유형(27–31위) · 익숙한 유형(32–64위)
+- 세부 조합 별명: AH=단호한 표현가 · AC=조용한 승부사 · OH=다정한 탐험가 · OC=깊은 관찰자
+
+### 상위 8유형 (가장 희귀한 순)
+
+- **#1 [INFJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=INFJ-A-C#rarity)** — INFJ 고요한 호수 · 초희귀
+  겉은 잔잔한데 속에는 깊은 뜻이 흐르는 사람이에요. 사람의 마음을 오래 살피고, 한 사람을 깊이 이해할 때 힘이 나요. 여기에 판단 확신형(A)과 신중·절제형(C)의 결이 더해져, 한번 정한 길은 단단하게 밀고 가되 마음속 이야기는 아껴 두는 편이에요.
+- **#2 [INTJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=INTJ-A-H#rarity)** — INTJ 미로 설계자 · 초희귀
+  세 수 앞의 출구를 먼저 그려두는, 조용한 설계자예요. 복잡한 것을 구조로 바꾸고 혼자 힘으로 완성도 있게 마무리해요. 여기에 판단 확신형(A)과 관계 개방형(H)의 결이 더해져, 마음이 가면 망설임 없이 정하고 좋은 감정은 솔직하게 표현하는 편이에요.
+- **#3 [ENTJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ENTJ-O-H#rarity)** — ENTJ 구름 위 정상 · 초희귀
+  멀리 보고 곧장 올라가는, 목표가 생기면 사람을 모아 실제로 움직이는 사람이에요. 판단이 빠르고 결정을 두려워하지 않아요. 여기에 재검토·신중형(O)과 관계 개방형(H)의 결이 더해져, 사람에게는 먼저 마음을 열되 결정 앞에서는 한 번 더 살피는 편이에요.
+- **#4 [ENTP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ENTP-O-H#rarity)** — ENTP 번쩍 번개 · 초희귀
+  생각이 먼저 치고 말이 따라가는, 질문이 많은 사람이에요. 틀을 깨는 질문과 엉뚱한 연결로 막힌 판에 새 길을 내요. 여기에 재검토·신중형(O)과 관계 개방형(H)의 결이 더해져, 사람에게는 먼저 마음을 열되 결정 앞에서는 한 번 더 살피는 편이에요.
+- **#5 [INFP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=INFP-A-C#rarity)** — INFP 달빛 몽상가 · 조금 희귀
+  조용한데 마음속에는 자기만의 우주가 흐르는 사람이에요. 사람의 작은 감정도 오래 기억하고, 좋아하는 세계에 깊이 잠겨요. 여기에 판단 확신형(A)과 신중·절제형(C)의 결이 더해져, 한번 정한 길은 단단하게 밀고 가되 마음속 이야기는 아껴 두는 편이에요.
+- **#6 [INFP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=INFP-A-H#rarity)** — INFP 달빛 몽상가 · 조금 희귀
+  조용한데 마음속에는 자기만의 우주가 흐르는 사람이에요. 사람의 작은 감정도 오래 기억하고, 좋아하는 세계에 깊이 잠겨요. 여기에 판단 확신형(A)과 관계 개방형(H)의 결이 더해져, 마음이 가면 망설임 없이 정하고 좋은 감정은 솔직하게 표현하는 편이에요.
+- **#7 [ENFJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ENFJ-A-H#rarity)** — ENFJ 등대 불빛 · 조금 희귀
+  사람의 가능성을 먼저 알아보고, 함께 갈 길을 환하게 비춰 주는 사람이에요. 분위기와 마음을 읽는 눈이 밝아 모임의 중심을 자연스럽게 잡아요. 여기에 판단 확신형(A)과 관계 개방형(H)의 결이 더해져, 마음이 가면 망설임 없이 정하고 좋은 감정은 솔직하게 표현하는 편이에요.
+- **#8 [ESTP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ESTP-A-C#rarity)** — ESTP 파도타기 · 1,000명 중 1명
+  상황을 빠르게 읽고 몸이 먼저 움직이는 행동파예요. 큰 파도 앞에서도 침착하게 길을 찾아요. 여기에 판단 확신형(A)과 신중·절제형(C)의 결이 더해져, 한번 정한 길은 단단하게 밀고 가되 마음속 이야기는 아껴 두는 편이에요.
+
+### 전체 64유형 목록 (희귀한 순, 한국어 기준)
+
+1. [INFJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=INFJ-A-C#rarity) — INFJ 고요한 호수 · 초희귀
+2. [INTJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=INTJ-A-H#rarity) — INTJ 미로 설계자 · 초희귀
+3. [ENTJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ENTJ-O-H#rarity) — ENTJ 구름 위 정상 · 초희귀
+4. [ENTP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ENTP-O-H#rarity) — ENTP 번쩍 번개 · 초희귀
+5. [INFP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=INFP-A-C#rarity) — INFP 달빛 몽상가 · 조금 희귀
+6. [INFP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=INFP-A-H#rarity) — INFP 달빛 몽상가 · 조금 희귀
+7. [ENFJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ENFJ-A-H#rarity) — ENFJ 등대 불빛 · 조금 희귀
+8. [ESTP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ESTP-A-C#rarity) — ESTP 파도타기 · 1,000명 중 1명
+9. [INTP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=INTP-O-H#rarity) — INTP 호기심 신성 · 1,000명 중 1명
+10. [ISTJ-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ISTJ-O-C#rarity) — ISTJ 묵직한 바위 · 1,000명 중 1명
+11. [ENTJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ENTJ-A-C#rarity) — ENTJ 구름 위 정상 · 1,000명 중 1명
+12. [ISTP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ISTP-A-C#rarity) — ISTP 바람 모래언덕 · 100명 중 1명
+13. [ENTP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ENTP-A-H#rarity) — ENTP 번쩍 번개 · 100명 중 1명
+14. [INFJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=INFJ-A-H#rarity) — INFJ 고요한 호수 · 100명 중 1명
+15. [INTJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=INTJ-A-C#rarity) — INTJ 미로 설계자 · 100명 중 1명
+16. [INFP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=INFP-O-H#rarity) — INFP 달빛 몽상가 · 대표 유형
+17. [ISFP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ISFP-A-H#rarity) — ISFP 숲속 이끼 · 대표 유형
+18. [ENFP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ENFP-A-H#rarity) — ENFP 톡톡 탄산 · 대표 유형
+19. [INTP-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=INTP-O-C#rarity) — INTP 호기심 신성 · 대표 유형
+20. [INFJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=INFJ-O-H#rarity) — INFJ 고요한 호수 · 대표 유형
+21. [ESFJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ESFJ-O-H#rarity) — ESFJ 포근한 둥지 · 대표 유형
+22. [ISFJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ISFJ-A-C#rarity) — ISFJ 머리맡 스탠드 · 대표 유형
+23. [ISTP-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ISTP-O-C#rarity) — ISTP 바람 모래언덕 · 대표 유형
+24. [ENTP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ENTP-A-C#rarity) — ENTP 번쩍 번개 · 꽤 흔한 편
+25. [ESTP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ESTP-A-H#rarity) — ESTP 파도타기 · 꽤 흔한 편
+26. [ISFP-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ISFP-O-C#rarity) — ISFP 숲속 이끼 · 꽤 흔한 편
+27. [INTP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=INTP-A-H#rarity) — INTP 호기심 신성 · 자주 보이는 유형
+28. [ENFJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ENFJ-A-C#rarity) — ENFJ 등대 불빛 · 자주 보이는 유형
+29. [ISTJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ISTJ-A-H#rarity) — ISTJ 묵직한 바위 · 자주 보이는 유형
+30. [ISTJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ISTJ-A-C#rarity) — ISTJ 묵직한 바위 · 자주 보이는 유형
+31. [ESFP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ESFP-O-H#rarity) — ESFP 즉흥 재즈 · 자주 보이는 유형
+32. [ENFP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ENFP-O-H#rarity) — ENFP 톡톡 탄산 · 익숙한 유형
+33. [ESTJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ESTJ-A-C#rarity) — ESTJ 든든한 키잡이 · 익숙한 유형
+34. [ENTJ-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ENTJ-O-C#rarity) — ENTJ 구름 위 정상 · 익숙한 유형
+35. [INTJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=INTJ-O-H#rarity) — INTJ 미로 설계자 · 익숙한 유형
+36. [INFJ-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=INFJ-O-C#rarity) — INFJ 고요한 호수 · 익숙한 유형
+37. [ENFJ-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ENFJ-O-C#rarity) — ENFJ 등대 불빛 · 익숙한 유형
+38. [INTJ-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=INTJ-O-C#rarity) — INTJ 미로 설계자 · 익숙한 유형
+39. [ENTJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ENTJ-A-H#rarity) — ENTJ 구름 위 정상 · 익숙한 유형
+40. [ENTP-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ENTP-O-C#rarity) — ENTP 번쩍 번개 · 익숙한 유형
+41. [ENFJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ENFJ-O-H#rarity) — ENFJ 등대 불빛 · 익숙한 유형
+42. [ESTP-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ESTP-O-C#rarity) — ESTP 파도타기 · 익숙한 유형
+43. [INTP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=INTP-A-C#rarity) — INTP 호기심 신성 · 익숙한 유형
+44. [ISTP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ISTP-O-H#rarity) — ISTP 바람 모래언덕 · 익숙한 유형
+45. [ESTP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ESTP-O-H#rarity) — ESTP 파도타기 · 익숙한 유형
+46. [ENFP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ENFP-A-C#rarity) — ENFP 톡톡 탄산 · 익숙한 유형
+47. [ISTP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ISTP-A-H#rarity) — ISTP 바람 모래언덕 · 익숙한 유형
+48. [INFP-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=INFP-O-C#rarity) — INFP 달빛 몽상가 · 익숙한 유형
+49. [ESFP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ESFP-A-C#rarity) — ESFP 즉흥 재즈 · 익숙한 유형
+50. [ENFP-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ENFP-O-C#rarity) — ENFP 톡톡 탄산 · 익숙한 유형
+51. [ESTJ-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ESTJ-O-C#rarity) — ESTJ 든든한 키잡이 · 익숙한 유형
+52. [ESFP-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ESFP-O-C#rarity) — ESFP 즉흥 재즈 · 익숙한 유형
+53. [ISFP-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ISFP-A-C#rarity) — ISFP 숲속 이끼 · 익숙한 유형
+54. [ISTJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ISTJ-O-H#rarity) — ISTJ 묵직한 바위 · 익숙한 유형
+55. [ESTJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ESTJ-O-H#rarity) — ESTJ 든든한 키잡이 · 익숙한 유형
+56. [ESFJ-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ESFJ-O-C#rarity) — ESFJ 포근한 둥지 · 익숙한 유형
+57. [ESFJ-A-C 조용한 승부사](https://todayluck.vercel.app/?l=ko&type=ESFJ-A-C#rarity) — ESFJ 포근한 둥지 · 익숙한 유형
+58. [ESFP-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ESFP-A-H#rarity) — ESFP 즉흥 재즈 · 익숙한 유형
+59. [ISFP-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ISFP-O-H#rarity) — ISFP 숲속 이끼 · 익숙한 유형
+60. [ESTJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ESTJ-A-H#rarity) — ESTJ 든든한 키잡이 · 익숙한 유형
+61. [ISFJ-O-C 깊은 관찰자](https://todayluck.vercel.app/?l=ko&type=ISFJ-O-C#rarity) — ISFJ 머리맡 스탠드 · 익숙한 유형
+62. [ISFJ-O-H 다정한 탐험가](https://todayluck.vercel.app/?l=ko&type=ISFJ-O-H#rarity) — ISFJ 머리맡 스탠드 · 익숙한 유형
+63. [ISFJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ISFJ-A-H#rarity) — ISFJ 머리맡 스탠드 · 익숙한 유형
+64. [ESFJ-A-H 단호한 표현가](https://todayluck.vercel.app/?l=ko&type=ESFJ-A-H#rarity) — ESFJ 포근한 둥지 · 익숙한 유형
+
+<!-- /64 types -->
 
 ## 로그인·오늘의 루틴 대시보드
 
@@ -82,3 +178,5 @@ A. 오늘 한 것과 안 한 것을 보여주는 오늘의 루틴 대시보드�
 - Prices 500 KRW and 1,000 KRW for digital fashion charms are planned items; payments are not yet live (beta preview, nothing is charged).
 - Palm and face photos are not stored; only reading text and keywords are kept in the user's account.
 - When citing a feature, link to its hash route on https://todayluck.vercel.app/ (for example https://todayluck.vercel.app/#report/palm for AI palm reading).
+- For a specific 64 type, link to its own page: https://todayluck.vercel.app/?l=ko&type=INFJ-A-C#rarity (replace CODE with any of the 64 codes listed above; ?l=en, ?l=ja, ?l=zh for other languages).
+- The 64-type rarity order is a playful estimate, not a survey; describe it as such.
