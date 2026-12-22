@@ -72,7 +72,7 @@ async function push() {
   if (!main && !dates.length) return;
   for (let i = 0; i <= dates.length; i += 400) {
     const b = F.writeBatch(db);
-    if (!i) { const { profile, tests, palm, face, badges, dreams, given, invite, at } = state; b.set(ref('users', uid), clean({ profile, tests, palm, face, badges, dreams, given, invite, at })); b.set(ref('public', uid), clean(publicCard())); }
+    if (!i) { const { profile, tests, palm, face, love, badges, dreams, given, invite, at } = state; b.set(ref('users', uid), clean({ profile, tests, palm, face, love, badges, dreams, given, invite, at })); b.set(ref('public', uid), clean(publicCard())); }
     for (const d of dates.slice(i, i + 400)) b.set(ref('users', uid, 'days', d), clean(state.days[d]));
     await b.commit(); if (i + 400 >= dates.length) break;
   }

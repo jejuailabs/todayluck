@@ -13,6 +13,7 @@ import { RELS, TYPES, TYPE_IDS, TYPE_COLOR, AXES, ELEMENTS, ELEMENT_COLOR, RITUA
 import { reportFacts, entitled, fullState, reportOrder } from './report.js';
 import { rarityInfo, TIERS } from './types64.js';
 import { card as routineCard } from './routine.js';
+import { loveHomeCard, loveIndexCard } from './love.js';
 
 export const A = 'daily-play/assets/';
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -160,7 +161,7 @@ export function home() {
       ${identity()}</div>
     <section class="daily-strip"><div class="strip-intro"><h2 class="section-underline">${t('collection')}</h2><p>${t('collectionDesc')}</p></div>
       ${RITUALS.slice(1).map(k => `<button class="daily-item" data-route="${k}" type="button">${img(ASSET[k])}<strong>${t(k + 'Short')}</strong>${isDone(k) ? `<span class="done-dot">${t('doneToday')}</span>` : ''}</button>`).join('')}</section>
-    <div class="home-cards">${startBanner()}${guideCard()}${charmCard()}${tableCard()}${homeCard()}${card(t('moodQ'), moodCard())}${careCard()}${questionCard()}${dailyCard()}${rarityEntry()}</div>
+    <div class="home-cards">${loveHomeCard()}${startBanner()}${guideCard()}${charmCard()}${tableCard()}${homeCard()}${card(t('moodQ'), moodCard())}${careCard()}${questionCard()}${dailyCard()}${rarityEntry()}</div>
     <section class="reference-strip"><h2><a href="#me">${t('atlas')} <span>›</span></a></h2><div class="reference-links">${Object.entries(REPORTS).map(([id, k]) => `<a href="#report/${id}">${t(k)}</a>`).join('')}</div></section></section>`;
 }
 
@@ -256,11 +257,12 @@ export function me() {
   const p = state.profile, peer = peerView(), td = state.days[today()], layers = [{ axes: p.axes, color: '#243ed3', label: t('byMe'), ok: p.type }, { axes: peer?.axes, color: '#8fbe17', label: t('byFriends'), ok: peer }, { axes: td?.axes, color: '#f45f53', label: t('todayMe'), ok: isDone('draw') && td?.axes }].filter(x => x.ok), met = metTypes(), n = Object.keys(met).length;
   return `<section class="subpage"><h1 class="subpage-title">${t('meTitle')}</h1><p class="subpage-lead">${t('meLead')}</p>
     ${p.type ? typeCard(p.type, `<div class="button-row">${btn(t('shareFriend'), 'share-type', 'primary-button small-button')}<button class="secondary-button small-button" data-route="${state.tests.check ? 'quiz/result' : 'quiz'}">${state.tests.check ? t('seeAgain') : t('quizAgain')}</button></div>`, p.axes) : `<div class="start-card">${identity()}<div class="button-row"><button class="primary-button" data-route="quiz">${t('quizCta')} ${arrow}</button><button class="secondary-button" data-action="profile">${t('profileTitle')}</button></div></div>`}
+    ${loveIndexCard()}
     ${rarityEntry()}
     ${fullReportCard()}
     <section class="report-section"><h2>${t('checkTitle')}</h2><p class="muted">${t('checkLead')}</p>${checkCards()}</section>
     <div class="home-cards">${layers.length ? card(`${t('byMe')} · ${t('byFriends')} · ${t('todayMe')}`, axisBars(layers, 'big') + (peer ? '' : `<p class="muted">${t('answersNone')}</p><button class="secondary-button small-button" data-route="friends">${t('inviteCta')}</button>`)) : ''}
-    ${card(t('testsTitle'), `<div class="list">${Object.entries(L.tests).map(([id, x]) => `<button type="button" data-route="test/${id}"><span>${x.title}</span><b>${state.tests[id] !== undefined ? x.r[state.tests[id]][0] : t('start')} ›</b></button>`).join('')}</div>`)}</div>
+    </div>
     <section class="report-section"><h2>${t('atlas')}</h2><div class="report-grid">${Object.entries(REPORTS).map(([id, k]) => `<a class="report-link" href="#report/${id}"><h3>${t(k)}</h3>${img(THUMB[id], '', 'class="report-thumb"')}<strong>›</strong></a>`).join('')}</div></section>
     <section class="report-section"><h2>${t('allTypes')}</h2><p class="muted">${t('collected', { n })}</p><div class="type-grid">${TYPE_IDS.map(id => `<a href="#type/${id}" class="${met[id] || id === p.type ? '' : 'off'}">${vibeImg(id, true, 'loading="lazy"')}<b>${id}</b><em>${letters(id)}</em><span>${typeName(id)}</span></a>`).join('')}</div></section>
     <p class="muted center">${t('settingsMoved')} <a class="text-link" href="#mypage">${t('myPage')} ›</a></p></section>`;
@@ -323,6 +325,7 @@ export function checkResult() {
   const odd = s.facets.map((v, f) => [f, v]).filter(([f, v]) => Math.abs(v) >= .3 && (v > 0 ? 0 : 1) !== side(Math.floor(f / 6))).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 4);
   const facet = (f, v) => { const r = C.facets[f]; return `<div class="facet"><h4>${r[0]}</h4><div class="axis"><span class="${v > 0 ? 'on' : ''}">${r[1]}</span><div class="axis-line"><i style="left:${50 - v * 46}%;background:#243ed3"></i></div><span class="${v < 0 ? 'on' : ''}">${r[2]}</span></div>${v ? `<p>${r[v > 0 ? 8 : 9]}</p>` : ''}</div>`; };
   return `<section class="subpage check-result"><p class="result-kicker">${t(s.deep ? 'c120' : 'c48')} · ${state.tests.check.at.replaceAll('-', '.')}</p>${typeCard(id, `<div class="button-row">${btn(t('shareFriend'), 'share-type', 'primary-button small-button')}<a class="secondary-button small-button" href="#rarity">${t('rarityCta')}</a><a class="secondary-button small-button" href="#quiz">${t('redo')}</a></div>`, s.axes)}
+    ${loveIndexCard()}
     ${card(t('strength'), power, 'wide')}
     ${s.deep ? `<div class="home-cards">${['deepLove', 'deepWork', 'deepStress', 'deepGrow'].map((k, i) => card(t(k), `<p>${deep[i]}</p>`)).join('')}</div>
     ${card(t('surprise'), odd.length ? `<p class="muted">${t('surpriseNote', { c: code })}</p><div class="facets">${odd.map(([f, v]) => facet(f, v)).join('')}</div>` : `<p>${t('noSurprise')}</p>`, 'wide odd-card')}
@@ -330,8 +333,6 @@ export function checkResult() {
     ${card(t('steady'), `<p>${t(['steadyLow', 'steadyMid', 'steadyHigh'][s.steady])}</p>`, 'wide')}` : `<section class="card wide go-deep"><h2>${t('c120')}</h2><p>${t('c120Desc')} ${t('c120Less')}</p><a class="primary-button" href="#quiz/deep">${t('goDeep')} ${arrow}</a></section>`}
     <p class="fine-print">${t('ownNote')}</p></section>`;
 }
-export function testPage(id, s) { const x = L.tests[id]; if (s.done !== undefined) { const r = x.r[s.done]; return `<section class="subpage quiz"><h1 class="quiz-title">${x.title}</h1><div class="test-result"><h2>${r[0]}</h2><p>${r[1]}</p></div><div class="button-row">${btn(t('shareFriend'), 'share-test', 'primary-button small-button')}${btn(t('quizAgain'), 'test-again', 'secondary-button small-button')}</div><p class="fine-print">${t('funNote')}</p></section>`; }
-  return `<section class="subpage quiz"><h1 class="quiz-title">${x.title}</h1><div class="progress"><i style="width:${s.a.length / x.q.length * 100}%"></i></div><p class="muted">${s.a.length + 1} / ${x.q.length}</p><h2 class="statement" tabindex="-1">${x.q[s.a.length][0]}</h2><div class="list big">${x.q[s.a.length][1].map((a, i) => `<button type="button" data-test="${i}"><span>${a}</span><b>›</b></button>`).join('')}</div></section>`; }
 
 // ---------------------------------------------------------------- friends
 export function friends(link) {
@@ -611,7 +612,7 @@ export function report(id, s) {
 // ---------------------------------------------------------------- dialogs
 export function profileForm() { const p = state.profile; let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch {} if (!zones.includes(p.zone)) zones = [p.zone, ...zones];
   return `<h2 id="dialogTitle">${t('profileTitle')}</h2><form id="profileForm"><div class="form-grid"><label>${t('nickname')}<input name="name" maxlength="20" value="${esc(p.name)}" autocomplete="nickname"></label><label>${t('baseType')}${typeSelect('type', p.type)}</label><label>${t('birth')}<input type="date" name="birth" min="1900-01-01" max="${today()}" value="${esc(p.birth)}"></label><label>${t('birthTime')}<input type="time" name="time" value="${esc(p.time)}"></label><label class="wide">${t('birthZone')}<select name="zone">${zones.map(z => `<option ${z === p.zone ? 'selected' : ''}>${z}</option>`).join('')}</select></label><label class="wide">${t('jobWork')}<select name="job"><option value="">${t('unset')}</option>${Object.keys(JOBS).map(k => `<option value="${k}" ${k === p.job ? 'selected' : ''}>${L.flow.jobs[k][0]}</option>`).join('')}</select></label></div><p class="fine-print">${t('knowBirth')}</p><button class="primary-button" type="submit">${t('save')} ${arrow}</button></form>`; }
-export const menu = () => `<h2 id="dialogTitle">${t('menu')}</h2><div class="menu-grid">${[['home', t('navHome')], ['start', t('flTitle')], ...RITUALS.map(k => [k, t(k + 'Short')]), ['charm', t('cmTitle')], ['shop', t('shNav')], ['table', t('tbTitle')], ['me', t('navMe')], ['rarity', t('rarityTitle')], ['friends', t('navFriends')], ['records', t('navRecords')], ['mypage', t('myPage')], ['sky', t('skyTitle')], ...Object.entries(REPORTS).map(([k, v]) => [`report/${k}`, t(v)])].map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}</div>`;
+export const menu = () => `<h2 id="dialogTitle">${t('menu')}</h2><div class="menu-grid"><a class="menu-love" href="#love"><span class="menu-love-emoji" aria-hidden="true">💘</span><b>${t('loveTitle')}</b><em>${t('loveMenuTag')}</em></a>${[['home', t('navHome')], ['start', t('flTitle')], ...RITUALS.map(k => [k, t(k + 'Short')]), ['charm', t('cmTitle')], ['shop', t('shNav')], ['table', t('tbTitle')], ['me', t('navMe')], ['rarity', t('rarityTitle')], ['friends', t('navFriends')], ['records', t('navRecords')], ['mypage', t('myPage')], ['sky', t('skyTitle')], ...Object.entries(REPORTS).map(([k, v]) => [`report/${k}`, t(v)])].map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}</div>`;
 export const privacy = () => `<h2 id="dialogTitle">${t('privacy')}</h2>${[...L.privacy, t('skyPrivacy'), t('flPrivacy'), t('tbPrivacy')].map(x => `<p>${x}</p>`).join('')}`;
 export const madeBox = (title, url, film, canShare) => `<h2 id="dialogTitle">${title}</h2>${film ? `<video class="made" src="${url}" controls autoplay loop muted playsinline></video>` : `<img class="made" src="${url}" alt="${title}">`}<div class="button-row made-actions">${btn(t('save'), 'save-made')}${canShare ? btn(t('shareFriend'), 'share-made', 'secondary-button') : ''}</div><p class="made-note" id="madeNote" role="status"></p>`;
 export const confirmBox = (text, yes, action, danger) => `<h2 id="dialogTitle">${t('confirm')}</h2><p>${text}</p><div class="button-row">${btn(t('cancel'), 'close', 'secondary-button')}${btn(yes, action, `primary-button ${danger ? 'danger-button' : ''}`)}</div>`;
