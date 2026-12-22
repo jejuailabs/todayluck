@@ -1,4 +1,5 @@
 // 64유형 세부 성향(측정 질문·별명·한 줄 해석)과 희귀도 랭킹 문구.
+import detail from './rarity-detail-ko.js';
 export default {
   ui: {
     rarityTitle: '64유형 희귀도 랭킹',
@@ -29,7 +30,7 @@ export default {
     share64: '친구에게 공유 ↗',
     shareText64: '나의 64유형은 {code} · {nick} — 전체 64유형 중 {n}위 ({tier})',
     fourTitle: '{mbti}의 네 가지 세부 유형',
-    fourLead: '같은 기본 유형에서 나오는 네 조합을 순위와 함께 비교해 보세요. 눌러서 바로 바꿔 볼 수도 있어요.',
+    fourLead: '같은 기본 유형에서 나오는 네 조합을 순위와 함께 비교해 보세요. 누르면 각 유형을 자세히 볼 수 있어요.',
     mineTag: '나',
     rankTitle: '전체 64유형 랭킹',
     filterAll: '전체 64',
@@ -64,4 +65,5 @@ export default {
     ['답을 빨리 내려야 할 때?', ['아는 선에서 바로 정한다', '조금 늦더라도 확인부터 한다']],
     ['내 깊은 이야기는?', ['편한 사람에겐 대부분 이야기한다', '아무리 친해도 아끼는 부분이 있다']],
   ],
+  detail,
 };

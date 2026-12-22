@@ -3,7 +3,8 @@
      Hash fragments are not separate URLs for crawlers, so this sitemap lists the document and its language variants.
      Each hash view (SPA routes inside the same document) has its own runtime title, meta description and FAQPage JSON-LD:
        #draw  #frequency  #cookie  #tarot  #numbers  #report/saju  #report/job  #report/compat  #report/year
-       #report/palm  #report/face  #report/dream  #rarity  #quiz  #charm  #shop  #table  #quest  #sky  #mypage -->
+       #report/palm  #report/face  #report/dream  #rarity  #quiz  #charm  #shop  #table  #quest  #sky  #mypage
+     64 type detail pages use ?type=CODE#rarity (CODE like INFJ-A-C); see the block at the end. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://todayluck.vercel.app/</loc>
@@ -46,4 +47,710 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
+  <!-- 64-type detail pages: ?l=<lang>&type=CODE#rarity (one URL per type, 4 language alternates) -->
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INFJ-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INFJ-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INTJ-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INTJ-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENTP-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTP-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INFP-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INFP-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INFP-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INFP-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESTP-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTP-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INTP-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INTP-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISTP-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTP-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENTP-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTP-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INFJ-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INFJ-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INTJ-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INTJ-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INFP-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INFP-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISFP-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFP-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENFP-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFP-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INTP-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INTP-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INFJ-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INFJ-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISTP-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTP-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENTP-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTP-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESTP-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTP-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISFP-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFP-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INTP-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INTP-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESFP-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFP-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENFP-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFP-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESTJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INTJ-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INTJ-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INFJ-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INFJ-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INTJ-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INTJ-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTJ-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENTP-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENTP-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFJ-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESTP-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESTP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTP-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INTP-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INTP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INTP-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISTP-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTP-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESTP-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESTP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTP-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENFP-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFP-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISTP-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISTP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTP-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=INFP-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=INFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=INFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=INFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=INFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=INFP-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESFP-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFP-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ENFP-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ENFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ENFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ENFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ENFP-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESTJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESFP-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESFP-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFP-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISFP-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISFP-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFP-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISTJ-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESTJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-A-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESFJ-A-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-A-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESFP-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESFP-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFP-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISFP-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISFP-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFP-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESTJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESTJ-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-O-C#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISFJ-O-C#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-O-C#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-O-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISFJ-O-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-O-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ISFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ISFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ISFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ISFJ-A-H#rarity"/>
+  </url>
+  <url>
+    <loc>https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-A-H#rarity</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://todayluck.vercel.app/?l=en&amp;type=ESFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://todayluck.vercel.app/?l=ja&amp;type=ESFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://todayluck.vercel.app/?l=zh&amp;type=ESFJ-A-H#rarity"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://todayluck.vercel.app/?l=ko&amp;type=ESFJ-A-H#rarity"/>
+  </url>
+  <!-- /64-type detail pages -->
 </urlset>

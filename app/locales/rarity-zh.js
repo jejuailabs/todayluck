@@ -1,4 +1,5 @@
 // 64型的细分倾向（题目、别称、一句话）与稀有度排行文案。
+import detail from './rarity-detail-zh.js';
 export default {
   ui: {
     rarityTitle: '64型稀有度排行',
@@ -29,7 +30,7 @@ export default {
     share64: '分享给朋友 ↗',
     shareText64: '我的64型是 {code} · {nick} — 全部64型中第{n}（{tier}）',
     fourTitle: '{mbti} 的四种细分类型',
-    fourLead: '比较同一基础类型下的四种组合和它们的排名，点一下就能切换。',
+    fourLead: '比较同一基础类型下的四种组合和它们的排名，点一下就能查看详情。',
     mineTag: '我',
     rankTitle: '全部64型排行',
     filterAll: '全部64',
@@ -64,4 +65,5 @@ export default {
     ['需要快点给答复时？', ['知道的范围内立刻定', '稍晚一点也要先确认']],
     ['很深的心里话？', ['对亲近的人大多都会说', '再亲近也会留一部分不说']],
   ],
+  detail,
 };
