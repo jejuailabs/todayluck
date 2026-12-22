@@ -1293,3 +1293,27 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
   .routine-bar .rb-head{width:100%!important}
   .routine-bar .rb-items{justify-content:flex-start!important}
 }
+
+/* PR #23: Fix PC .routine-card.slim overflow + Dream archive & tip rotation */
+.routine-card.slim{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 18px!important;overflow:hidden!important;box-sizing:border-box!important;max-width:100%!important}
+.routine-card.slim .rb-head{flex:0 0 180px!important;width:180px!important;min-width:140px!important}
+.routine-card.slim .rb-items{flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:10px 14px!important}
+.routine-card.slim .rb-login,.routine-card.slim .rb-more,.routine-card.slim .rb-all{flex:0 0 auto!important}
+@media(max-width:680px){
+  .routine-card.slim .rb-head{flex:1 1 100%!important;width:100%!important}
+  .routine-card.slim .rb-items{width:100%!important;justify-content:space-between!important}
+}
+.da-wrap{margin:28px 0 14px;display:grid;gap:14px}
+.da-head h2{margin:0;font-size:20px;font-weight:950;letter-spacing:-.04em;color:#141953}
+.da-head p{margin:4px 0 0;font-size:13px;line-height:1.5;color:#585b6a}
+.da-list{display:grid;gap:10px}
+.da-item{background:#fff;border:1.5px solid #e2e1da;border-radius:16px;padding:14px 16px;display:grid;gap:6px}
+.da-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#6e7180}
+.da-tag{background:#f3f4ef;border:1px solid #dcddd5;border-radius:99px;padding:3px 9px;font-weight:850;color:#141953}
+.da-item h3{margin:0;font-size:15px;font-weight:900;color:#141953;line-height:1.4}
+.da-item p{margin:0;font-size:13.5px;line-height:1.55;color:#393c4a}
+.da-tip{background:#141953;color:#fff;border-radius:16px;padding:15px 16px;display:grid;gap:5px}
+.da-tip-kicker{font:900 11px/1.2 Arial,var(--font);letter-spacing:.1em;color:var(--lime)}
+.da-tip b{font-size:15px;font-weight:900}
+.da-tip p{margin:0;font-size:12.5px;line-height:1.5;color:#d6dbf7}
+.da-tip a{justify-self:start;margin-top:4px;background:var(--lime);color:#141953;text-decoration:none;font-size:12.5px;font-weight:950;padding:6px 12px;border-radius:99px}
