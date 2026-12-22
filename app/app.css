@@ -1393,3 +1393,23 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
   .mc-legend{gap:4px!important;flex-wrap:wrap!important;justify-content:center!important}
   .mc-leg{font-size:11px!important;padding:3px 7px!important}
 }
+
+/* PR #29: EXACT real class names (.masthead / .wordmark / .wm-seal / .day-bar) for mobile */
+@media(max-width:680px){
+  .masthead{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:9px 10px!important}
+  .masthead .wordmark{display:inline-flex!important;align-items:center!important;gap:4px!important;flex:0 0 auto!important;min-width:0!important;font-size:14.5px!important;letter-spacing:-.04em!important;white-space:nowrap!important;margin-right:0!important}
+  .masthead .wordmark .wm-seal{width:22px!important;height:22px!important;flex:0 0 22px!important}
+  .masthead .lang-pick{margin-left:auto!important;flex:0 0 auto!important;width:30px!important;height:30px!important;min-width:30px!important}
+  .masthead .auth-box{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;gap:0!important}
+  .masthead .mob-auth-btn{font-size:11px!important;padding:6px 9px!important;white-space:nowrap!important}
+  .masthead .menu-toggle{flex:0 0 auto!important;margin-left:2px!important}
+
+  /* Keep date + streak + 5 orbs on ONE single horizontal line */
+  .day-bar{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:5px!important;font-size:11.5px!important;white-space:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important}
+  .day-bar::-webkit-scrollbar{display:none}
+  .day-bar > span:first-child{font-size:11.5px!important;flex:0 0 auto!important}
+  .day-bar > b{font-size:10.5px!important;padding:3px 7px!important;flex:0 0 auto!important;white-space:nowrap!important}
+  .day-bar .orbs,.day-bar .orb-row{display:inline-flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:3px!important;margin-left:auto!important;flex:0 0 auto!important}
+  .day-bar .orb,.day-bar .orbs i{width:15px!important;height:15px!important;min-width:15px!important;border-width:1.5px!important}
+  .day-bar > span:last-child{display:none!important}
+}
