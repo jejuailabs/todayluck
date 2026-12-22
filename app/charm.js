@@ -4,6 +4,7 @@ import { state, today, reading, entries, keep, dayOf } from './store.js';
 import { rng } from './engine.js';
 import { esc, arrow, luckImg } from './views.js';
 import { FONT, BRAND, wrap, block, load, download } from './media.js';
+import { drawSigil, sigilCode } from './sigil.js';
 import { member, idToken } from './cloud.js';
 const A = 'daily-play/assets/', W = 1080, H = 1920, TL_SEAL = `${A}charm/tl-seal.webp`;
 /** AI custom charm topics (server validates the same list) and the existing sample art each falls back to. */
@@ -50,6 +51,7 @@ export async function prepare(d) {
 export function paint(x, d, p) {
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.drawImage(d.ground, 0, 0); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   const b = ease(span(p, 0, .42)), im = span(p, .18, .6), w = span(p, .48, .78), s = span(p, .9, 1);
+  if (d.sigilSeed && p > 0.3) { x.save(); x.globalAlpha = Math.min(0.88, span(p, 0.3, 0.72)); drawSigil(x, d.sigilSeed, W / 2, 1340, 210, '#a8221e'); x.restore(); x.font = `700 22px monospace`; x.fillStyle = '#7a3430'; x.globalAlpha = span(p, 0.65, 0.9); x.fillText(sigilCode(d.sigilSeed), W / 2, 1474); x.globalAlpha = 1; }
   x.save(); x.strokeStyle = '#d93a30'; x.lineCap = x.lineJoin = 'round'; x.globalAlpha = .1; x.lineWidth = 15; x.stroke(brush.path); if (b > 0) { x.globalAlpha = 1; x.setLineDash([brush.n * b, brush.n * 2]); x.stroke(brush.path); } x.restore();
   if (d.faces) ring(x, d, p); else { x.save(); x.globalCompositeOperation = 'multiply'; const z = 770, px = (W - z) / 2, py = 450; x.globalAlpha = .13; x.drawImage(d.img, px, py, z, z); if (im > 0) { x.globalAlpha = 1; x.beginPath(); x.arc(W / 2, py + z / 2, ease(im) * 560, 0, 7); x.clip(); x.drawImage(d.img, px, py, z, z); } x.restore(); }
   x.fillStyle = '#a3231b'; let size = 124; x.font = `900 ${size}px ${FONT}`; let lines = [d.title]; while (size > 84 && x.measureText(d.title).width > 760) x.font = `900 ${size -= 4}px ${FONT}`; if (x.measureText(d.title).width > 760) lines = wrap(x, d.title, 760).slice(0, 2);

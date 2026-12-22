@@ -14,6 +14,7 @@ import { reportFacts, entitled, fullState, reportOrder } from './report.js';
 import { rarityInfo, TIERS } from './types64.js';
 import { card as routineCard } from './routine.js';
 import { dailyReportCard } from './daily-report.js';
+import { lottoLabHtml } from './lotto-lab.js';
 import { loveHomeCard, loveIndexCard } from './love.js';
 
 export const A = 'daily-play/assets/';
@@ -192,7 +193,7 @@ export function ritualPage(kind) {
     <section class="ritual-stage-wrap" data-kind="${kind}" aria-label="${t(kind + 'Short')} 3D"><div class="scene-title"><span>TODAYLUCK</span><span>${d.displayDate}</span></div><div class="scene-mount" id="sceneMount"></div><div class="scene-caption" id="sceneCaption">${t(kind + 'Cap')}</div></section>
     <div class="ritual-controls">${kind === 'tarot' ? tarotTabs(1) : ''}${controls}<button class="primary-button" id="ritualPrimary" type="button" data-action="primary" ${kind === 'frequency' ? 'disabled' : ''}>${t(kind + 'Btn')} ${arrow}</button><p class="ritual-status" id="ritualStatus" aria-live="polite">${kind === 'frequency' ? t('signalN', { n: 0 }) : t('directTouch')}</p></div>
     <section class="result-panel" id="ritualResult" aria-live="polite" hidden></section></div>
-    <section class="ritual-next"><h2>${t('otherPlay')}</h2><div class="button-row">${RITUALS.filter(k => k !== kind).map(k => `<a href="#${k}">${t(k + 'Short')}${isDone(k) ? ' ✓' : ''} ›</a>`).join('')}</div></section></article>`;
+    ${kind === 'numbers' ? lottoLabHtml() : ''}<section class="ritual-next"><h2>${t('otherPlay')}</h2><div class="button-row">${RITUALS.filter(k => k !== kind).map(k => `<a href="#${k}">${t(k + 'Short')}${isDone(k) ? ' ✓' : ''} ›</a>`).join('')}</div></section></article>`;
 }
 // ---------------------------------------------------------------- tarot: long readings and two or three cards
 const thumb = n => `${A}tarot/${String(n).padStart(2, '0')}-s.webp`;
