@@ -1,7 +1,7 @@
 // Google sign-in and Firestore. Loaded only when needed; the app works without it.
 import { firebaseConfig, emulator } from './config.js';
 import { state, reading, saveQuiet, onChange, mergeDay, mergeMain, replaceState, wipe, setSocial, today, dayOf, isDone, DATE } from './store.js';
-import { anyPaid } from './plans.js';
+import { readsPass } from './plans.js';
 import { pillars, stemElement, code, addDays, ELEMENTS } from './engine.js';
 import { PLACES } from './places.js';
 import { luck } from './luck.js';
@@ -30,7 +30,7 @@ async function adopt(user) {
   cloud.user = user; if (!user || user.isAnonymous) { set('guest'); return; }
   if (state.uid && state.uid !== user.uid) wipe(); // another account's data never leaks into this one
   set('syncing');
-  if (anyPaid) cloud.pass = (await F.getDoc(ref('passes', user.uid)).catch(() => null))?.data() || null;
+  if (readsPass) cloud.pass = (await F.getDoc(ref('passes', user.uid)).catch(() => null))?.data() || null; // a pass the payment server wrote for this account
   try { pulledFor = ''; await push(); await syncSky(); set('synced'); } catch (e) { console.warn('sync', e.code || e.message); set('offline'); }
 }
 const ref = (...p) => F.doc(db, ...p), col = (...p) => F.collection(db, ...p);

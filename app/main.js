@@ -14,6 +14,7 @@ import * as R from './rarity.js';
 import * as SEO from './seo.js';
 import * as RT from './routine.js';
 import * as SH from './shop.js';
+import * as RP from './report.js';
 import { startSpread, drawCards } from './spread.js';
 import { preparePhoto } from './photo.js';
 import { allowed } from './plans.js';
@@ -199,6 +200,26 @@ async function aiSpread(b) {
     if (r.ok && j.text) { x.done = { ...x.done, ai: j.text }; S.keep(day, 'spreads', { id: x.id, ai: j.text }); if (spread === x) $('#spreadResult').innerHTML = V.spreadResult(x.done); } else { toast(r.status === 429 ? t('aiLimit') : t('aiFail')); b.closest('.ai-box')?.remove(); } } catch { toast(t('aiFail')); b.disabled = false; b.textContent = `✦ ${t('aiRead')}`; }
 }
 
+// ---------------------------------------------------------------- composite AI report (#report/full)
+/** Publish the full AI report. Requires a valid pass (beta: set by the payment server) and a signed-in account. */
+async function aiFullReport() {
+  if (!C.member()) return auth(false);
+  if (!RP.entitled()) { open(V.reportBox()); return; }
+  if (RP.fullState.status === 'loading') return;
+  const here = route; RP.fullState.status = 'loading'; RP.fullState.error = ''; paint();
+  try {
+    const r = await fetch('/api/reading', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${await C.idToken()}` }, body: JSON.stringify(RP.reportPayload()) }), j = await r.json().catch(() => ({}));
+    if (route !== here) return;
+    if (r.ok && (j.report || j.text)) { RP.fullState.status = 'done'; RP.fullState.error = ''; RP.fullState.data = j.report ? { report: j.report, text: j.text || '' } : { text: j.text }; }
+    else { RP.fullState.status = 'error'; RP.fullState.error = r.status === 402 ? 'pass' : 'fail'; if (r.status === 429) toast(t('aiLimit')); else if (r.status === 401) toast(t('loginFail')); }
+  } catch { if (route === here) { RP.fullState.status = 'error'; RP.fullState.error = 'fail'; } }
+  if (route === here) paint();
+}
+async function reserveReport(b) {
+  b.disabled = true; const res = await RP.startReportCheckout({ uid: C.cloud.user?.uid || '' });
+  dialog.close(); if (res?.status === 'preview') { toast(t('frSheetReserved')); paint(); }
+}
+
 // ---------------------------------------------------------------- palm & face photos
 /** Resize the picked photo on this device, then show it ready to measure. */
 async function pickPhoto(kind, file) {
@@ -255,6 +276,8 @@ const actions = {
   poke: async b => { const f = C.cloud.friends.find(x => x.uid === b.dataset.uid), el = ELEMENTS[S.reading().top]; b.disabled = true; try { await C.poke(f.uid, el); toast(t('sentEnergy', { name: f.name || t('someone'), x: L.elements[el] })); } catch (e) { console.warn(e.code); b.disabled = false; toast(t('cloudOff')); } },
   unfriend: b => { const f = C.cloud.friends.find(x => x.uid === b.dataset.uid); open(V.confirmBox(t('removeAsk', { name: V.esc(f.name || t('someone')) }), t('removeFriend'), 'unfriend-yes', true)); body.querySelector('[data-action=unfriend-yes]').dataset.link = f.link; },
   'unfriend-yes': async b => { dialog.close(); try { await C.unfriend(b.dataset.link); } catch { toast(t('cloudOff')); } },
+  'year-more': b => { const box = document.getElementById(`yearDetail-${b.dataset.month}`); if (!box) return; const open = box.hidden; box.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.innerHTML = `${t(open ? 'yearLess' : 'yearMore')} <span aria-hidden="true">${open ? '▴' : '▾'}</span>`; },
+  'report-buy': () => open(V.reportBox()), 'report-reserve': b => reserveReport(b), 'ai-full': () => aiFullReport(),
   'ai-spread': aiSpread, 'share-spread': () => share(t('spreadShare', { n: spread.n, cards: spread.cards.map(c => L.tarot[c][0]).join(', ') }), M.typeLink('', 'tarot')),
   'more-days': () => { arch.n += 20; repaint(); }, forget: b => { open(V.confirmBox(t('removeOneAsk'), t('removeOne'), 'forget-yes', true)); Object.assign(body.querySelector('[data-action=forget-yes]').dataset, { date: b.dataset.date, list: b.dataset.list, id: b.dataset.id }); },
   'forget-yes': b => { const { date, list, id } = b.dataset; dialog.close(); S.forget(date, list, list === 'dreams' ? +id : id); repaint(); },

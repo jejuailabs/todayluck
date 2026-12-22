@@ -9,13 +9,15 @@ import table from './table-ja.js';
 import care from './care-ja.js';
 import seo from './seo-ja.js';
 import rarity from './rarity-ja.js';
+import yearDetail from './yeardetail-ja.js';
+import report from './report-ja.js';
 export default {
   deck,
   check,
   react,
   sky,
   flow,
-  peer, charm, table, care, rarity, seo,
+  peer, charm, table, care, rarity, seo, yearDetail, report,
   ui: {
     brandLine: '今日のわたしを引いてみて。', metaDesc: '毎日ちょっとずつ違う自分を引いて、クッキーを割って、タロットをめくって、友だちとシェアしよう。',
     navHome: '今日', navMe: 'わたし', navFriends: '友だち', navRecords: '記録', menu: 'メニュー', close: '閉じる', home: 'ホーム',
