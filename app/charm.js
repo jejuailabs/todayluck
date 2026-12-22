@@ -111,7 +111,7 @@ function aiSection() {
   const pals = AI_PALETTE_KEYS.map((k, i) => `<label style="--p:${AI_PALETTES[k].paper}"><input type="radio" name="palette" value="${k}" ${i === 0 ? 'checked' : ''}><span><i aria-hidden="true"></i>${esc(t('aiPalettes')[i])}</span></label>`).join('');
   const owner = String(state.profile.name || '').trim().slice(0, 12);
   return `<section class="card charm-ai" id="charmAI">
-    <header class="charm-ai-head"><img src="${TL_SEAL}" alt=""><div><span class="charm-ai-badge">${esc(t('aiBadge'))}</span><h2>${esc(t('aiTitle'))}</h2><p>${esc(t('aiLead'))}</p></div></header>
+    <header class="charm-ai-head"><img src="${TL_SEAL}" alt="" width="56" height="56" style="width:56px;height:56px;object-fit:contain;flex-shrink:0"><div><span class="charm-ai-badge">${esc(t('aiBadge'))}</span><h2>${esc(t('aiTitle'))}</h2><p>${esc(t('aiLead'))}</p></div></header>
     <form id="charmAiForm" class="charm-ai-form" novalidate>
       <fieldset class="charm-ai-topics"><legend>${esc(t('aiTopic'))}</legend><div>${topics}</div></fieldset>
       <label class="field charm-ai-wish">${esc(t('aiWish'))}<textarea name="wish" maxlength="100" rows="2" placeholder="${esc(t('aiWishPh'))}"></textarea><span class="charm-ai-count" aria-hidden="true"><b>0</b>/100</span></label>

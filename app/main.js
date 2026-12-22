@@ -1,5 +1,5 @@
-import { createRitualScene } from '../daily-play/ritual-scenes.js';
-import { createLiveScene, LIVE_KINDS } from '../daily-play/live-scenes.js';
+let _sceneMods = null;
+const loadSceneMods = () => (_sceneMods ||= Promise.all([import('../daily-play/ritual-scenes.js'), import('../daily-play/live-scenes.js')]).then(([r, l]) => ({ createRitualScene: r.createRitualScene, createLiveScene: l.createLiveScene, LIVE_KINDS: l.LIVE_KINDS })));
 import { t, L, lang, setLang, detect, typeName, typeFull, coded, named } from './i18n.js';
 import * as S from './store.js';
 import * as C from './cloud.js';
@@ -113,10 +113,15 @@ function shell() {
 // ---------------------------------------------------------------- plays
 function startScene(kind) {
   const d = S.reading(), data = V.sceneData(d), mount = $('#sceneMount'), task = active = { kind, d, data, selected: new Set(), index: 2, running: false, done: false };
-  const classic = () => createRitualScene(mount, kind, data, { onAction: sceneAction, onProgress: numbers, onComplete: finish });
-  const recover = () => { if (active !== task) return; scene = classic(); if (task.running && !scene?.run({ index: task.index })) finish(); };
-  scene = LIVE_KINDS.includes(kind) ? createLiveScene(mount, kind, data, { onBegin: begin, onComplete: finish, onFail: recover }) : classic();
-  if (!scene) { mount.innerHTML = V.fallbackImage(kind); $('#sceneCaption').textContent = ''; }
+  loadSceneMods().then(({ createRitualScene, createLiveScene, LIVE_KINDS }) => {
+    if (active !== task || !mount.isConnected) return;
+    const classic = () => createRitualScene(mount, kind, data, { onAction: sceneAction, onProgress: numbers, onComplete: finish });
+    const recover = () => { if (active !== task) return; scene = classic(); if (task.running && !scene?.run({ index: task.index })) finish(); };
+    scene = LIVE_KINDS.includes(kind) ? createLiveScene(mount, kind, data, { onBegin: begin, onComplete: finish, onFail: recover }) : classic();
+    if (!scene) { mount.innerHTML = V.fallbackImage(kind); $('#sceneCaption').textContent = ''; }
+  }).catch(() => {
+    if (active === task && mount.isConnected) { mount.innerHTML = V.fallbackImage(kind); $('#sceneCaption').textContent = ''; }
+  });
 }
 function paintSpread(n) {
   spread?.it?.dispose(); const id = `${n}-${topic}`, saved = S.entries(S.today(), 'spreads').find(x => x.id === id), cards = saved?.cards || drawCards(n, topic), mine = spread = { n, topic, cards, id, done: saved, it: null };
