@@ -1274,3 +1274,8 @@ dialog.modal.sheet{left:0;right:0;top:auto;bottom:0;margin:0 auto;width:min(100v
 .love-intro-card .love-axis-chip,.love-intro-axes>div,.love-intro-axes>span{background:#f5f5f0!important;border:1px solid #d9d9d2!important;border-radius:12px!important;box-shadow:none!important}
 .love-eyebrow,.love-home-card .love-home-kicker{color:#141953!important;font-weight:900!important}
 .love-intro-heart,.love-intro-spark,.love-home-heart{display:none!important}
+
+/* PR #20: Replace all remaining Hanja orbs (木火土金水) with watercolor element spirits */
+.el-orb-img{display:inline-block;width:34px;height:34px;border-radius:10px;object-fit:contain;background:#f7f6f1;border:1px solid #e2dfd5;padding:2px;vertical-align:middle}
+.el-orb-img.big{width:54px;height:54px;border-radius:15px}
+.el-orb-img.tiny{width:22px;height:22px;border-radius:6px;padding:1px}

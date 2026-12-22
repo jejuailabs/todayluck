@@ -12,7 +12,7 @@ const arrow = '<span aria-hidden="true">→</span>', calm = () => matchMedia('(p
 const color = e => ELEMENT_COLOR[ELEMENTS[e]], elName = e => L.elements[ELEMENTS[e]];
 export const natal = () => { const p = state.profile; return p.birth ? pillars(p.birth, p.time, p.zone) : null; };
 export const todayEl = () => isDone('draw') ? reading().top : -1;
-export const orb = (e, cls = '') => `<i class="el-orb ${cls}" style="--c:${color(e)}"><b>${'木火土金水'[e]}</b></i>`;
+export const orb = (e, cls = '') => `<img class="el-orb-img ${cls}" src="daily-play/assets/element/${ELEMENTS[e]}.webp" alt="${L.elements?.[ELEMENTS[e]] || ELEMENTS[e]}" loading="lazy">`;
 const hours = h => lang === 'en' ? `${h}:00–${h + 2}:00` : `${h}~${h + 2}`;
 
 // ---------------------------------------------------------------- the five pieces
@@ -62,7 +62,7 @@ function jobStep() {
   const id = state.profile.job, [e, pic] = JOBS[id], p = natal(), me = p && stemElement(p.day[0]);
   return `<div class="job-open" style="--c:${color(e)}"><i aria-hidden="true">${pic}</i><b>${L.flow.jobs[id][0]}</b></div>${got()}<div class="flow-reveal"><div>${p ? `${pairLine(me, e, relation(me, e))}<p><b>${L.flow.fit[relation(me, e)]}</b></p><p class="muted">${t('jobTry')}: ${L.flow.jobs[id][1][workOf(me, today())]}</p>` : `<p>${t('sajuNeed')}</p>`}</div></div>${nextRow()}`;
 }
-const gate = signIn => `<h2>${t('flGate')}</h2><p class="muted">${t('flGateNote')}</p><div class="ghost-cards" aria-hidden="true">${['✦', '🐲', '木', '💼', '◎'].map((x, i) => `<i style="--i:${i};--c:${color(i)}">${x}</i>`).join('')}</div><div class="flow-sign">${signIn}${fbtn(t('flGuest'), 'guest', 'text-link')}</div>`;
+const gate = signIn => `<h2>${t('flGate')}</h2><p class="muted">${t('flGateNote')}</p><div class="ghost-cards" aria-hidden="true">${['✦', '🐲', '🌿', '💼', '◎'].map((x, i) => `<i style="--i:${i};--c:${color(i)}">${x}</i>`).join('')}</div><div class="flow-sign">${signIn}${fbtn(t('flGuest'), 'guest', 'text-link')}</div>`;
 const finished = () => { const n = 5 - missing(); return `<h2>${n === 5 ? t('flDone') : t('flDoneSome', { n })}</h2><p class="muted">${t('flDoneLead')}</p>${myCards(true)}<div class="button-row flow-next"><a class="primary-button" href="#${isDone('draw') ? 'home' : 'draw'}">${isDone('draw') ? t('guTitle') : t('flDraw')} ${arrow}</a>${fbtn(t('flAgain'), 'again', 'text-link')}</div>`; };
 
 function burst(root, e) {
