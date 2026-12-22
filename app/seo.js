@@ -34,7 +34,8 @@ function varsFor(route) {
   return {};
 }
 const fillStr = (s, vars) => typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m) : s;
-const fillPage = (p, vars) => ({ ...p, title: fillStr(p.title, vars), desc: fillStr(p.desc, vars), keywords: p.keywords.map(k => fillStr(k, vars)), heading: fillStr(p.heading, vars), lead: fillStr(p.lead, vars), faqs: p.faqs.map(([q, a]) => [fillStr(q, vars), fillStr(a, vars)]) });
+const fillGuide = (g, vars) => (g || []).map(it => Array.isArray(it) ? [fillStr(it[0], vars), fillStr(it[1], vars)] : fillStr(it, vars));
+const fillPage = (p, vars) => ({ ...p, title: fillStr(p.title, vars), desc: fillStr(p.desc, vars), keywords: p.keywords.map(k => fillStr(k, vars)), heading: fillStr(p.heading, vars), lead: fillStr(p.lead, vars), guide: fillGuide(p.guide, vars), faqs: p.faqs.map(([q, a]) => [fillStr(q, vars), fillStr(a, vars)]) });
 
 /** Resolved guide data for a route, or null when the locale has no SEO module. */
 export function dataFor(route) {
@@ -68,7 +69,7 @@ export function routeLd(data, url, route) {
   const tag = LANG_TAG[lang] || 'ko-KR', ui = L.seo.ui;
   const graph = [
     { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: data.title, description: data.desc, inLanguage: tag,
-      isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#app` },
+      isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#app` }, keywords: data.keywords.join(', '),
       primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/daily-play/assets/og/today.jpg` } },
     { '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': `${url}#webpage` }, mainEntity: questions(data.faqs) },
   ];
@@ -79,18 +80,22 @@ export function routeLd(data, url, route) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-/** The collapsible page guide rendered at the bottom of every view. */
+/** The collapsible page guide rendered at the bottom of every view: summary → mini guide → practical Q&A → keyword tags. */
 export function guideHtml(data) {
-  const ui = L.seo.ui;
+  const ui = L.seo.ui, guide = data.guide || [];
   return `<details class="seo-guide">
     <summary><b>${esc(ui.guideLabel)}</b><em>${esc(ui.open)}</em></summary>
     <div class="seo-body">
       <h2>${esc(data.heading)}</h2>
       <p class="seo-lead">${esc(data.lead)}</p>
-      <h3 class="seo-h3">${esc(ui.keywordsTitle)}</h3>
-      <ul class="seo-tags" aria-label="${esc(ui.keywordsTitle)}">${data.keywords.map(k => `<li>#${esc(k.replace(/\s+/g, ''))}</li>`).join('')}</ul>
-      <h3 class="seo-h3">${esc(ui.faqTitle)}</h3>
+      ${guide.length ? `<section class="seo-mini" aria-label="${esc(ui.guideTitle)}">
+        <h3 class="seo-h3">${esc(ui.guideTitle)}</h3>
+        <ul class="seo-points">${guide.map(it => Array.isArray(it) ? `<li><b>${esc(it[0])}</b><span>${esc(it[1])}</span></li>` : `<li><span>${esc(it)}</span></li>`).join('')}</ul>
+      </section>` : ''}
+      <h3 class="seo-h3">${esc(ui.faqTitle)} <small>${data.faqs.length}</small></h3>
       <div class="seo-faq">${data.faqs.map(([q, a]) => `<details class="seo-q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
+      <h3 class="seo-h3 seo-tags-title">${esc(ui.keywordsTitle)}</h3>
+      <ul class="seo-tags" aria-label="${esc(ui.keywordsTitle)}">${data.keywords.map(k => `<li>#${esc(k.replace(/\s+/g, ''))}</li>`).join('')}</ul>
     </div>
   </details>`;
 }
