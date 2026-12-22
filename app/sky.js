@@ -25,7 +25,7 @@ const shown = () => mySky().on && cloud.user && !cloud.user.isAnonymous;
 const everyone = () => { const me = myLuck(); return [...others(), ...(me && shown() && PLACES[me.p] ? [me] : [])]; };
 const byScore = (a, b) => b.s - a.s || (a.id < b.id ? -1 : 1), byWay = (a, b) => (a.way?.km ?? 0) - (b.way?.km ?? 0) || byScore(a, b);
 
-const dot = e => `<i class="el-orb tiny" style="--c:${ELEMENT_COLOR[ELEMENTS[e]]}"><b>${'木火土金水'[e]}</b></i>`, elName = e => L.elements[ELEMENTS[e]];
+const dot = e => `<img class="el-orb-img tiny" src="daily-play/assets/element/${ELEMENTS[e]}.webp" alt="${L.elements[ELEMENTS[e]]}" loading="lazy">`, elName = e => L.elements[ELEMENTS[e]];
 const bond = (a, b) => (b - a + 5) % 5; // 0 same, 1 I lift, 2 I refine, 3 refines me, 4 lifts me
 /** People close enough to meet: the same province, or within 50 km. */
 const close = x => x.mine || (x.way && (x.way.km <= 50 || PLACES[x.p].group === myPlace()?.group));
