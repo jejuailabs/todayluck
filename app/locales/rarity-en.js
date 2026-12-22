@@ -1,4 +1,5 @@
 // The 64-type detail traits (questions, nicknames, one-liners) and the rarity ranking copy.
+import detail from './rarity-detail-en.js';
 export default {
   ui: {
     rarityTitle: '64-Type Rarity Ranking',
@@ -29,7 +30,7 @@ export default {
     share64: 'Share with a friend ↗',
     shareText64: 'My 64 type is {code} · {nick} — #{n} of 64 types ({tier})',
     fourTitle: 'The four {mbti} detail types',
-    fourLead: 'Compare the four combinations of your base vibe and their ranks. Tap one to try it.',
+    fourLead: 'Compare the four combinations of your base vibe and their ranks. Tap one to see it in detail.',
     mineTag: 'Me',
     rankTitle: 'All 64 types, ranked',
     filterAll: 'All 64',
@@ -64,4 +65,5 @@ export default {
     ['When you need an answer fast?', ['I settle it with what I know', 'I check first, even if it’s a little late']],
     ['Your deep stories?', ['Easy people hear most of them', 'Even close friends don’t hear some parts']],
   ],
+  detail,
 };

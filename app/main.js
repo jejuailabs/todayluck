@@ -64,12 +64,12 @@ function paint() {
   else if (a === 'quest') { quest?.dispose(); quest = Q.play(app, { calm: calm(), back: () => go('today'), cheer: (x, e) => { const r = x.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, { n: 26, glyph: ['🌿', '✨', '🍞', '💎', '💧'][e], up: true }); } }); }
   else if (a === 'table' && !b) { app.innerHTML = B.startPage(); B.sweep().catch(() => {}); }
   else if (a === 'table') { table?.dispose(); table = B.sit(app, b, { link: M.tableLink, say: toast, calm: calm(), gone: () => { dialog.close(); go('table'); }, confirm: () => open(V.confirmBox(t('tbCloseAsk'), t('tbClose'), 'table-close')), made: x => showMade(x, `TODAYLUCK_table_${S.today()}.png`, t('tbEndTitle')) }); }
-  else if (a === 'sky') paintSky(); else if (a === 'rarity') { rarity?.dispose(); rarity = R.play(app, { toast, share: (text, url) => share(text, url) }); } else if (a === 'shop') { shop?.dispose(); shop = SH.play(app, { toast, share: (text, url) => share(text, url), open, close: () => dialog.close() }); } else if (a === 'start') { flow?.dispose(); flow = W.startFlow(app, { signIn: V.loginButton, onStep: x => x && toast(t(x)) }); }
+  else if (a === 'sky') paintSky(); else if (a === 'rarity') { rarity?.dispose(); rarity = R.play(app, { toast, share: (text, url) => share(text, url), onType: code => { if (route === 'rarity') SEO.apply('rarity', code || undefined); } }); } else if (a === 'shop') { shop?.dispose(); shop = SH.play(app, { toast, share: (text, url) => share(text, url), open, close: () => dialog.close() }); } else if (a === 'start') { flow?.dispose(); flow = W.startFlow(app, { signIn: V.loginButton, onStep: x => x && toast(t(x)) }); }
   else if (a === 'meet') { if (W.todayEl() < 0) sessionStorage.setItem('todayluck-meet', b); else sessionStorage.removeItem('todayluck-meet'); app.innerHTML = W.meetPage(b); }
   else if (a === 'type') app.innerHTML = V.typePage(b); else if (a === 'test') app.innerHTML = V.testPage(b, test); else if (a === 'report') { rep.photo = photos[b] || null; app.innerHTML = V.report(b, rep); }
   else if (a === 'quiz') app.innerHTML = !b ? V.checkPage() : b === 'result' ? V.checkResult() : quiz.done ? V.dailyDone() : V.quizPage(quiz); else if (a === 'i') app.innerHTML = quiz?.invite ? V.quizPage(quiz, inv) : V.invitePage(inv); else app.innerHTML = V.home();
   if (/^report\/(saju|year|palm|face)$/.test(route)) RT.noteVisit(route.split('/')[1]);
-  SEO.apply(route);
+  SEO.apply(route, route === 'rarity' ? R.currentType() : undefined);
 }
 function render() {
   scene?.dispose(); scene = null; active = null; map?.dispose(); map = null; flow?.dispose(); flow = null; desk?.dispose(); desk = null; table?.dispose(); table = null; quest?.dispose(); quest = null; spread?.it?.dispose(); spread = null; rarity?.dispose(); rarity = null; shop?.dispose(); shop = null; busy = false; if (dialog.open) dialog.close(); { const was = route; route = parse(); if (route === 'rarity') R.enter(); if (V.RITUALS.includes(route) || route === 'quiz/daily') fromSky = was === 'sky' || (fromSky && was === route); else fromSky = false; if (route === 'start' && was !== 'start') W.resetFlow(again); again = false; } const [a, b] = route.split('/'), nav = ['me', 'quiz', 'type', 'test', 'report', 'rarity'].includes(a) ? 'me' : a === 'i' ? 'friends' : ['friends', 'records', 'mypage'].includes(a) ? a : 'home';
@@ -79,7 +79,7 @@ function render() {
   if (['friends', 'mypage'].includes(a) && C.member()) C.loadFriends().then(celebrate).catch(() => toast(t('cloudOff')));
   header(); paint(); scrollTo({ top: 0, behavior: 'instant' }); if (['home', 'sky'].includes(a)) loadSky();
   const name = V.RITUALS.includes(route) ? t(route + 'Short') : { me: t('meTitle'), rarity: t('rarityTitle'), mypage: t('myPage'), spread: a === 'spread' && t(`spread${b}Title`), friends: t('friendsTitle'), records: t('recordsTitle'), sky: t('skyTitle'), start: t('flTitle'), charm: t('cmTitle'), shop: t('shTitle'), table: t('tbTitle'), quest: t('caQuest'), gift: t('cmGot'), meet: t('mtTitle'), quiz: t('quizTitle'), type: typeFull(b), report: V.REPORTS[b] && t(V.REPORTS[b]), test: L.tests[b]?.title }[a] || t('brandLine');
-  if (!SEO.apply(route)) document.title = `TODAYLUCK — ${name}`;
+  if (!SEO.apply(route, route === 'rarity' ? R.currentType() : undefined)) document.title = `TODAYLUCK — ${name}`;
 }
 function header() { const n = $('#authBox'), html = V.authBox(); if (header.last !== html) n.innerHTML = header.last = html; if (route === 'mypage') n.querySelector('a')?.setAttribute('aria-current', 'page'); else n.querySelector('a')?.removeAttribute('aria-current'); }
 /** Change the language in place. A check being answered keeps its answers. */

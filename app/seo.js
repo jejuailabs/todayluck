@@ -2,6 +2,7 @@
 // Content lives in locales/seo-{ko,en,ja,zh}.js so every feature has a natural heading, keywords and FAQs in 4 languages.
 import { L, lang } from './i18n.js';
 import { letters } from './engine.js';
+import { detailOf, typeUrlFor, fillText } from './detail64.js';
 
 export const SITE = 'https://todayluck.vercel.app';
 const LANG_TAG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-Hans' };
@@ -95,8 +96,65 @@ export function guideHtml(data) {
   </details>`;
 }
 
-/** Update title, meta tags, JSON-LD and the guide container for the current route. Returns true when SEO data exists. */
-export function apply(route) {
+/** Alternate-language links under <head> while a page is shown. `code` switches them to one 64-type page. */
+function setAlternates(code) {
+  if (typeof document === 'undefined') return;
+  const map = code ? { ko: [code, 'ko'], en: [code, 'en'], ja: [code, 'ja'], 'zh-Hans': [code, 'zh'], 'x-default': [code, 'ko'] }
+    : { ko: ['', 'ko'], en: ['', 'en'], ja: ['', 'ja'], 'zh-Hans': ['', 'zh'], 'x-default': ['', ''] };
+  for (const [hl, [c, l]] of Object.entries(map)) {
+    const el = document.head.querySelector(`link[rel="alternate"][hreflang="${hl}"]`);
+    if (el) el.setAttribute('href', c ? typeUrlFor(c, l, SITE) : (l ? `${SITE}/?l=${l}` : `${SITE}/`));
+  }
+}
+
+/** Per-type page data (title, description, keywords, FAQs, canonical URL) for one 64-type code. */
+export function typeDataFor(code) {
+  const rarity = L?.rarity, info = detailOf(code, rarity); if (!info) return null;
+  const ui = rarity.detail.ui, vars = { code: info.code, nick: info.nick, mbti: info.mbti, name: L.types?.[info.id]?.[0] || info.id, rank: info.rank, tier: info.tierName };
+  return { code: info.code, info, title: fillText(ui.metaTitle, vars), desc: fillText(ui.metaDesc, vars), keywords: ui.metaKeywords.map(k => fillText(k, vars)), faqs: info.faqs, url: typeUrlFor(code, lang, SITE) };
+}
+
+function typeLd(data) {
+  const tag = LANG_TAG[lang] || 'ko-KR', info = data.info, url = data.url;
+  return { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: data.title, description: data.desc, inLanguage: tag,
+      isPartOf: { '@id': `${SITE}/#website` }, about: { '@id': `${SITE}/#app` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/daily-play/assets/vibe/${info.id}.webp` } },
+    { '@type': 'FAQPage', '@id': `${url}#faq`, isPartOf: { '@id': `${url}#webpage` }, mainEntity: questions(data.faqs) },
+    { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
+      { '@type': 'ListItem', position: 1, name: L.seo.ui.siteName, item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: L.rarity.ui.rarityTitle, item: pageUrl('rarity') },
+      { '@type': 'ListItem', position: 3, name: `${info.code} ${info.nick}`, item: url },
+    ] },
+  ] };
+}
+
+/** Title, meta, og/twitter, canonical, alternates and WebPage/FAQPage JSON-LD for one 64-type detail view. */
+export function applyType(code) {
+  const data = typeDataFor(code); if (!data || typeof document === 'undefined') return false;
+  const tag = LANG_TAG[lang] || 'ko-KR';
+  document.title = data.title;
+  setMeta('name', 'description', data.desc);
+  setMeta('name', 'keywords', data.keywords.join(', '));
+  setMeta('property', 'og:title', data.title);
+  setMeta('property', 'og:description', data.desc);
+  setMeta('property', 'og:url', data.url);
+  setMeta('property', 'og:locale', tag.replace('-', '_'));
+  setMeta('name', 'twitter:title', data.title);
+  setMeta('name', 'twitter:description', data.desc);
+  setLink('link[rel="canonical"]', { href: data.url });
+  setAlternates(code);
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  let ld = document.getElementById('route-ldjson');
+  if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'route-ldjson'; document.head.append(ld); }
+  ld.textContent = JSON.stringify(typeLd(data));
+  return true;
+}
+
+/** Update title, meta tags, JSON-LD and the guide container for the current route. Returns true when SEO data exists.
+ *  Pass a 64-type code with route 'rarity' to describe one type instead of the whole ranking. */
+export function apply(route, typeCode) {
+  if (route === 'rarity' && typeCode) return applyType(typeCode);
   const data = dataFor(route); if (!data || typeof document === 'undefined') return false;
   const url = pageUrl(route), tag = LANG_TAG[lang] || 'ko-KR';
   document.title = data.title;
@@ -109,6 +167,7 @@ export function apply(route) {
   setMeta('name', 'twitter:title', data.title);
   setMeta('name', 'twitter:description', data.desc);
   setLink('link[rel="canonical"]', { href: url });
+  setAlternates('');
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
   let ld = document.getElementById('route-ldjson');
   if (!ld) { ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'route-ldjson'; document.head.append(ld); }
