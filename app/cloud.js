@@ -53,7 +53,12 @@ export async function live(join) {
   await (join ? guest() : init()); LF ||= await import(`${SDK}firebase-firestore.js`); if (!ldb) { ldb = LF.getFirestore(auth.app); if (emulator) LF.connectFirestoreEmulator(ldb, '127.0.0.1', emulator.firestore); }
   return { F: LF, db: ldb, uid: auth.currentUser?.uid || '' };
 }
-export async function signOut() { clearTimeout(timer); await push(); await A.signOut(auth); cloud.user = cloud.pass = null; cloud.gifts = []; cloud.gave = {}; cloud.friends = cloud.answers = null; cloud.pokes = []; wipe(); set('guest'); }
+export async function signOut() {
+  clearTimeout(timer);
+  try { await push(); } catch (e) { console.warn('signout push', e.code || e.message); } // a failed sync must never keep someone signed in
+  try { if (A && auth) await A.signOut(auth); } catch (e) { console.warn('signout', e.code || e.message); }
+  cloud.user = cloud.pass = null; cloud.gifts = []; cloud.gave = {}; cloud.friends = cloud.answers = null; cloud.pokes = []; cloud.sky = ''; pulledFor = ''; wipe(); set('guest');
+}
 export const idToken = () => auth.currentUser.getIdToken();
 
 // ---------------------------------------------------------------- sync

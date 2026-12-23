@@ -42,7 +42,7 @@ export const dayOf = date => state.days[date];
 export function mark(kind, data) {
   const d = data.date, day = state.days[d] ||= { done: {} };
   day.done ||= {}; day.done[kind] = 1; day.energy ??= data.energy;
-  if (kind === 'tarot' || kind === 'draw') day.tarot ??= data.tarot; if (kind === 'cookie' || kind === 'numbers') day[kind] ??= data[kind]; if (kind === 'draw' || kind === 'frequency') { day.mode ??= data.mode; day.axes ??= data.axes; day.type ??= data.type; if (data.sub && !day.sub) day.sub = data.sub; }
+  if (kind === 'tarot' || kind === 'draw') day.tarot ??= data.tarot; if (kind === 'cookie') day.cookie ??= data.cookie; if (kind === 'numbers' && data.numbers) day.numbers = data.numbers; if (kind === 'draw' || kind === 'frequency') { day.mode ??= data.mode; day.axes ??= data.axes; day.type ??= data.type; if (data.sub && !day.sub) day.sub = data.sub; }
   day.u = Date.now(); touch(d); return badges();
 }
 /** Save the latest AI palm or face reading beside the hand-picked guide answers; the photo itself is never kept. */
