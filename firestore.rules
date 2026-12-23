@@ -32,12 +32,12 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, delete: if signedIn() && me() == uid;
       allow create, update: if member() && me() == uid
-        && request.resource.data.keys().hasOnly(['profile', 'tests', 'palm', 'face', 'badges', 'dreams', 'given', 'invite', 'at'])
+        && request.resource.data.keys().hasOnly(['profile', 'tests', 'palm', 'face', 'love', 'badges', 'dreams', 'given', 'invite', 'at'])
         && request.resource.data.profile is map && request.resource.data.dreams is list && request.resource.data.dreams.size() <= 60;
       match /days/{date} {
         allow read, delete: if signedIn() && me() == uid;
         allow create, update: if member() && me() == uid && day(date)
-          && request.resource.data.keys().hasOnly(['done', 'type', 'mode', 'energy', 'tarot', 'axes', 'mood', 'note', 'q', 'u', 'cookie', 'numbers', 'spreads', 'dreams', 'saju', 'self', 'charms', 'tables', 'care', 'quest'])
+          && request.resource.data.keys().hasOnly(['done', 'type', 'sub', 'mode', 'energy', 'tarot', 'axes', 'mood', 'note', 'q', 'u', 'cookie', 'numbers', 'spreads', 'dreams', 'saju', 'self', 'charms', 'tables', 'care', 'quest'])
           && (!('note' in request.resource.data) || text(request.resource.data.note, 200))
           && (!('self' in request.resource.data) || (request.resource.data.self.keys().hasOnly(['type', 'axes']) && type(request.resource.data.self.type) && axes(request.resource.data.self.axes)))
           && (!('saju' in request.resource.data) || text(request.resource.data.saju, 4000))

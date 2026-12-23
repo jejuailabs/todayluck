@@ -1,6 +1,19 @@
 // 로또 과학적 접근·통계 조합 옵션 패널 (독립 시행 안내 포함)
 const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
+/** Six distinct numbers from 1–45 from the browser's secure random source; never the same set as the one before. */
+export function newLottoNumbers(previous = []) {
+  const same = nums => nums.length === previous.length && nums.every((n, i) => n === previous[i]);
+  const range = 0x100000000, limit = range - (range % 45); // rejection sampling: no modulo bias
+  const pick = () => { const b = new Uint32Array(1); let x; do { crypto.getRandomValues(b); x = b[0]; } while (x >= limit); return 1 + (x % 45); };
+  for (;;) {
+    const set = new Set();
+    while (set.size < 6) set.add(pick());
+    const nums = [...set].sort((a, b) => a - b);
+    if (!same(nums)) return nums;
+  }
+}
+
 export function pickLotto(mode = 'random') {
   for (let attempt = 0; attempt < 250; attempt++) {
     const set = new Set();

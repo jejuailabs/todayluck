@@ -16,7 +16,7 @@ import * as RT from './routine.js';
 import * as SH from './shop.js';
 import * as LV from './love.js';
 import * as RP from './report.js';
-import { bindLottoLab } from './lotto-lab.js';
+import { bindLottoLab, newLottoNumbers } from './lotto-lab.js';
 import { startSpread, drawCards } from './spread.js';
 import { preparePhoto } from './photo.js';
 import { allowed } from './plans.js';
@@ -120,8 +120,8 @@ function startDrawStages(task) {
   const stage = i => () => { if (active !== task || !task.running || task.done) return; const line = t(`drawStage${i}`); const s = $('#ritualStatus'), c = $('#sceneCaption'); if (s) s.textContent = line; if (c) c.textContent = line; };
   stage(1)(); drawStages = [1400, 2800].map((ms, i) => setTimeout(stage(i + 2), ms));
 }
-function startScene(kind) {
-  const d = S.reading(), data = V.sceneData(d), mount = $('#sceneMount'), task = active = { kind, d, data, selected: new Set(), index: 2, running: false, done: false };
+function startScene(kind, fixed) {
+  const d = fixed || S.reading(), data = V.sceneData(d), mount = $('#sceneMount'), task = active = { kind, d, data, selected: new Set(), index: 2, running: false, done: false };
   loadSceneMods().then(({ createRitualScene, createLiveScene, LIVE_KINDS }) => {
     if (active !== task || !mount.isConnected) return;
     const classic = () => createRitualScene(mount, kind, data, { onAction: sceneAction, onProgress: numbers, onComplete: finish });
@@ -161,7 +161,11 @@ function finish() {
   box.innerHTML = V.result(active.kind, active.d); box.hidden = false; const b = $('#ritualPrimary'); b.disabled = false; b.innerHTML = `${t('resultBtn')} <span aria-hidden="true">↓</span>`; $('#ritualStatus').innerHTML = `<strong>${t('resultReady')}</strong>`; $('#sceneCaption').hidden = true; if (active.kind === 'numbers') numbers(6); if (fromSky) box.insertAdjacentHTML('afterbegin', backSky()); const meet = active.kind === 'draw' && sessionStorage.getItem('todayluck-meet'); if (meet) box.insertAdjacentHTML('afterbegin', `<p><a class="primary-button" href="#meet/${V.esc(meet)}">${t('mtResult')} ${V.arrow}</a></p>`); celebrate(won);
 }
 function replay() {
-  if (!active || busy) return; clearDrawStages(); active.done = active.running = false; active.selected.clear(); scene?.reset(); $('#ritualResult').hidden = true; const c = $('#sceneCaption'), b = $('#ritualPrimary'), k = active.kind; c.hidden = false; c.textContent = t(k + 'Cap'); b.disabled = k === 'frequency'; b.innerHTML = `${t(k + 'Btn')} ${V.arrow}`;
+  if (!active || busy) return; clearDrawStages(); active.done = active.running = false; active.selected.clear(); const k = active.kind;
+  if (k === 'numbers') { // every re-draw is a fresh combination: new random numbers and new balls in the machine
+    const nums = newLottoNumbers(active.d.numbers); active.d = { ...active.d, numbers: nums }; active.data = V.sceneData(active.d); scene?.dispose(); scene = null; startScene(k, active.d);
+  } else scene?.reset();
+  $('#ritualResult').hidden = true; const c = $('#sceneCaption'), b = $('#ritualPrimary'); c.hidden = false; c.textContent = t(k + 'Cap'); b.disabled = k === 'frequency'; b.innerHTML = `${t(k + 'Btn')} ${V.arrow}`;
   $('#ritualStatus').textContent = k === 'frequency' ? t('signalN', { n: 0 }) : t('directTouch'); document.querySelectorAll('[data-band]').forEach(x => x.setAttribute('aria-pressed', 'false')); b.classList.remove('ready'); if (k === 'numbers') numbers(0); scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -297,7 +301,7 @@ const actions = {
   'map-in': () => map?.in(), 'map-out': () => map?.out(), 'map-near': () => map?.near(), 'map-all': () => map?.all(),
   'ask-question': () => { const q = V.question(S.reading()); share(t('qShare', { q: q.q, a: q.a[0], b: q.a[1] }), M.typeLink('', 'home')); },
   'quiz-back': () => { if (quiz?.i) { quiz.i--; paint(); } }, befriend,
-  logout: async () => { try { await C.signOut(); } catch { return toast(t('offline')); } go('home'); },
+  logout: async () => { try { await C.signOut(); } catch (e) { console.warn('logout', e.code || e.message); } go('home'); },
   answer: b => { const x = C.cloud.answers?.find(a => a.id === b.dataset.id); if (x) open(V.answerBox(x)); },
   'invite-new': () => open(V.confirmBox(t('inviteNewAsk'), t('inviteNew'), 'invite-renew')), 'invite-renew': () => { dialog.close(); invite(true); },
   delete: () => open(V.confirmBox(t('deleteAsk'), t('deleteYes'), 'delete-yes', true)), 'delete-yes': removeAll, export: exportAll, reminder: () => { M.download(M.reminderFile(), 'todayluck-daily.ics'); toast(t('reminderNote')); },
