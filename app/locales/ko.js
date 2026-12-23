@@ -8,6 +8,8 @@ import charm from './charm-ko.js';
 import table from './table-ko.js';
 import care from './care-ko.js';
 import recap from './recap-ko.js';
+import drawx from './drawx-ko.js';
+import more from './more-ko.js';
 import seo from './seo-ko.js';
 import rarity from './rarity-ko.js';
 import yearDetail from './yeardetail-ko.js';
@@ -19,7 +21,7 @@ export default {
   react,
   sky,
   flow,
-  peer, charm, table, care, recap, rarity, seo, yearDetail, report, love,
+  peer, charm, table, care, recap, drawx, more, rarity, seo, yearDetail, report, love,
   ui: {
     brandLine: '오늘의 나를 뽑아봐.', metaDesc: '매일 달라지는 나의 결을 뽑고, 쿠키를 깨고, 타로를 뒤집고, 친구와 나눠요.',
     navHome: '오늘', navMe: '나의 결', navFriends: '친구', navRecords: '기록', menu: '전체 메뉴', close: '닫기', home: '홈',

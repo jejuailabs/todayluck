@@ -19,9 +19,12 @@ export async function setLang(next, remember = true) {
   return code;
 }
 /** Interface text with {placeholders}. Values are inserted as given; escape them first when they go into HTML. */
-export function t(key, vars) { let s = L.ui[key] ?? L.check.ui[key] ?? L.react.ui[key] ?? L.sky.ui[key] ?? L.flow.ui[key] ?? L.peer.ui[key] ?? L.charm.ui[key] ?? L.table.ui[key] ?? L.care.ui[key] ?? L.recap.ui[key] ?? L.rarity?.ui[key] ?? L.yearDetail?.ui[key] ?? L.report?.ui[key] ?? L.love?.ui[key]; if (s === undefined) return key; if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m); return s; }
+export function t(key, vars) { let s = L.ui[key] ?? L.check.ui[key] ?? L.react.ui[key] ?? L.sky.ui[key] ?? L.flow.ui[key] ?? L.peer.ui[key] ?? L.charm.ui[key] ?? L.table.ui[key] ?? L.care.ui[key] ?? L.recap.ui[key] ?? L.more.ui[key] ?? L.rarity?.ui[key] ?? L.yearDetail?.ui[key] ?? L.report?.ui[key] ?? L.love?.ui[key]; if (s === undefined) return key; if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m); return s; }
 const locale = () => ({ ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' }[lang]);
 export function fmtDate(date, options = { month: 'long', day: 'numeric', weekday: 'short' }) { return new Intl.DateTimeFormat(locale(), { ...options, timeZone: 'UTC' }).format(new Date(date + 'T12:00:00Z')); }
+const EL_HANJA = ['木', '火', '土', '金', '水'], EL_KEYS = ['wood', 'fire', 'earth', 'metal', 'water'];
+/** Element name with its character: "나무(木)", "Wood (木)"; Japanese and Chinese names are the character already. */
+export const elName = i => { const x = L.elements[EL_KEYS[i]]; return lang === 'ko' ? `${x}(${EL_HANJA[i]})` : lang === 'en' ? `${x} (${EL_HANJA[i]})` : x; };
 export const typeName = id => id && L.types[id] ? L.types[id][0] : '';
 export const typeFull = id => id && L.types[id] ? `${id} · ${L.types[id][0]} (${letters(id)})` : t('unset');
 /** "ENTP · Flash of Lightning" */

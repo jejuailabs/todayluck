@@ -25,21 +25,21 @@ function openPcShareModal(text, url) {
   const enc = encodeURIComponent, full = `${text}\n${url}`;
   const dlg = document.createElement('dialog');
   dlg.id = 'tlShareModal'; dlg.className = 'modal pc-share-modal';
-  dlg.innerHTML = `<div class="modal-head"><span class="wordmark">TODAYLUCK</span><button type="button" class="icon-button" data-sc="close" aria-label="닫기">×</button></div>`
-    + `<div class="pc-share-body"><h3>공유하기</h3><p class="pc-share-preview">${safe(text)}</p>`
-    + `<div class="pc-share-url"><input type="text" readonly value="${safe(url)}"><button type="button" class="primary-button" data-sc="copy">링크 복사</button></div>`
+  dlg.innerHTML = `<div class="modal-head"><span class="wordmark">TODAYLUCK</span><button type="button" class="icon-button" data-sc="close" aria-label="${safe(t('close'))}">×</button></div>`
+    + `<div class="pc-share-body"><h3>${t('psTitle')}</h3><p class="pc-share-preview">${safe(text)}</p>`
+    + `<div class="pc-share-url"><input type="text" readonly value="${safe(url)}"><button type="button" class="primary-button" data-sc="copy">${t('psCopy')}</button></div>`
     + `<div class="pc-share-btns">`
-    + `<a href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}" target="_blank" rel="noopener">X (트위터)</a>`
-    + `<a href="https://www.threads.net/intent/post?text=${enc(full)}" target="_blank" rel="noopener">스레드</a>`
-    + `<a href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}" target="_blank" rel="noopener">페이스북</a>`
-    + `</div><p class="pc-share-note" hidden>링크가 복사됐어요! 카카오톡 등에 붙여 넣어 보세요.</p></div>`;
+    + `<a href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}" target="_blank" rel="noopener">${t('psX')}</a>`
+    + `<a href="https://www.threads.net/intent/post?text=${enc(full)}" target="_blank" rel="noopener">${t('psThreads')}</a>`
+    + `<a href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}" target="_blank" rel="noopener">${t('psFacebook')}</a>`
+    + `</div><p class="pc-share-note" hidden>${t('psNote')}</p></div>`;
   document.body.append(dlg);
   dlg.addEventListener('click', e => {
     if (e.target === dlg || e.target.dataset.sc === 'close') { dlg.close(); dlg.remove(); return; }
     if (e.target.dataset.sc === 'copy') {
       navigator.clipboard?.writeText(full).catch(() => {});
       dlg.querySelector('.pc-share-note').hidden = false;
-      e.target.textContent = '복사 완료!';
+      e.target.textContent = t('psDone');
     }
   });
   dlg.showModal();

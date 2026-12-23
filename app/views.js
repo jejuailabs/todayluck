@@ -145,18 +145,18 @@ export function rollHero() {
   return heroPick;
 }
 export function setHero(k) { if (HERO_ORDER.includes(k)) heroPick = k; }
-const HERO_ACT = { draw: '뽑기', tarot: '뒤집기', cookie: '깨기' };
-const HERO_TAB = { draw: '뽑기', tarot: '타로', cookie: '쿠키' };
+const HERO_ACT = { draw: 'haDraw', tarot: 'haTarot', cookie: 'haCookie' };
+const HERO_TAB = { draw: 'htDraw', tarot: 'htTarot', cookie: 'htCookie' };
 function heroPlay() {
   const k = HERO_ORDER.includes(heroPick) ? heroPick : rollHero(), h = HERO[k], machine = k === 'draw';
-  const actLabel = HERO_ACT[k] || t(h.btn);
+  const actLabel = t(HERO_ACT[k] || h.btn);
   return `<div class="hero-play hero-clean" data-hero="${k}">
       <div class="hero-play-media${machine ? ' machine-wrap' : ''}">
         <button type="button" class="hero-play-img${machine ? ' machine-visual' : ''}" data-route="${h.route}" aria-label="${esc(t(h.title))}">${img(h.asset, t(h.title), 'fetchpriority="high" decoding="sync"')}</button>
         ${machine ? `<span class="machine-brand" aria-hidden="true">TODAYLUCK</span>` : ''}
         <button class="hero-float-btn${machine ? ' on-machine' : ''}" type="button" data-route="${h.route}">${esc(actLabel)} ${arrow}</button>
       </div>
-      <div class="hero-switch hero-switch-min" role="tablist" aria-label="${esc(t('heroSwitch'))}">${HERO_ORDER.map(x => `<button type="button" role="tab" aria-selected="${x === k}" class="${x === k ? 'on' : ''}" data-action="hero-pick" data-v="${x}">${esc(HERO_TAB[x])}${isDone(x) ? ' ✓' : ''}</button>`).join('')}</div>
+      <div class="hero-switch hero-switch-min" role="tablist" aria-label="${esc(t('heroSwitch'))}">${HERO_ORDER.map(x => `<button type="button" role="tab" aria-selected="${x === k}" class="${x === k ? 'on' : ''}" data-action="hero-pick" data-v="${x}">${esc(t(HERO_TAB[x]))}${isDone(x) ? ' ✓' : ''}</button>`).join('')}</div>
     </div>`;
 }
 export function home() {
@@ -402,12 +402,12 @@ export function checkResult() {
   const odd = s.facets.map((v, f) => [f, v]).filter(([f, v]) => Math.abs(v) >= .3 && (v > 0 ? 0 : 1) !== side(Math.floor(f / 6))).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 4);
   const facet = (f, v) => { const r = C.facets[f]; return `<div class="facet"><h4>${r[0]}</h4><div class="axis"><span class="${v > 0 ? 'on' : ''}">${r[1]}</span><div class="axis-line"><i style="left:${50 - v * 46}%;background:#243ed3"></i></div><span class="${v < 0 ? 'on' : ''}">${r[2]}</span></div>${v ? `<p>${r[v > 0 ? 8 : 9]}</p>` : ''}</div>`; };
   const totalQ = s.deep ? 120 : 48;
-  const confLabel = s.deep ? '정밀 분석 · 120문항 완료' : '심화 분석 · 48문항 완료';
-  const summaryBand = `<div class="cr-meta-band"><div><b>${code}</b><span>${confLabel} · ${state.tests.check.at.replaceAll('-', '.')}</span></div><div class="cr-meta-badges"><span>4대 성향 축</span><span>24개 세부 지표</span><span>${['변동형', '균형형', '일관형'][s.steady] || '균형형'}</span></div></div>`;
-  const deepCards = `<section class="report-section"><h2 class="cr-sec-title">핵심 4영역 성향 리포트</h2><div class="home-cards">${['deepLove', 'deepWork', 'deepStress', 'deepGrow'].map((k, i) => card(t(k), `<p class="cr-deep-copy">${deep[i]}</p>`)).join('')}</div></section>`;
+  const confLabel = t(s.deep ? 'crDone120' : 'crDone48');
+  const summaryBand = `<div class="cr-meta-band"><div><b>${code}</b><span>${confLabel} · ${state.tests.check.at.replaceAll('-', '.')}</span></div><div class="cr-meta-badges"><span>${t('crAxes')}</span><span>${t('crTraits')}</span><span>${t('crSteady')[s.steady] || t('crSteady')[1]}</span></div></div>`;
+  const deepCards = `<section class="report-section"><h2 class="cr-sec-title">${t('crFour')}</h2><div class="home-cards">${['deepLove', 'deepWork', 'deepStress', 'deepGrow'].map((k, i) => card(t(k), `<p class="cr-deep-copy">${deep[i]}</p>`)).join('')}</div></section>`;
   const oddCard = card(t('surprise'), odd.length ? `<p class="muted">${t('surpriseNote', { c: code })}</p><div class="facets">${odd.map(([f, v]) => facet(f, v)).join('')}</div>` : `<p>${t('noSurprise')}</p>`, 'wide odd-card');
-  const facetSection = `<section class="report-section"><h2 class="cr-sec-title">${t('facetTitle')} <small class="cr-sub-count">(24개 세부 지표 · ${totalQ}문항 기준)</small></h2>${[0, 1, 2, 3].map(ax => `<details class="card facet-group" ${ax ? '' : 'open'}><summary><b>${PAIR[ax]}</b> ${L.axes[ax][0]} · ${L.axes[ax][1]}</summary><div class="facets">${s.facets.slice(ax * 6, ax * 6 + 6).map((v, k) => facet(ax * 6 + k, v)).join('')}</div></details>`).join('')}</section>`;
-  const nextLinks = `<section class="card wide cr-next"><h3>이 결과와 이어서 보기</h3><div class="button-row"><a class="primary-button small-button" href="#love">나의 연애 온도 재기 →</a><a class="secondary-button small-button" href="#report/saju">사주·오행과 합쳐 보기</a><a class="secondary-button small-button" href="#report/full">AI 종합 분석 리포트</a></div></section>`;
+  const facetSection = `<section class="report-section"><h2 class="cr-sec-title">${t('facetTitle')} <small class="cr-sub-count">${t('crBase', { n: totalQ })}</small></h2>${[0, 1, 2, 3].map(ax => `<details class="card facet-group" ${ax ? '' : 'open'}><summary><b>${PAIR[ax]}</b> ${L.axes[ax][0]} · ${L.axes[ax][1]}</summary><div class="facets">${s.facets.slice(ax * 6, ax * 6 + 6).map((v, k) => facet(ax * 6 + k, v)).join('')}</div></details>`).join('')}</section>`;
+  const nextLinks = `<section class="card wide cr-next"><h3>${t('crNext')}</h3><div class="button-row"><a class="primary-button small-button" href="#love">${t('crLove')} →</a><a class="secondary-button small-button" href="#report/saju">${t('crSaju')}</a><a class="secondary-button small-button" href="#report/full">${t('crFull')}</a></div></section>`;
   return `<section class="subpage check-result"><p class="result-kicker">${t(s.deep ? 'c120' : 'c48')} · ${state.tests.check.at.replaceAll('-', '.')}</p>${summaryBand}${typeCard(id, `<div class="button-row">${btn(t('shareFriend'), 'share-type', 'primary-button small-button')}<a class="secondary-button small-button" href="#rarity">${t('rarityCta')}</a><a class="secondary-button small-button" href="#quiz">${t('redo')}</a></div>`, s.axes)}
     ${loveIndexCard()}
     ${card(t('strength'), power, 'wide')}
@@ -560,7 +560,7 @@ function fullReportBody() {
       const lv = state.love && state.love.type ? state.love : null;
       const lvTy = lv ? L.love?.types?.[lv.type] : null;
       const lvLine = lv && lvTy ? `${Number(lv.temp).toFixed(1)}°C · ${lvTy.name}` : '';
-      return row({ title: '나의 연애 온도 (20문항)', state: lv ? 'ok' : 'miss', color: '#e6547a', thumbs: ['charm/crush.webp'], line: lvLine, chips: lv ? frChip('love/result', t('frSee'), 'ok') : frChip('love', '검사하러 가기', 'miss'), need: lv ? '' : '연애 성향·찰떡/상극 궁합을 리포트에 함께 엮을 수 있어요.' });
+      return row({ title: t('frLoveTitle'), state: lv ? 'ok' : 'miss', color: '#e6547a', thumbs: ['charm/crush.webp'], line: lvLine, chips: lv ? frChip('love/result', t('frSee'), 'ok') : frChip('love', t('frLoveGo'), 'miss'), need: lv ? '' : t('frLoveNeed') });
     })(),
   ].join('');
   // --- chapter 1 free sample, built from the real data on this device
@@ -616,7 +616,7 @@ function fullReportBody() {
     const lvOk = !!(state.love && state.love.type);
     const doneCnt = [f.has.saju, f.has.year, f.has.type, f.has.photo, f.has.recent, lvOk].filter(Boolean).length;
     const pct = Math.round(doneCnt / 6 * 100);
-    return `<div class="fr-ready"><div class="fr-ready-head"><b>리포트 데이터 완성도</b><span><strong>${pct}%</strong> (${doneCnt} / 6)</span></div><div class="fr-ready-bar"><i style="width:${pct}%"></i></div><p class="fr-ready-note">${doneCnt === 6 ? '모든 데이터가 모였어요! 가장 깊은 종합 분석을 만들 수 있어요.' : '안 한 항목은 아래 버튼으로 채우면 리포트 정확도와 깊이가 훨씬 올라가요.'}</p></div>`;
+    return `<div class="fr-ready"><div class="fr-ready-head"><b>${t('frReady')}</b><span><strong>${pct}%</strong> (${doneCnt} / 6)</span></div><div class="fr-ready-bar"><i style="width:${pct}%"></i></div><p class="fr-ready-note">${t(doneCnt === 6 ? 'frReadyAll' : 'frReadyMore')}</p></div>`;
   })()}<ul class="fr-source-list">${sources}</ul></section>
     ${done ? frResultView(rs.data) : `<section class="fr-block fr-preview"><h2>${t('frPreviewLabel')}</h2><div class="fr-sample"><span class="fr-sample-mark" aria-hidden="true">“</span>${sample.map(x => `<p>${x}</p>`).join('')}</div></section>`}
     <section class="fr-block fr-toc-block"><h2>${t('frToc')}</h2><ol class="fr-toc">${toc}</ol>${done ? '' : `<p class="muted fr-locked-note">${t(SHOW_PRICES || ent ? 'frLockedNote' : 'frSoon')}</p>`}</section>

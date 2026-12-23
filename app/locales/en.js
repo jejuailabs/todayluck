@@ -8,6 +8,8 @@ import charm from './charm-en.js';
 import table from './table-en.js';
 import care from './care-en.js';
 import recap from './recap-en.js';
+import drawx from './drawx-en.js';
+import more from './more-en.js';
 import seo from './seo-en.js';
 import rarity from './rarity-en.js';
 import yearDetail from './yeardetail-en.js';
@@ -19,12 +21,12 @@ export default {
   react,
   sky,
   flow,
-  peer, charm, table, care, recap, rarity, seo, yearDetail, report, love,
+  peer, charm, table, care, recap, drawx, more, rarity, seo, yearDetail, report, love,
   ui: {
     brandLine: 'Pull today’s you.', metaDesc: 'Pull a ticket, crack a cookie, flip a card. Meet a slightly different you every day, and share it with friends.',
     navHome: 'Today', navMe: 'My Vibe', navFriends: 'Friends', navRecords: 'Journal', menu: 'Menu', close: 'Close', home: 'Home',
     heroA: 'Pull', heroB: 'today’s', heroC: 'you.', machineOpen: 'Open the ticket machine', drawBtn: 'Pull my vibe', drawnBtn: 'See it again',
-    byMe: 'I say', byFriends: 'They say', todayMe: 'Today', collection: 'Collect<br>five energies', collectionDesc: 'Play all five and fill today’s five energies.',
+    byMe: 'I say', byFriends: 'They say', todayMe: 'Today', collection: 'Collect <br>five energies', collectionDesc: 'Play all five and fill today’s five energies.',
     doneToday: 'Done today ✓', atlas: 'Go deeper', streakN: '{n}-day streak', streakZero: 'Starts today', orbs: 'Energy {n}/5', full: 'All five energies collected today!',
     vibe: 'Daily Vibe', usual: 'Usual', edit: 'Edit', unset: 'Not set', today: 'Today', save: 'Save', cancel: 'Cancel', next: 'Next', back: 'Back', more: 'More', start: 'Start', share: 'Share', done: 'Done', loading: 'Loading…', retry: 'Try again', confirm: 'Just checking',
     animal: 'Zodiac animal', sign: 'Star sign', tarot: 'Tarot', cookieTag: 'Today’s line', canvasLabel: 'Interactive 3D object. Press Enter to play.',

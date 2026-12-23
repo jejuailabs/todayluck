@@ -1,7 +1,7 @@
 import { charmFunnelForLove } from './charm-funnel.js';
 // 나의 연애 온도 — 20 questions on 4 axes → a temperature (°C), one of 8 love styles,
 // a 1080×1920 share card and the love scholar's match / clash notes. Routes: #love, #love/result, #love/type/<id>
-import { t, L, lang, typeName } from './i18n.js';
+import { t, L, lang, typeName, elName } from './i18n.js';
 import { letters, pillars, stemElement, ELEMENTS } from './engine.js';
 import { state, today, setLove } from './store.js';
 import { isValidSub, rarityInfo } from './types64.js';
@@ -46,32 +46,18 @@ const partners = (pairs, id) => pairs.filter(([a, b]) => a === id || b === id).m
 const pairOf = (pairs, a, b) => pairs.find(([x, y]) => (x === a && y === b) || (x === b && y === a));
 /** "NOVA · 깊은 새벽 (INFJ-A-C · 조용한 승부사)" — whatever MBTI / 64-type result is already saved. */
 /** Birth-day element (오행) from saved profile birthday, or null when unset. */
-const EL_HANJA = ['木', '火', '土', '金', '水'];
-const EL_TONE = {
-  wood: '성장하고 먼저 손을 뻗는',
-  fire: '뜨겁고 솔직하게 표현하는',
-  earth: '묵직하고 오래 지켜주는',
-  metal: '선명하고 기준이 분명한',
-  water: '깊고 유연하게 스며드는',
-};
 function elementInfo() {
   const p = state.profile; if (!p?.birth) return null;
   try {
     const idx = stemElement(pillars(p.birth, p.time || '', p.zone || 'Asia/Seoul').day[0]);
-    const key = ELEMENTS[idx];
-    return { idx, key, hanja: EL_HANJA[idx], label: L.elements?.[key] || key, tone: EL_TONE[key] || '' };
+    return { key: ELEMENTS[idx], name: elName(idx), tone: L.more.tone[idx] };
   } catch { return null; }
 }
 function fusionLine(r) {
   const p = state.profile, el = elementInfo(), ty = L.love.types[r.type];
   if (!el && !p.type) return '';
-  const bits = [];
-  if (p.type) bits.push(letters(p.type));
-  if (el) bits.push(`${el.label}(${el.hanja}) 기운`);
-  const head = bits.join(' · ');
-  if (el && p.type) return `평소엔 ${el.tone} ${head}인데, 연애에선 <b>${ty.name}(${tempText(r.temp)}°C)</b>으로 드러나는 스타일이에요.`;
-  if (el) return `${el.tone} ${el.label}(${el.hanja}) 기운이 연애에선 <b>${ty.name}(${tempText(r.temp)}°C)</b>으로 나타나요.`;
-  return `${head} 성향이 연애에선 <b>${ty.name}(${tempText(r.temp)}°C)</b>으로 드러나는 스타일이에요.`;
+  const head = [p.type && letters(p.type), el && t('loEl', { x: el.name })].filter(Boolean).join(' · ');
+  return t(el && p.type ? 'loFuse' : el ? 'loFuseEl' : 'loFuseType', { head, tone: el?.tone, ty: `${ty.name}(${tempText(r.temp)}°C)` });
 }
 export function mbtiText() {
   const p = state.profile; if (!p.type) return '';
@@ -175,11 +161,11 @@ function shareCard(r) {
         const el = elementInfo(), fl = fusionLine(r);
         const badges = [];
         if (p.type) badges.push(`<span class="lf-badge mbti">${esc(mbtiText())}</span>`);
-        if (el) badges.push(`<span class="lf-badge el"><img src="daily-play/assets/element/${el.key}.webp" alt="" width="20" height="20">${esc(el.label)}(${el.hanja})</span>`);
+        if (el) badges.push(`<span class="lf-badge el"><img src="daily-play/assets/element/${el.key}.webp" alt="" width="20" height="20">${esc(el.name)}</span>`);
         return (badges.length ? `<div class="love-fusion-badges">${badges.join('')}</div>` : '')
           + (fl ? `<p class="love-fusion-line">${fl}</p>` : `<p class="love-card-mbti">${esc(t('loveMbtiNone'))}</p>`);
       })()}
-      ${(!p.type || !p.birth) ? `<div class="love-fusion-cta">${!p.type ? `<a href="#quiz">MBTI 추가 +</a>` : ''}${!p.birth ? `<a href="#start">오행(생일) 추가 +</a>` : ''}</div>` : ''}
+      ${(!p.type || !p.birth) ? `<div class="love-fusion-cta">${!p.type ? `<a href="#quiz">${t('loAddType')}</a>` : ''}${!p.birth ? `<a href="#start">${t('loAddBirth')}</a>` : ''}</div>` : ''}
       <p class="love-card-best"><b>${esc(t('loveBestTitle'))}</b> ${partners(BEST_PAIRS, r.type).map(x => esc(L.love.types[x.id].name)).join(' · ')}</p>
       <p class="love-card-url love-brand-foot"><img src="daily-play/assets/charm/tl-seal.webp" alt="" width="18" height="18"> TODAYLUCK · https://todayluck.kr/#love</p>
     </footer>
@@ -334,7 +320,7 @@ export function loveHomeCard() {
   return `<a class="card love-home-card" href="#love">
     <span class="love-home-glow" aria-hidden="true"></span>
     <span class="love-home-copy"><small class="love-home-kicker">${esc(t('loveHomeKicker'))}</small><b>${esc(t('loveTitle'))}</b><span class="love-home-desc">${esc(t('loveHomeDesc'))}</span><em class="love-home-cta">${esc(t('loveHomeCta'))} ${arrow}</em></span>
-    <span class="love-home-art flat-tl" aria-hidden="true"><b class="love-home-temp">??.?<small>°C</small></b><span class="love-home-pill">측정 전</span></span>
+    <span class="love-home-art flat-tl" aria-hidden="true"><b class="love-home-temp">??.?<small>°C</small></b><span class="love-home-pill">${t('loNot')}</span></span>
   </a>`;
 }
 /** The love index badge on #me and #quiz/result: before measuring → CTA, after → temperature · style. */
