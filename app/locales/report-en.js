@@ -4,6 +4,7 @@ export default {
     frTitle: 'AI Full Reading Report',
     fullLead: 'One report that weaves your four pillars, twelve-month flow, 64-type profile, palm and face readings and recent records together.',
     frKicker: 'TODAYLUCK · AI FULL REPORT',
+    frSoon: 'The full report is on its way. For now you can read the chapter-one preview.',
     frBadgeBeta: 'Beta preview', frBadgeOwned: 'Access active ✓',
     frPrice: '₩{price}',
     frSourcesTitle: 'What goes into this report', frSourcesLead: 'Only what you have actually recorded. Anything still missing links straight to where you can measure it.',

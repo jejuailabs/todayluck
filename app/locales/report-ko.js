@@ -5,6 +5,7 @@ export default {
     frTitle: 'AI 종합 분석 리포트',
     fullLead: '사주 오행, 열두 달 흐름, 64유형, 손금·관상, 최근 기록을 한 권으로 엮은 나의 종합 리포트.',
     frKicker: 'TODAYLUCK · AI FULL REPORT',
+    frSoon: '전체 리포트는 준비 중이에요. 지금은 제1장 미리보기를 읽어볼 수 있어요.',
     frBadgeBeta: '베타 프리뷰', frBadgeOwned: '이용 권한 보유 ✓',
     frPrice: '{price}원',
     frSourcesTitle: '이 리포트에 담기는 데이터', frSourcesLead: '실제로 남긴 기록만 담아요. 아직 없는 항목은 바로 측정하러 갈 수 있어요.',

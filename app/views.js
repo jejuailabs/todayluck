@@ -2,7 +2,7 @@
 import { t, L, lang, LANGS, fmtDate, typeName, typeFull, named, coded } from './i18n.js';
 import { entries, keptDays, state, today, reading, isDone, playedDays, metTypes, streakNow } from './store.js';
 import { cloud, member } from './cloud.js';
-import { allowed, REPORT_SKU } from './plans.js';
+import { allowed, REPORT_SKU, SHOW_PRICES } from './plans.js';
 import { homeCard } from './sky.js';
 import { card as careCard, log as careLog } from './care.js';
 import { homeCard as tableCard, logTables } from './table.js';
@@ -507,7 +507,7 @@ export function fullReportCard() {
       <p class="eyebrow">${t('frKicker')}</p>
       <h2>${t('frTitle')}</h2>
       <p>${t('fullLead')}</p>
-      <div class="fr-entry-row"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><b>${frPrice()}</b></div>
+      <div class="fr-entry-row"><span class="fr-badge ${ent ? 'owned' : 'beta'}">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span>${SHOW_PRICES ? `<b>${frPrice()}</b>` : ''}</div>
       <a class="primary-button small-button" href="#report/full">${t('frEntryCta')} ${arrow}</a>
     </div>
     <div class="fr-entry-art" aria-hidden="true">
@@ -589,17 +589,17 @@ function fullReportBody() {
     if (done) cta = `<div class="button-row">${btn(t('frReasonTried'), 'ai-full', 'secondary-button small-button', rs.status === 'loading' ? 'disabled' : '')}</div>`;
     else cta = btn(rs.status === 'loading' ? t('frCtaWait') : `${t('frCtaAi')}`, 'ai-full', 'primary-button', rs.status === 'loading' ? 'disabled aria-busy="true"' : '');
   } else if (hasSample || f.has.photo || f.has.recent) {
-    cta = btn(t('frCtaBuy', { price }), 'report-buy', 'primary-button') + `<p class="fine-print">${t('frBuyBetaNote')}</p>` + (reportOrder() ? `<p class="muted fr-order-hint">✓ ${t('frOrderHint')}</p>` : '');
+    cta = !SHOW_PRICES ? '' : btn(t('frCtaBuy', { price }), 'report-buy', 'primary-button') + `<p class="fine-print">${t('frBuyBetaNote')}</p>` + (reportOrder() ? `<p class="muted fr-order-hint">✓ ${t('frOrderHint')}</p>` : '');
   } else cta = `<p class="muted fr-empty">${t('frEmpty')}</p>`;
-  const err = rs.error === 'pass' ? t('frIssueLocked') : t('frIssueFail');
-  const hasCta = ent || hasSample || f.has.photo || f.has.recent;
+  const err = rs.error === 'pass' ? t(SHOW_PRICES ? 'frIssueLocked' : 'frSoon') : t('frIssueFail');
+  const hasCta = ent || SHOW_PRICES && (hasSample || f.has.photo || f.has.recent);
   const signArt = `sign/${String(((Number(hr.sign) || 0) % 12 + 12) % 12).padStart(2, '0')}.webp`;
   const hero = `<header class="fr-hero">
     <div class="fr-hero-copy">
       <p class="fr-hero-kicker">${t('frKicker')}</p>
       <h1 class="fr-hero-title">${t('frTitle')}</h1>
       <p class="fr-hero-lead">${t('fullLead')}</p>
-      <p class="fr-hero-pill"><span class="fr-hero-badge">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span><i aria-hidden="true">·</i><b class="fr-price">${price}</b></p>
+      <p class="fr-hero-pill"><span class="fr-hero-badge">${ent ? t('frBadgeOwned') : t('frBadgeBeta')}</span>${SHOW_PRICES ? `<i aria-hidden="true">·</i><b class="fr-price">${price}</b>` : ''}</p>
     </div>
     <div class="fr-hero-art" aria-hidden="true">
       <figure class="fr-art fr-art-photo"><img src="${A}og/today.jpg" alt=""></figure>
@@ -618,7 +618,7 @@ function fullReportBody() {
     return `<div class="fr-ready"><div class="fr-ready-head"><b>리포트 데이터 완성도</b><span><strong>${pct}%</strong> (${doneCnt} / 6)</span></div><div class="fr-ready-bar"><i style="width:${pct}%"></i></div><p class="fr-ready-note">${doneCnt === 6 ? '모든 데이터가 모였어요! 가장 깊은 종합 분석을 만들 수 있어요.' : '안 한 항목은 아래 버튼으로 채우면 리포트 정확도와 깊이가 훨씬 올라가요.'}</p></div>`;
   })()}<ul class="fr-source-list">${sources}</ul></section>
     ${done ? frResultView(rs.data) : `<section class="fr-block fr-preview"><h2>${t('frPreviewLabel')}</h2><div class="fr-sample"><span class="fr-sample-mark" aria-hidden="true">“</span>${sample.map(x => `<p>${x}</p>`).join('')}</div></section>`}
-    <section class="fr-block fr-toc-block"><h2>${t('frToc')}</h2><ol class="fr-toc">${toc}</ol>${done ? '' : `<p class="muted fr-locked-note">${t('frLockedNote')}</p>`}</section>
+    <section class="fr-block fr-toc-block"><h2>${t('frToc')}</h2><ol class="fr-toc">${toc}</ol>${done ? '' : `<p class="muted fr-locked-note">${t(SHOW_PRICES || ent ? 'frLockedNote' : 'frSoon')}</p>`}</section>
     <div class="fr-cta${hasCta ? ' on' : ''}">${cta}${rs.status === 'loading' ? `<p class="fr-status" role="status">${t('frCtaWait')}</p>` : ''}${rs.status === 'error' ? `<p class="photo-error" role="alert">${esc(err)}</p>` : ''}${!member() && cloud.on ? `<div class="save-hint"><p>${t('frNeedLogin')}</p>${loginButton()}</div>` : ''}</div>
   </div>`;
 }
@@ -708,7 +708,7 @@ export function report(id, s) {
 // ---------------------------------------------------------------- dialogs
 export function profileForm() { const p = state.profile; let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch {} if (!zones.includes(p.zone)) zones = [p.zone, ...zones];
   return `<h2 id="dialogTitle">${t('profileTitle')}</h2><form id="profileForm"><div class="form-grid"><label>${t('nickname')}<input name="name" maxlength="20" value="${esc(p.name)}" autocomplete="nickname"></label><label>${t('baseType')}${typeSelect('type', p.type)}</label><label>${t('birth')}<input type="date" name="birth" min="1900-01-01" max="${today()}" value="${esc(p.birth)}"></label><label>${t('birthTime')}<input type="time" name="time" value="${esc(p.time)}"></label><label class="wide">${t('birthZone')}<select name="zone">${zones.map(z => `<option ${z === p.zone ? 'selected' : ''}>${z}</option>`).join('')}</select></label><label class="wide">${t('jobWork')}<select name="job"><option value="">${t('unset')}</option>${Object.keys(JOBS).map(k => `<option value="${k}" ${k === p.job ? 'selected' : ''}>${L.flow.jobs[k][0]}</option>`).join('')}</select></label></div><p class="fine-print">${t('knowBirth')}</p><button class="primary-button" type="submit">${t('save')} ${arrow}</button></form>`; }
-export const menu = () => `<h2 id="dialogTitle">${t('menu')}</h2><div class="menu-grid"><a class="menu-love" href="#love"><span class="menu-love-emoji" aria-hidden="true">💘</span><b>${t('loveTitle')}</b><em>${t('loveMenuTag')}</em></a>${[['home', t('navHome')], ['start', t('flTitle')], ...RITUALS.map(k => [k, t(k + 'Short')]), ['charm', t('cmTitle')], ['shop', t('shNav')], ['table', t('tbTitle')], ['me', t('navMe')], ['rarity', t('rarityTitle')], ['friends', t('navFriends')], ['records', t('navRecords')], ['mypage', t('myPage')], ['sky', t('skyTitle')], ...Object.entries(REPORTS).map(([k, v]) => [`report/${k}`, t(v)])].map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}</div>`;
+export const menu = () => `<h2 id="dialogTitle">${t('menu')}</h2><div class="menu-grid"><a class="menu-love" href="#love"><span class="menu-love-emoji" aria-hidden="true">💘</span><b>${t('loveTitle')}</b><em>${t('loveMenuTag')}</em></a>${[['home', t('navHome')], ['start', t('flTitle')], ...RITUALS.map(k => [k, t(k + 'Short')]), ['charm', t('cmTitle')], ...(SHOW_PRICES ? [['shop', t('shNav')]] : []), ['table', t('tbTitle')], ['me', t('navMe')], ['rarity', t('rarityTitle')], ['friends', t('navFriends')], ['records', t('navRecords')], ['mypage', t('myPage')], ['sky', t('skyTitle')], ...Object.entries(REPORTS).map(([k, v]) => [`report/${k}`, t(v)])].map(([h, n]) => `<a href="#${h}">${n}</a>`).join('')}</div>`;
 export const privacy = () => `<h2 id="dialogTitle">${t('privacy')}</h2>${[...L.privacy, t('skyPrivacy'), t('flPrivacy'), t('tbPrivacy')].map(x => `<p>${x}</p>`).join('')}`;
 export const madeBox = (title, url, film, canShare) => `<h2 id="dialogTitle">${title}</h2>${film ? `<video class="made" src="${url}" controls autoplay loop muted playsinline></video>` : `<img class="made" src="${url}" alt="${title}">`}<div class="button-row made-actions">${btn(t('save'), 'save-made')}${canShare ? btn(t('shareFriend'), 'share-made', 'secondary-button') : ''}</div><p class="made-note" id="madeNote" role="status"></p>`;
 export const confirmBox = (text, yes, action, danger) => `<h2 id="dialogTitle">${t('confirm')}</h2><p>${text}</p><div class="button-row">${btn(t('cancel'), 'close', 'secondary-button')}${btn(yes, action, `primary-button ${danger ? 'danger-button' : ''}`)}</div>`;

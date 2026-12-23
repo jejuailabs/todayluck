@@ -4,6 +4,7 @@ export default {
     frTitle: 'AI総合分析レポート',
     fullLead: '四柱五行、十二か月の流れ、64タイプ、手相・人相、最近の記録を一冊にまとめた自分だけの総合レポート。',
     frKicker: 'TODAYLUCK · AI FULL REPORT',
+    frSoon: '全体レポートは準備中です。今は第1章のプレビューを読めます。',
     frBadgeBeta: 'ベータプレビュー', frBadgeOwned: '利用権あり ✓',
     frPrice: '{price}ウォン',
     frSourcesTitle: 'このレポートに入るデータ', frSourcesLead: '実際に残した記録だけを入れます。まだない項目はすぐに測りにいけます。',

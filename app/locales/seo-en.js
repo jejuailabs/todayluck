@@ -16,13 +16,13 @@ export default {
   pages: {
     home: p(
       "TODAYLUCK — Daily fortune, AI palm & face reading, 64 MBTI types, saju elements, tarot, fortune cookie",
-      "Pull today’s you, crack a fortune cookie, flip a tarot card, read your saju elements, try AI palm & face photo readings, climb the 64-type MBTI rarity ladder and pick a 500-won fashion charm. A free daily fortune web app in Korean, English, Japanese and Chinese.",
+      "Pull today’s you, crack a fortune cookie, flip a tarot card, read your saju elements, try AI palm & face photo readings, climb the 64-type MBTI rarity ladder and make your own charm. A free daily fortune web app in Korean, English, Japanese and Chinese.",
       ["daily fortune","TODAYLUCK","free fortune telling","AI palm reading","AI face reading","64 MBTI types","saju elements","daily tarot","fortune cookie","fashion charm"],
       "What is TODAYLUCK?",
-      "TODAYLUCK is a free daily fortune web app that pulls a slightly different you each day and fills your day with five small plays and deeper readings. Start with Daily Vibe, Frequency, Fortune Cookie, Tarot and Lucky Numbers, then go further with saju elements, yearly flow, work luck, chemistry, dream reading, AI palm & face photo readings, the 64-type MBTI rarity ladder, the Charm Workshop and the Charm Shop. It works in Korean, English, Japanese and Simplified Chinese.",
+      "TODAYLUCK is a free daily fortune web app that pulls a slightly different you each day and fills your day with five small plays and deeper readings. Start with Daily Vibe, Frequency, Fortune Cookie, Tarot and Lucky Numbers, then go further with saju elements, yearly flow, work luck, chemistry, dream reading, AI palm & face photo readings, the 64-type MBTI rarity ladder, and the Charm Workshop. It works in Korean, English, Japanese and Simplified Chinese.",
       [
         ["Is TODAYLUCK free?", "Yes. Daily Vibe, Frequency, Fortune Cookie, the one-card daily tarot, Lucky Numbers, personality checks and saju elements are free without signing in. Sign in to keep records and the daily routine dashboard across devices and to use AI readings (3 a day), friend invites, today’s chemistry and palm & face photo readings."],
-        ["What can I do here?", "Five daily plays (Daily Vibe, Frequency, Fortune Cookie, Tarot, Lucky Numbers), 12/48/72-question personality checks and the 64-type rarity ladder, saju elements, yearly flow, work luck, chemistry and dream reading, AI palm & face photo readings, a 16-charm workshop and the 500/1,000-won fashion charm shop, plus the Five-Element Table, the 1-minute quest and the anonymous energy map."],
+        ["What can I do here?", "Five daily plays (Daily Vibe, Frequency, Fortune Cookie, Tarot, Lucky Numbers), 12/48/72-question personality checks and the 64-type rarity ladder, saju elements, yearly flow, work luck, chemistry and dream reading, AI palm & face photo readings, a 16-charm workshop, plus the Five-Element Table, the 1-minute quest and the anonymous energy map."],
         ["Are palm and face photos stored?", "No. The photo is resized on the device you picked it on to a JPEG of at most 1024px and sent only for AI analysis. It is not stored on the server or on the device. Only the reading text (title, keywords, part-by-part notes, advice) stays in your account, and the photo preview disappears when you leave the screen."],
         ["Which languages are supported?", "Korean, English, Japanese and Simplified Chinese. Switch with the language picker at the top right or the ?l=en / ?l=ja / ?l=zh parameter in the address; labels and readings appear in the same language."],
         ["What changes when I sign in?", "Google sign-in opens the daily routine dashboard and keeps records, your 64-type detail and AI readings across devices. AI summaries (3 a day), friend invites, today’s chemistry and palm & face photo readings need sign-in. Without signing in, your records stay on this device."],
@@ -323,7 +323,7 @@ export default {
       'What is the AI Full Reading Report?',
       'The AI Full Reading Report binds what you have recorded into one volume. It reads your element chart and 64-type profile, the rest of this year’s twelve months, your AI palm and face readings and the patterns in your recent tarot and daily records, then closes with a 30-day plan. Anything still missing shows a link to go and measure it.',
       [
-        ['Can I publish it right now?', 'It is a beta preview while payments are being prepared. You can read the contents and a free chapter-one sample now, and publish as soon as payments open. You will not be charged.'],
+        ['Can I publish it right now?', 'The full report is on its way. For now you can read the contents and a chapter-one preview.'],
         ['What goes into the report?', 'Your element chart, twelve-month flow, MBTI 64-type and detail traits, saved AI palm and face reading text, and the last 30 days of tarot and daily records. Anything missing is marked as not measured with a link.'],
         ['Is my personal data safe?', 'Your name and raw birth date are never sent to the AI. Only symbolic data such as elements, type and cards is used, and the result is kept for this visit only.'],
       ]
@@ -559,7 +559,7 @@ export default {
       [
         ["How do I save a charm?", "When the charm is finished, press “Save as wallpaper” to download a 1080×1920 PNG. It fits a phone wallpaper or a story image right away."],
         ["Can I make a charm with my own words?", "Yes. Write in “My own charm” what you want to block or invite in up to 14 characters, and the charm is written with that phrase. Example: No oversleeping."],
-        ["Can I send a charm to a friend?", "Yes. On the finished screen, press “Send to a friend” to send an envelope link. The receiver opens the envelope to see the charm; a 1,000-won personalised gift package with their name and a cheer line can be prepared in the Fashion Charm Shop."],
+        ["Can I send a charm to a friend?", "Yes. On the finished screen, press “Send to a friend” to send an envelope link. The receiver opens the envelope to see the charm."],
         ["Does a charm really work?", "It is a digital content for keeping a wish with a smile. Its power is as much as you believe and laugh — may it be a small cheer that steadies your mind."],
         ["Which charms are there, and how are they recommended?", "Sixteen charms in four themes: work & study, people, heart, money & luck (get-off-work-early charm, no-more-left-on-read charm, rich-please charm and more). If today’s mood is low you get heart and sleep charms first; weekends, Mondays and Fridays get the weekday’s charm; students and job seekers get exam and pass charms. The rest come from today’s seed, and you can pick any you like."],
         ["Does a charm expire?", "The finished screen shows today’s strength and the valid-until time (midnight tonight). The image file you saved is yours to keep."],
@@ -568,7 +568,7 @@ export default {
         ["16 charms + my own", "Four themes — work & study, people, heart, money & luck — with 16 charms (get-off-work-early charm, no-more-left-on-read charm, rich-please charm and more). “My own charm” takes up to 14 characters for whatever you want to block or invite."],
         ["Three picks for today", "Low mood recommends heart and sleep charms; weekends, Mondays and Fridays recommend that day’s charm; students and job seekers get exam and pass charms first. The rest come from today’s seed, and you can choose any you like."],
         ["1080×1920 wallpaper", "When the brush, picture, words and seal finish, press “Save as wallpaper” to download a 1080×1920 PNG. It fits phone wallpapers and story images."],
-        ["Send to a friend", "Press “Send to a friend” on the finished screen to send an envelope link. The receiver opens it to see the charm; a 1,000-won personalised gift package is prepared in the Fashion Charm Shop."],
+        ["Send to a friend", "Press “Send to a friend” on the finished screen to send an envelope link. The receiver opens it to see the charm."],
       ]
     ),
     "charmItem": p(
@@ -576,13 +576,12 @@ export default {
       "{name} charm: {line} {use} Save it as a 1080×1920 wallpaper matched to today’s energy or send it to a friend.",
       ["{name}","charm","online charm","{name} charm","today’s charm","digital charm","charm gift"],
       "What kind of charm is {name}?",
-      "{name} is a digital charm in TODAYLUCK’s Charm Workshop. {line} {use} Sign in to get it recommended for today’s energy, or find it in the shop as a 500-won daily charm or a 1,000-won personalised gift package.",
+      "{name} is a digital charm in TODAYLUCK’s Charm Workshop. {line} {use} Sign in to get it recommended for today’s energy.",
       [
         ["How do I use the {name} charm?", "{use}"],
         ["What energy does {name} suit?", "{line} It is recommended as a charm matched to today’s element and mood."],
-        ["Can I send the {name} charm as a gift?", "Yes. Send an envelope link from the finished screen, or engrave a name and a cheer line in the 1,000-won personalised gift package in the Fashion Charm Shop."],
+        ["Can I send the {name} charm as a gift?", "Yes. Send an envelope link from the finished screen."],
         ["What size is a saved charm?", "A charm finished in the Charm Workshop is saved as a 1080×1920 PNG, the right ratio for a phone wallpaper or story image."],
-        ["How is the workshop different from the shop?", "The Charm Workshop is where you make the 16 charms or your own for free and save them as wallpapers. The shop prepares today-energy picks and a personalised gift package with a name and cheer line (beta preview)."],
       ],
       [
         ["What kind of charm", "{name} — {line} {use}"],

@@ -3,6 +3,10 @@
 // Digital fashion charms (shop): 500-won daily charm, 1,000-won personalised + gift package (also the SKU behind the AI
 // custom charm's engraving · gift · TL seal output). No payment provider is connected yet,
 // so paid stays false and the shop runs as a preview; connect TossPayments / PortOne / KakaoPay through startCharmCheckout in shop.js.
+/** Prices are hidden for now. false: no price, buy button or payment notice anywhere, the shop is closed (its links lead to
+    the charm workshop or open the gift envelope) and the full report shows its free preview only. true brings them all back;
+    the search texts (locales/seo-*, index.html, llms.txt) were edited by hand and need their price lines again. */
+export const SHOW_PRICES = false;
 export const CHARM_SKUS = {
   charm500: { id: 'charm500', price: 500, currency: 'KRW', kind: 'daily', digital: true, paid: false },
   charm1000: { id: 'charm1000', price: 1000, currency: 'KRW', kind: 'gift', digital: true, paid: false },

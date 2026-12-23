@@ -4,6 +4,7 @@ export default {
     frTitle: 'AI 综合分析报告',
     fullLead: '把四柱五行、十二个月走向、64 型、手相·面相和最近的记录编成一册的专属综合报告。',
     frKicker: 'TODAYLUCK · AI FULL REPORT',
+    frSoon: '完整报告正在准备中。现在可以先读第 1 章预览。',
     frBadgeBeta: '测试预览', frBadgeOwned: '已获得使用权 ✓',
     frPrice: '{price}韩元',
     frSourcesTitle: '这份报告会收录的数据', frSourcesLead: '只收录你真正留下的记录。还没有的项目可以直接去测。',

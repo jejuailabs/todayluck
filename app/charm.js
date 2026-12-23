@@ -1,4 +1,5 @@
 // The charm workshop: pick a worry or a wish, the brush writes it, the seal lands, and it can be kept as a wallpaper or given away.
+import { SHOW_PRICES } from './plans.js';
 import { t, L, lang } from './i18n.js';
 import { state, today, reading, entries, keep, dayOf } from './store.js';
 import { rng } from './engine.js';
@@ -133,7 +134,7 @@ export function shelf() {
   const mine = made();
   return `<section class="subpage charm-page"><h1 class="subpage-title">${t('cmTitle')}</h1><p class="lead">${t('cmLead')}</p>
     ${aiSection()}
-    <a class="card charm-shop-banner" href="#shop"><span class="charm-shop-copy"><small>${t('shBetaTag')}</small><b>${t('shTitle')}</b><span>${t('shHome')}</span></span><em>${t('shShelfCta')} ${arrow}</em></a>
+    ${SHOW_PRICES ? `<a class="card charm-shop-banner" href="#shop"><span class="charm-shop-copy"><small>${t('shBetaTag')}</small><b>${t('shTitle')}</b><span>${t('shHome')}</span></span><em>${t('shShelfCta')} ${arrow}</em></a>` : ''}
     ${mine.length ? `<section><h2>${t('cmMine')}</h2><div class="charm-grid">${mine.map(x => tile(x.id, x.text)).join('')}</div></section>` : ''}
     <section><h2>${t('cmPick')}</h2><div class="charm-grid best">${picks().map(i => tile(i)).join('')}</div></section>
     ${t('cmKinds').map((k, n) => `<section><h2>${k}</h2><div class="charm-grid">${Object.keys(CHARMS).filter(i => CHARMS[i][0] === n).map(i => tile(i)).join('')}</div></section>`).join('')}
@@ -141,7 +142,7 @@ export function shelf() {
     <p class="fine-print">${t('cmNote')}</p></section>`;
 }
 const facts = (id, text) => { const w = words(id, text); return `<dl class="charm-facts"><dt>${t('cmPower')}</dt><dd>${w[1]}</dd><dt>${t('cmUse')}</dt><dd>${w[2]}</dd><dt>${t('cmSmall')}</dt><dd>${w[3]}</dd></dl>`; };
-export const homeCard = () => `<section class="card charm-home"><div class="charm-fan" aria-hidden="true">${picks().map(i => `<span style="--p:${CHARMS[i][1]}"><img src="${pic(i)}" alt=""></span>`).join('')}</div><h3>${t('cmTitle')}</h3><p>${t('cmHome')}</p><div class="button-row charm-home-links"><a class="primary-button small-button" href="#charm">${t('cmGo')} ${arrow}</a><a class="secondary-button small-button" href="#shop">${t('shNav')} ${arrow}</a></div></section>`;
+export const homeCard = () => `<section class="card charm-home"><div class="charm-fan" aria-hidden="true">${picks().map(i => `<span style="--p:${CHARMS[i][1]}"><img src="${pic(i)}" alt=""></span>`).join('')}</div><h3>${t('cmTitle')}</h3><p>${t('cmHome')}</p><div class="button-row charm-home-links"><a class="primary-button small-button" href="#charm">${t('cmGo')} ${arrow}</a>${SHOW_PRICES ? `<a class="secondary-button small-button" href="#shop">${t('shNav')} ${arrow}</a>` : ''}</div></section>`;
 export const logCharms = date => { const l = entries(date, 'charms'); return l.length ? `<p class="charm-log">${l.filter(x => charmOk(x.id)).map(x => `<span><img src="${pic(x.id)}" alt="" loading="lazy">${esc(words(x.id, x.text)[0])}</span>`).join('')}</p>` : ''; };
 
 /** One charm on the desk. Returns what the page can ask of it. */
@@ -187,7 +188,7 @@ export function bindAI(rootEl, ctx = {}) {
   if (aiLast) restoreAI(rootEl);
 }
 function aiActions() {
-  return `<div class="button-row charm-ai-actions"><button type="button" class="primary-button small-button" data-ai-act="save">${esc(t('cmSave'))}</button><button type="button" class="secondary-button small-button" data-ai-act="checkout">${esc(t('aiCheckout'))}</button><button type="button" class="secondary-button small-button" data-ai-act="again">${esc(t('aiAgain'))}</button></div>`;
+  return `<div class="button-row charm-ai-actions"><button type="button" class="primary-button small-button" data-ai-act="save">${esc(t('cmSave'))}</button>${SHOW_PRICES ? `<button type="button" class="secondary-button small-button" data-ai-act="checkout">${esc(t('aiCheckout'))}</button>` : ''}<button type="button" class="secondary-button small-button" data-ai-act="again">${esc(t('aiAgain'))}</button></div>`;
 }
 function wireAI(box) {
   box.querySelector('[data-ai-act=save]')?.addEventListener('click', aiSave);

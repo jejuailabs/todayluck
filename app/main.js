@@ -14,6 +14,7 @@ import * as R from './rarity.js';
 import * as SEO from './seo.js';
 import * as RT from './routine.js';
 import * as SH from './shop.js';
+import { SHOW_PRICES } from './plans.js';
 import * as LV from './love.js';
 import * as RP from './report.js';
 import { bindLottoLab, newLottoNumbers } from './lotto-lab.js';
@@ -63,7 +64,7 @@ function burst(x0, y0, sparks) {
 function repaint() { if (route === 'start') return flow?.refresh(); const y = scrollY, f = document.activeElement?.name; if (V.RITUALS.includes(route) || /^((charm|gift|table)(\/|$)|quest$)/.test(route) || (quiz && !quiz.done) || route.startsWith('i/') || route.startsWith('love') || (spread && !spread.done)) return; if (f && app.contains(document.activeElement)) return; paint(); scrollTo({ top: y, behavior: 'instant' }); }
 
 // ---------------------------------------------------------------- routing
-function parse() { let r = decodeURIComponent(location.hash.slice(1)) || 'home'; if (r === 'profile') r = 'me'; if (r.startsWith('shop?')) return 'shop'; const [a, b, c] = r.split('/');
+function parse() { let r = decodeURIComponent(location.hash.slice(1)) || 'home'; if (r === 'profile') r = 'me'; if (!SHOW_PRICES && /^shop(\?|$)/.test(r)) { const g = new URLSearchParams(r.slice(5)).get('gift'); return g && g !== 'own' && H.charmOk(g) ? `gift/${g}` : 'charm'; } if (r.startsWith('shop?')) return 'shop'; const [a, b, c] = r.split('/');
   if (V.RITUALS.includes(r) || ['home', 'me', 'friends', 'records', 'quiz', 'mypage', 'sky', 'start', 'charm', 'shop', 'table', 'quest', 'rarity', 'love', 'love/result'].includes(r)) return r; if (a === 'love' && b === 'type' && Object.hasOwn(L.love.types, c)) return r; if (a === 'love') return 'love'; if (a === 'test') return b === 'love' ? 'love' : 'me'; if (a === 'table' && B.tableOk(b)) return r; if (a === 'charm' && H.charmOk(b) && (b !== 'own' || ownText())) return r; if (a === 'gift' && b !== 'own' && H.charmOk(b)) return r; if (a === 'meet' && W.meetOk(b)) return r; if (a === 'report' && V.REPORTS[b]) return r; if (a === 'spread' && ['2', '3'].includes(b)) return r; if (a === 'quiz' && ['daily', 'core', 'deep', 'result'].includes(b)) return b === 'result' && !S.state.tests.check ? 'quiz' : b === 'deep' && !S.state.tests.check ? 'quiz/core' : r; if (a === 'type' && TYPES[b]) return r; if (a === 'i' && /^[a-z2-9]{12}$/.test(b || '')) return r; return 'home'; }
 let skyTab = 'map', map = null, flow = null, desk = null, table = null, quest = null, ownDraft = '', love = null;
 const photos = { palm: null, face: null }; // this visit's picked photo per report: { status, data, preview, name, width, height, error, reason, reading }

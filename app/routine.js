@@ -1,5 +1,6 @@
 // The logged-in daily routine dashboard: what was finished today, what is still left, and which deeper readings
 // have not been tried for a while. Completion comes only from real records in state.days (never faked).
+import { SHOW_PRICES } from './plans.js';
 import { t, fmtDate } from './i18n.js';
 import { state, today, isDone, entries } from './store.js';
 import { member } from './cloud.js';
@@ -24,7 +25,7 @@ export function todayItems() {
     { id: 'tarot', key: 'rtItem2', hint: 'rtItem2Hint', route: 'tarot', done: isDone('tarot') },
     { id: 'cookie', key: 'rtItem3', hint: 'rtItem3Hint', route: 'cookie', done: isDone('cookie') },
     { id: 'numbers', key: 'rtItem4', hint: 'rtItem4Hint', route: num && !freq ? 'frequency' : 'numbers', done: num || freq },
-    { id: 'charm', key: 'rtItem5', hint: 'rtItem5Hint', route: made ? 'shop' : 'charm', done: made },
+    { id: 'charm', key: 'rtItem5', hint: 'rtItem5Hint', route: made && SHOW_PRICES ? 'shop' : 'charm', done: made },
   ];
 }
 

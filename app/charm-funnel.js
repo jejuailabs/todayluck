@@ -1,5 +1,6 @@
 // 맥락형 부적 추천 카드 (#draw, #numbers, #love, #report/dream 결과 하단)
 // 점수가 높든 낮든 '이유 있는 딱 1장'만 추천해서 강매 느낌 없이 #charm / #shop으로 연결한다.
+import { SHOW_PRICES } from './plans.js';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const EL_INFO = [
@@ -14,7 +15,7 @@ function cardHtml({ kicker, title, desc, price, badge, cta, href, img }) {
   return `<aside class="cf-card" aria-label="맞춤 부적 추천">
     <div class="cf-media">${img ? `<img src="${img}" alt="" loading="lazy">` : '<span class="cf-seal"></span>'}</div>
     <div class="cf-body">
-      <div class="cf-top"><span class="cf-kicker">${esc(kicker)}</span><span class="cf-price">${esc(price)}</span></div>
+      <div class="cf-top"><span class="cf-kicker">${esc(kicker)}</span>${SHOW_PRICES ? `<span class="cf-price">${esc(price)}</span>` : ''}</div>
       <h3 class="cf-title">${esc(title)}</h3>
       <p class="cf-desc">${esc(desc)}</p>
       <div class="cf-actions">
