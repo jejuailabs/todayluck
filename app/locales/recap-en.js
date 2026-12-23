@@ -1,0 +1,12 @@
+// The week on a receipt. weeks: wood, fire, earth, metal, water × [heavy, ordinary, bright] week: [title, line]. carry: a tip for the element the week was short of.
+export default {
+  ui: { rcTitle: 'Weekly Recap Receipt', rcLead: 'Monday to Sunday, the days you kept come out on one slip of paper.', rcGo: 'Print my week', rcHome: 'Days on this receipt: {n}. Your week fits on one slip.', rcPrev: 'Previous week', rcNext: 'Next week', rcSave: 'Keep as a picture', rcAgain: 'Print again', rcMade: 'Your weekly receipt is ready', rcEmpty: 'Nothing kept this week yet. One draw is enough to print a receipt.', rcSoFar: 'Days kept so far: {n}', rcMood: 'Average mood', rcNoMood: 'Not noted', rcTotal: 'Moments kept', rcBest: 'Brightest day', rcMe: 'Me, most often', rcCard: 'Card to remember', rcTop: 'Strongest energy', rcCarry: 'Carried over · {x}', rcThanks: 'For someone who lived a whole week', rcSpreads: 'Tarot spreads', rcDreams: 'Dreams read', rcCharms: 'Charms made', rcTables: 'Tables shared' },
+  weeks: [
+    [['A Slow-Growing Week', 'You couldn’t see it, but the roots went deeper.'], ['A Week of New Shoots', 'The things you only started have come further than you think.'], ['A Week in Full Leaf', 'Everything you touched grew. Remember this momentum.']],
+    [['A Week of Keeping the Ember', 'It didn’t have to blaze. You kept it from going out.'], ['A Quietly Warm Week', 'A steady warmth moved you from one day to the next.'], ['A Week of Sparks', 'Every room you walked into got a little warmer.']],
+    [['A Week of Holding On', 'Seven days, and you’re still standing. That is plenty.'], ['A Week of Solid Ground', 'It looked uneventful, but the floor got stronger.'], ['A Full and Steady Week', 'You, and the people who leaned on you, were well fed.']],
+    [['A Week That Wore You Down', 'It hurt, and it also took away what you didn’t need.'], ['A Week Put in Order', 'What to do and what to skip are a little clearer now.'], ['A Week That Shone', 'The choices you made without blinking caught the light.']],
+    [['A Week in Deep Water', 'You didn’t sink, you went deep. Come up slowly.'], ['A Calmly Flowing Week', 'You’re getting where you’re going without the struggle.'], ['A Week in Full Flow', 'Words and feelings ran clear, with nothing in the way.']],
+  ],
+  carry: ['Write down just one new thing to try, and begin there.', 'Take ten minutes at lunch and walk on the sunny side.', 'Sit down for one slow meal a day.', 'Cross out one plan or chore you don’t really need.', 'Put the screen down for the last half hour of the day.'],
+};

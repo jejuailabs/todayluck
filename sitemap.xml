@@ -3,7 +3,7 @@
      Hash fragments are not separate URLs for crawlers, so this sitemap lists the document and its language variants.
      Each hash view (SPA routes inside the same document) has its own runtime title, meta description and FAQPage JSON-LD:
        #draw  #frequency  #cookie  #tarot  #numbers  #report/saju  #report/job  #report/compat  #report/year
-       #report/palm  #report/face  #report/dream  #rarity  #quiz  #charm  #table  #quest  #sky  #mypage
+       #report/palm  #report/face  #report/dream  #rarity  #quiz  #charm  #table  #quest  #recap  #sky  #mypage
      64 type detail pages use ?type=CODE#rarity (CODE like INFJ-A-C); see the block at the end. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>

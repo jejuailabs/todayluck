@@ -7,6 +7,7 @@ import peer from './rel-ja.js';
 import charm from './charm-ja.js';
 import table from './table-ja.js';
 import care from './care-ja.js';
+import recap from './recap-ja.js';
 import seo from './seo-ja.js';
 import rarity from './rarity-ja.js';
 import yearDetail from './yeardetail-ja.js';
@@ -18,7 +19,7 @@ export default {
   react,
   sky,
   flow,
-  peer, charm, table, care, rarity, seo, yearDetail, report, love,
+  peer, charm, table, care, recap, rarity, seo, yearDetail, report, love,
   ui: {
     brandLine: '今日のわたしを引いてみて。', metaDesc: '毎日ちょっとずつ違う自分を引いて、クッキーを割って、タロットをめくって、友だちとシェアしよう。',
     navHome: '今日', navMe: 'わたし', navFriends: '友だち', navRecords: '記録', menu: 'メニュー', close: '閉じる', home: 'ホーム',

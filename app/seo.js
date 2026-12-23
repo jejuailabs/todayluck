@@ -7,12 +7,12 @@ import { detailOf, typeUrlFor, fillText } from './detail64.js';
 export const SITE = 'https://todayluck.kr';
 const LANG_TAG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-Hans' };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PAGE_ROUTE = { home: 'home', draw: 'draw', frequency: 'frequency', cookie: 'cookie', tarot: 'tarot', spread2: 'spread/2', spread3: 'spread/3', numbers: 'numbers', 'report/saju': 'report/saju', 'report/job': 'report/job', 'report/compat': 'report/compat', 'report/year': 'report/year', 'report/palm': 'report/palm', 'report/face': 'report/face', 'report/dream': 'report/dream', 'report/full': 'report/full', rarity: 'rarity', quiz: 'quiz', quizDaily: 'quiz/daily', quizCore: 'quiz/core', quizDeep: 'quiz/deep', quizResult: 'quiz/result', love: 'love', type: 'me', me: 'me', friends: 'friends', records: 'records', mypage: 'mypage', charm: 'charm', charmItem: 'charm', shop: 'shop', table: 'table', quest: 'quest', sky: 'sky', start: 'start', meet: 'meet', invite: 'friends' };
+const PAGE_ROUTE = { home: 'home', draw: 'draw', frequency: 'frequency', cookie: 'cookie', tarot: 'tarot', spread2: 'spread/2', spread3: 'spread/3', numbers: 'numbers', 'report/saju': 'report/saju', 'report/job': 'report/job', 'report/compat': 'report/compat', 'report/year': 'report/year', 'report/palm': 'report/palm', 'report/face': 'report/face', 'report/dream': 'report/dream', 'report/full': 'report/full', rarity: 'rarity', quiz: 'quiz', quizDaily: 'quiz/daily', quizCore: 'quiz/core', quizDeep: 'quiz/deep', quizResult: 'quiz/result', love: 'love', type: 'me', me: 'me', friends: 'friends', records: 'records', mypage: 'mypage', charm: 'charm', charmItem: 'charm', shop: 'shop', table: 'table', quest: 'quest', recap: 'recap', sky: 'sky', start: 'start', meet: 'meet', invite: 'friends' };
 
 /** Normalise any hash route to a guide key. */
 export function keyOf(route) {
   if (!route || route === 'home') return 'home';
-  const list = ['draw', 'frequency', 'cookie', 'tarot', 'numbers', 'rarity', 'charm', 'shop', 'table', 'quest', 'sky', 'start', 'me', 'friends', 'records', 'mypage', 'quiz', 'love'];
+  const list = ['draw', 'frequency', 'cookie', 'tarot', 'numbers', 'rarity', 'charm', 'shop', 'table', 'quest', 'recap', 'sky', 'start', 'me', 'friends', 'records', 'mypage', 'quiz', 'love'];
   if (list.includes(route)) return route;
   const [a, b] = route.split('/');
   if (a === 'report') return `report/${b}`;

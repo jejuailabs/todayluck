@@ -628,6 +628,15 @@ export default {
         ["Finish and privacy", "At the end, save the table charm card with everyone’s faces and a line. Nicknames, animals and today’s energy are stored in Firebase, invisible by link after the day, and deleted right away when the table is closed."],
       ]
     ),
+    recap: p(
+      "Weekly Recap Receipt — Your week’s moods and energy on one slip | TODAYLUCK",
+      "See the moods, tarot cards, charms and one-minute quests you kept this week on a single receipt, and save it as a picture to share.",
+      ["weekly recap", "week in review", "mood tracker", "weekly reflection", "mood receipt"],
+      "What is the Weekly Recap Receipt?",
+      "It gathers what you kept from Monday to Sunday on one receipt: your mood each day, how often you played, your strongest element and the one to top up next week.",
+      [["When can I see it?", "Any time you have at least one day kept. You can also print the receipts of past weeks again."], ["Can I save it as a picture?", "Yes. Save it as a 1080×1920 portrait image or send it to a friend."]],
+      [["How the week adds up", "Draws, tarot, mood checks, charms and quests go onto the receipt by themselves on the day you do them."]]
+    ),
     quest: p(
       "Today’s 1-Minute Quest — A small mission to fill a lacking element | TODAYLUCK",
       "Try a small action within one minute that supports today’s lacking element. Filling the energy gives today’s vibe a kinder finish.",

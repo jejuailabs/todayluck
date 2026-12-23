@@ -19,7 +19,7 @@ export async function setLang(next, remember = true) {
   return code;
 }
 /** Interface text with {placeholders}. Values are inserted as given; escape them first when they go into HTML. */
-export function t(key, vars) { let s = L.ui[key] ?? L.check.ui[key] ?? L.react.ui[key] ?? L.sky.ui[key] ?? L.flow.ui[key] ?? L.peer.ui[key] ?? L.charm.ui[key] ?? L.table.ui[key] ?? L.care.ui[key] ?? L.rarity?.ui[key] ?? L.yearDetail?.ui[key] ?? L.report?.ui[key] ?? L.love?.ui[key]; if (s === undefined) return key; if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m); return s; }
+export function t(key, vars) { let s = L.ui[key] ?? L.check.ui[key] ?? L.react.ui[key] ?? L.sky.ui[key] ?? L.flow.ui[key] ?? L.peer.ui[key] ?? L.charm.ui[key] ?? L.table.ui[key] ?? L.care.ui[key] ?? L.recap.ui[key] ?? L.rarity?.ui[key] ?? L.yearDetail?.ui[key] ?? L.report?.ui[key] ?? L.love?.ui[key]; if (s === undefined) return key; if (vars && typeof s === 'string') s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m); return s; }
 const locale = () => ({ ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' }[lang]);
 export function fmtDate(date, options = { month: 'long', day: 'numeric', weekday: 'short' }) { return new Intl.DateTimeFormat(locale(), { ...options, timeZone: 'UTC' }).format(new Date(date + 'T12:00:00Z')); }
 export const typeName = id => id && L.types[id] ? L.types[id][0] : '';
