@@ -65,17 +65,18 @@ function burst(x0, y0, sparks) {
 function repaint() { if (route === 'start') return flow?.refresh(); if (route === 'recap') return recap?.refresh(); const y = scrollY, f = document.activeElement?.name; if (V.RITUALS.includes(route) || /^((charm|gift|table)(\/|$)|quest$)/.test(route) || (quiz && !quiz.done) || route.startsWith('i/') || route.startsWith('love') || (spread && !spread.done)) return; if (f && app.contains(document.activeElement)) return; paint(); scrollTo({ top: y, behavior: 'instant' }); }
 
 // ---------------------------------------------------------------- analytics (GA4)
-// One page_view per hash route, sent after the view has rendered and its title is set.
-// The tag itself lives in index.html (it loads on todayluck.kr only) with send_page_view:false,
-// and automatic history page views are turned off in GA4 so nothing is counted twice.
-let gaUrl = '';
+// The Google tag sends one page_view by itself when the page loads (GA4 cannot turn that off),
+// so the first render is not sent from here. Every later hash-route change gets one page_view
+// with the new title and URL, after the view has rendered. The tag lives in index.html and loads
+// on todayluck.kr only; history-based page views are off in GA4, so nothing is counted twice.
+let gaUrl = null;
 function pageview() {
   if (typeof gtag !== 'function') return;
-  const url = location.href; if (url === gaUrl) return;
+  const url = location.href;
+  if (gaUrl === null) { gaUrl = url; return; }
+  if (url === gaUrl) return;
   const from = gaUrl; gaUrl = url;
-  const p = { page_title: document.title, page_location: url };
-  if (from) p.page_referrer = from;
-  gtag('event', 'page_view', p);
+  gtag('event', 'page_view', { page_title: document.title, page_location: url, page_referrer: from });
 }
 
 // ---------------------------------------------------------------- routing
