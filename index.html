@@ -106,13 +106,14 @@
   <link rel="preload" as="image" href="daily-play/assets/printer.webp" fetchpriority="high">
   <link rel="preload" as="image" href="daily-play/assets/tarot.webp">
   <link rel="preload" as="image" href="daily-play/assets/cookie.webp">
-  <link rel="stylesheet" href="daily-play/app.css?v=46">
-  <link rel="stylesheet" href="app/app.css?v=46">
+  <link rel="stylesheet" href="daily-play/app.css?v=47">
+  <link rel="stylesheet" href="app/app.css?v=47">
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
-  <script type="module" src="app/main.js?v=46"></script>
+  <script type="module" src="app/main.js?v=47"></script>
   <script>
     // Google Analytics 4 — only on the live site (never localhost, preview domains or the ?emu=1 emulator).
-    // page_view is sent by app/main.js for each hash route, so the automatic one is turned off here.
+    // The Google tag sends the landing page_view itself; app/main.js adds one for every later hash route.
+    // send_page_view:false keeps the config command from adding another view on top of the landing one.
     (function () {
       if (!/^(www\.)?todayluck\.kr$/.test(location.hostname) || new URLSearchParams(location.search).has('emu')) return;
       window.dataLayer = window.dataLayer || [];
