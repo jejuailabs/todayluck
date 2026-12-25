@@ -32,6 +32,20 @@
     .primary-button{width:auto;padding:0 34px}.lang{margin-left:auto;border:1px solid #aaa;border-radius:9px;padding:8px;background:#fff}
     @media(max-width:680px){.film{min-height:0;display:block;background:#f3efea}.film video{position:static;width:100%;height:auto;aspect-ratio:4/3;display:block}.film::after{display:none}.film div{width:auto;padding:26px 20px 34px}.point{grid-template-columns:1fr;gap:20px;padding:32px 0}.point:nth-child(even)>figure{order:0}.point img{max-height:250px}}
   </style>
+  <script>
+    // Google Analytics 4 — live site only, same tag as index.html.
+    (function () {
+      if (!/^(www\.)?todayluck\.kr$/.test(location.hostname) || new URLSearchParams(location.search).has('emu')) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-VRT4457KYQ');
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VRT4457KYQ';
+      document.head.appendChild(s);
+    })();
+  </script>
 </head>
 <body>
   <header class="masthead"><a class="wordmark" href="/">TODAYLUCK</a><select class="lang" id="lang" aria-label="Language"></select></header>

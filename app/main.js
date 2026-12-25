@@ -64,6 +64,20 @@ function burst(x0, y0, sparks) {
 }
 function repaint() { if (route === 'start') return flow?.refresh(); if (route === 'recap') return recap?.refresh(); const y = scrollY, f = document.activeElement?.name; if (V.RITUALS.includes(route) || /^((charm|gift|table)(\/|$)|quest$)/.test(route) || (quiz && !quiz.done) || route.startsWith('i/') || route.startsWith('love') || (spread && !spread.done)) return; if (f && app.contains(document.activeElement)) return; paint(); scrollTo({ top: y, behavior: 'instant' }); }
 
+// ---------------------------------------------------------------- analytics (GA4)
+// One page_view per hash route, sent after the view has rendered and its title is set.
+// The tag itself lives in index.html (it loads on todayluck.kr only) with send_page_view:false,
+// and automatic history page views are turned off in GA4 so nothing is counted twice.
+let gaUrl = '';
+function pageview() {
+  if (typeof gtag !== 'function') return;
+  const url = location.href; if (url === gaUrl) return;
+  const from = gaUrl; gaUrl = url;
+  const p = { page_title: document.title, page_location: url };
+  if (from) p.page_referrer = from;
+  gtag('event', 'page_view', p);
+}
+
 // ---------------------------------------------------------------- routing
 function parse() { let r = decodeURIComponent(location.hash.slice(1)) || 'home'; if (r === 'profile') r = 'me'; if (!SHOW_PRICES && /^shop(\?|$)/.test(r)) { const g = new URLSearchParams(r.slice(5)).get('gift'); return g && g !== 'own' && H.charmOk(g) ? `gift/${g}` : 'charm'; } if (r.startsWith('shop?')) return 'shop'; const [a, b, c] = r.split('/');
   if (V.RITUALS.includes(r) || ['home', 'me', 'friends', 'records', 'quiz', 'mypage', 'sky', 'start', 'charm', 'shop', 'table', 'quest', 'recap', 'rarity', 'love', 'love/result'].includes(r)) return r; if (a === 'love' && b === 'type' && Object.hasOwn(L.love.types, c)) return r; if (a === 'love') return 'love'; if (a === 'test') return b === 'love' ? 'love' : 'me'; if (a === 'table' && B.tableOk(b)) return r; if (a === 'charm' && H.charmOk(b) && (b !== 'own' || ownText())) return r; if (a === 'gift' && b !== 'own' && H.charmOk(b)) return r; if (a === 'meet' && W.meetOk(b)) return r; if (a === 'report' && V.REPORTS[b]) return r; if (a === 'spread' && ['2', '3'].includes(b)) return r; if (a === 'quiz' && ['daily', 'core', 'deep', 'result'].includes(b)) return b === 'result' && !S.state.tests.check ? 'quiz' : b === 'deep' && !S.state.tests.check ? 'quiz/core' : r; if (a === 'type' && TYPES[b]) return r; if (a === 'i' && /^[a-z2-9]{12}$/.test(b || '')) return r; return 'home'; }
@@ -101,6 +115,7 @@ function render() {
   header(); paint(); scrollTo({ top: 0, behavior: 'instant' }); if (['home', 'sky'].includes(a)) loadSky();
   const name = V.RITUALS.includes(route) ? t(route + 'Short') : { me: t('meTitle'), love: t('loveTitle'), rarity: t('rarityTitle'), mypage: t('myPage'), spread: a === 'spread' && t(`spread${b}Title`), friends: t('friendsTitle'), records: t('recordsTitle'), sky: t('skyTitle'), start: t('flTitle'), charm: t('cmTitle'), shop: t('shTitle'), table: t('tbTitle'), quest: t('caQuest'), recap: t('rcTitle'), gift: t('cmGot'), meet: t('mtTitle'), quiz: t('quizTitle'), type: typeFull(b), report: V.REPORTS[b] && t(V.REPORTS[b]) }[a] || t('brandLine');
   if (!SEO.apply(route, route === 'rarity' ? R.currentType() : undefined)) document.title = `TODAYLUCK — ${name}`;
+  pageview();
 }
 function header() { const n = $('#authBox'), html = V.authBox(); if (header.last !== html) n.innerHTML = header.last = html; if (route === 'mypage') n.querySelector('a')?.setAttribute('aria-current', 'page'); else n.querySelector('a')?.removeAttribute('aria-current'); }
 /** Change the language in place. A check being answered keeps its answers. */
